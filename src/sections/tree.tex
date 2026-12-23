@@ -1,0 +1,325 @@
+\section{One stopping tree with changing costs}\label{sec:tree}
+
+This section contains the counting argument. We fix a pair of clique orders $k\ge\ell$ and a colouring with sufficiently large red density. We run one random process, whose cost at each step depends on the colours seen so far. The same process is then analysed twice, once if it tends to finish a blue clique and once otherwise. The result is Proposition~\ref{prop:count}.
+
+\subsection{Cells, menus and path conditions}\label{sec:tree:cond}
+
+Throughout, $g,r$ are the functions of Section~\ref{sec:induction}. We use the following properties. Both are positive, continuous and piecewise polynomial on $[0,1]$, $g$ is continuously differentiable, and $h=g'>0$. Put $h_{\max}=\max_{[0,1]}h$. For $0\le y\le1$, where the derivative exists, and for $0\le t\le x\le1$ let
+\[
+ q(y)=r'(y)-y\,h(y),\qquad \Delta(t)=\Delta_x(t)=g(x)-g(x-t).
+\]
+Thus $\Delta(0)=0$, and $\Delta$ is nonnegative and nondecreasing.
+
+A \emph{cell} is a closed interval in $(0,1]$ of values $x$ together with numbers $P\in(0,1)$ and $w>0$ and a finite \emph{menu} of rows $(b_i,L_i,v_i,U_i)$, $1\le i\le N$. For each row we require $b_i,L_i>0$ and $0<v_i,U_i<1$. With
+\[
+ D(v)=\pi\log\frac{\pi}{P}+(1-\pi)\log(1-v),\qquad \pi=P+v(1-P),
+\]
+as in Section~\ref{sec:tradeoff}, where $\pi$ is called $q$, we also require, for every row $(b,L,v,U)$, the score condition
+\begin{equation}\label{eq:A}
+ b>\frac{D(v)}w-\log U-(1-v)(1-U),\qquad
+ L>-\log P-w\log(1-U)+\frac{w(1-v)U}{v}.
+\end{equation}
+If several menus are given for one cell, we take their union. Let $\mathcal H$ be the convex hull of the pairs $(b_i,L_i)$. A point $(b,L)$ of $\mathcal H$ is called a \emph{price}. A blue step made at this price is charged $b$, and a red step is charged $L/w$. The charge of a step is an upper bound for the decrease of the logarithm of the score in this step, divided by $w$. There are finitely many cells. Let $M_0$ be a common upper bound for all charges, that is, for $b$ and $L/w$ over the menus of all cells.
+
+A \emph{schedule} on $[0,S]$ is a function $(b,L)\colon[0,S]\to\mathcal H$. Its argument is the \emph{red time} $m/k$, where $m$ is the number of red steps made so far. We say that its variation is at most $V$ if the total variations of $b$ and of $L/w$ on $[0,S]$ add up to at most $V$. Since $w$ takes finitely many positive values, a uniform bound for the variations of $b$ and $L$ gives a uniform bound of this kind.
+
+Two path conditions are imposed at a point $x$ of a cell. The first concerns one continuous schedule $(b_B,L_B)$ on $[0,x]$. Put
+\[
+ Z(t)=\frac1w\Bigl(\int_0^tL_B(v)\dd v-\Delta(t)\Bigr).
+\]
+The blue path condition is
+\begin{equation}\label{eq:B}
+ \int_0^1\max_{0\le t\le x}\bigl\{Z(t)+s\,b_B(t)\bigr\}\dd s\ \le\ g(x).
+\end{equation}
+The second concerns a family of schedules, one for each $T\in(0,x]$. The schedule $(b_T,L_T)$ is continuous on $[0,T]$, and there are numbers $C_T,K_T>0$ with
+\begin{equation}\label{eq:tree:CK}
+ (T-t)\,b_T(t)\le T\,C_T\quad(0\le t\le T),\qquad
+ \int_0^T(T-t)L_T(t)\dd t\le T^2K_T .
+\end{equation}
+The red path condition is that, for every $T\in(0,x]$,
+\begin{equation}\label{eq:R}
+ \int_{x-T}^x\Bigl\{q(y)+\Bigl(1+\frac1w\Bigr)\bigl(g(x)-g(y)\bigr)\Bigr\}\dd y\ \ge\ T\,C_T+\frac{T^2K_T}{w}.
+\end{equation}
+We say that \emph{the path conditions hold on a cell} if such schedules exist for every $x$ in the cell, and if there is one number $V$ that bounds the variation of all of them, for all $x$ and $T$. In Section~\ref{sec:certificate} the schedules run along fixed polygons with vertices in the menu, and this gives the uniform bound $V$.
+
+\subsection{The statement}
+
+As in Section~\ref{sec:induction}, for a colouring of $K_n$ let $D_R(j)$ and $D_B(j)$ be the numbers of ordered red and blue $j$-cliques with distinct vertices, divided by $n^j$. Let $\eps>0$ and $B\ge0$, and put
+\[
+ E(k,j)=\eps(k+j)^2+B(k+j)\qquad(0\le j\le k).
+\]
+For $1\le j\le k$ consider the following disjunction, which is \eqref{eq:induction:claim} for the pair $(k,j)$:
+\begin{equation}\label{eq:tree:disj}
+ D_B(k)\ge e^{-k^2g(j/k)-E(k,j)}\qquad\text{or}\qquad D_R(j)\ge e^{-k^2r(j/k)-E(k,j)} .
+\end{equation}
+
+\begin{proposition}\label{prop:count}
+Suppose that every menu row satisfies \eqref{eq:A} and that the path conditions hold on each of the finitely many cells. For every $\eps>0$ there is $k_0$, depending only on $\eps$, $g$, $r$ and the data of the cells, including $V$, with the following property. Let $k\ge k_0$ and $1\le\ell\le k$ be integers such that $x=\ell/k$ lies in a cell with parameters $P,w$, and let $B\ge0$. Assume that for each $m$ with $1\le m<\ell$ the disjunction \eqref{eq:tree:disj} with $j=\ell-m$ holds for all colourings of all sufficiently large complete graphs. Then, for all sufficiently large $n$, every colouring of $K_n$ in which at least a proportion $P$ of the edges is red satisfies \eqref{eq:tree:disj} with $j=\ell$.
+\end{proposition}
+
+The order of the choices is as follows. The cells, the parameters of the score and $\eps$ are fixed first, then $k$ and $\ell$, and then $n$. The number $k_0$ does not depend on $B$, on $\ell$ or on the colouring. The lower bound for $n$ may depend on $k$, $\ell$, $B$ and $\eps$.
+
+\subsection{What we use about the score}\label{sec:tree:score}
+
+Lemma~\ref{lem:tradeoff} shows that all prices in $\mathcal H$ are admissible in Lemma~\ref{lem:score}, with one score for the whole cell. We record the consequences that are needed. For each cell we fix one such score. It gives a real number $\tau>1$, a number $c$ with $0<c<P$ and a nonnegative function $\Phi(X,Y)$ of pairs of disjoint vertex sets, which is zero if $X$ or $Y$ is empty. For nonempty $X,Y$ we have
+\begin{equation}\label{eq:tree:phi}
+ (d_R(X,Y)-c)_+^\tau\,\abs X^w\abs Y\ \le\ \Phi(X,Y)\ \le\ \abs X^w\abs Y ,
+\end{equation}
+where $d_R(X,Y)$ is the red density between $X$ and $Y$. A pair of positive score is \emph{maximal} if no pair $(X',Y')$ with $X'\subseteq X$ and $Y'\subseteq Y$ has a larger score. By \emph{reducing} a pair we mean the following. Given a pair of positive score, pass to a pair contained in it with the largest possible score, choose optimal weights in the definition of the score, and delete the vertices of $X$ of weight zero. The reduced pair is maximal, and its score is at least the score of the original pair. The remaining vertices of $X$ are called \emph{retained rows}. If $(X,Y)$ is reduced and $\Phi(X,Y)\ge\abs Y\tau^{3w}>0$, then for every price $(b,L)\in\mathcal H$ and \emph{every} retained row $v\in X$ at least one of the following steps is permitted.
+\begin{itemize}
+\item The red step replaces $(X,Y)$ by $(X\cap N_R(v),Y\cap N_R(v))$, and the new score is at least $e^{-L}\Phi(X,Y)$.
+\item The blue step replaces $(X,Y)$ by $(X\cap N_B(v),Y)$, and the new score is at least $e^{-wb}\Phi(X,Y)$.
+\end{itemize}
+Here $N_R(v)$ and $N_B(v)$ are the red and blue neighbourhoods, which do not contain $v$. By the upper bound in \eqref{eq:tree:phi} the number of retained rows satisfies
+\begin{equation}\label{eq:tree:rows}
+ \abs X\ \ge\ \bigl(\Phi(X,Y)/\abs Y\bigr)^{1/w}.
+\end{equation}
+Finally put
+\[
+ c_0=\min\bigl\{(P-c)^\tau\,3^{-1-w}\bigr\},
+\]
+where the minimum is over the cells. Then $0<c_0<1$.
+
+\subsection{Choosing the costs}\label{sec:tree:price}
+
+The price of each step is a weighted average of the menu, and it is computed from the colours of the earlier steps. Let
+\[
+ d=\lceil\sqrt k\,\rceil,\qquad \eta=d^{-1/2}.
+\]
+Divide the sequence of steps into consecutive blocks of $d$ steps. The last block may be shorter. At the start of each block give weight $1$ to each of the $N$ menu rows. Before each step let the price be the average of the pairs $(b_i,L_i)$ with respect to the current weights, normalised to have sum one. After the colour of the step is seen, multiply the weight of row $i$ by $e^{-\eta a_i}$, where $a_i=b_i$ if the step was blue and $a_i=L_i/w$ if it was red.
+
+The price is a point of $\mathcal H$. It is fixed before the pivot and its colour are known, and it is a function of the earlier colours only. This is the multiplicative weights method \cite{AHK2012}, restarted at the beginning of each block. The next lemma compares it with every schedule that has values in $\mathcal H$ and bounded variation as a function of red time.
+
+\begin{lemma}\label{lem:tree:hedge}
+Consider any sequence of at most $2k$ colours and use the rule above. Let $f$ be a schedule on $[0,S]$, $S\ge0$, with variation at most $V$. Consider an initial segment of the sequence such that before each of its steps the red time is at most $S$. Then the total charge paid on this segment exceeds by at most
+\[
+ \Bigl(1+\frac{2k}d\Bigr)\Bigl(\log N+\frac{M_0^2}2\Bigr)\sqrt d+dV\ \le\ e_k:=\bigl(4\log N+2M_0^2+2V\bigr)k^{3/4}
+\]
+the total charge that results when each step is priced at the value of $f$ at the red time before that step.
+\end{lemma}
+
+The inequality holds for each colour sequence separately, and the bound $e_k$ does not depend on the sequence, the segment, $S$ or $f$. Hence $f$ may be chosen after the whole sequence is known, and several schedules may be compared with the same sequence. We compare only with schedules that are functions of red time. The rule itself never uses $f$.
+
+\begin{proof}
+Consider the first $s\le d$ steps of one block. Let $a_{i,u}$ be the charge of row $i$ for the colour of the $u$th of these steps, and let $\bar a_u$ be the weighted average of the numbers $a_{i,u}$ over $i$ with respect to the weights before this step. Since the charge is linear in the price, $\bar a_u$ is the charge that is paid. We have $e^{-z}\le1-z+z^2/2$ for $z\ge0$ and $\log z\le z-1$ for $z>0$. Hence the logarithm of the sum of the weights changes in step $u$ by at most $-\eta\bar a_u+\eta^2M_0^2/2$. At the start the sum is $N$. After $s$ steps it is at least the weight $\exp(-\eta\sum_{u\le s}a_{i,u})$ of row $i$. Therefore, for every $i$,
+\[
+ \sum_{u\le s}\bar a_u\ \le\ \sum_{u\le s}a_{i,u}+\frac{\log N}\eta+\frac{s\eta M_0^2}2
+ \ \le\ \sum_{u\le s}a_{i,u}+\Bigl(\log N+\frac{M_0^2}2\Bigr)\sqrt d .
+\]
+Taking convex combinations over $i$ gives the same bound for the charges at any fixed price in $\mathcal H$.
+
+Apply this in each block to the value of $f$ at the red time at the start of the block. For each step of the block, the charge at this value differs from the charge at the value of $f$ at the red time before the step by at most the variation of $b$ or $L/w$ over the interval of red times that occur in the block. So the change of comparison costs at most $d$ times the variation over this interval. Red time never decreases, and hence the intervals of different blocks have at most endpoints in common. The sum over the blocks is at most $dV$. There are at most $1+2k/d$ blocks, and this gives the first bound.
+
+For the second bound note that $\sqrt k\le d\le2\sqrt k$. So $\sqrt d+2k/\sqrt d\le(\sqrt2+2)k^{3/4}\le4k^{3/4}$ and $dV\le2Vk^{3/4}$.
+\end{proof}
+
+\subsection{The random process}\label{sec:tree:process}
+
+Let $x=\ell/k$ lie in the cell that is used, and let a colouring of $K_n$, $n\ge2$, have red density at least $P$. Choose a partition of the vertex set into two parts whose sizes differ by at most one, uniformly at random. Every edge joins the two parts with the same probability, and the number of pairs between the parts is fixed. So the expected red density between the parts equals the red density of the colouring. Fix a partition $(X,Y)$ with $d_R(X,Y)\ge P$. Both parts have at least $n/3$ vertices, and \eqref{eq:tree:phi} gives $\Phi(X,Y)\ge c_0n^{1+w}$. Reduce this pair.
+
+At any time let $(X,Y)$ denote the current reduced pair, and let $m$ and $j$ be the numbers of red and blue steps made so far. Test the following rules in this order, and stop if one of them applies.
+\begin{enumerate}[label=(S\arabic*),leftmargin=3em]
+\item\label{it:tree:blue} $j=k$.
+\item\label{it:tree:red} $m=\ell$.
+\item\label{it:tree:size} $1\le m<\ell$ and $\abs Y\ge n\,e^{-k\Delta(m/k)}$.
+\end{enumerate}
+If no rule applies, choose a retained row $v\in X$ uniformly at random. We call $v$ the \emph{pivot} of this step. Make a red or blue step for $v$ that is permitted at the current price, reduce the new pair, and test the rules again.
+
+All other choices are made by fixed rules. For example, if both colours are permitted we choose red. Among finitely many sets we choose the first in a fixed order. Among the optimal weights, which form a nonempty compact set, we choose the lexicographically smallest vector. So the current pair, the retained rows and the colour of the step belonging to each row are determined by the colouring and by the earlier pivots. The only random element is the choice of the pivot.
+
+A \emph{word} is a finite sequence of colours. For a word $\sigma$ let $m(\sigma)$ be the number of its red letters. Let $A(\sigma)$ be the total charge that the rule of Section~\ref{sec:tree:price} pays along $\sigma$. It is a function of $\sigma$ alone. Define
+\begin{equation}\label{eq:tree:rho}
+ \varrho(\sigma)=c_0^{1/w}\,n\,\exp\Bigl(-A(\sigma)+\frac kw\,\Delta\Bigl(\frac{m(\sigma)}k\Bigr)\Bigr)
+\end{equation}
+whenever $m(\sigma)\le\ell$.
+
+\begin{lemma}\label{lem:tree:process}
+For all $n$ that are sufficiently large in terms of $k$ and $\ell$ the process is well defined and has the following properties.
+\begin{enumerate}[label=(\alph*),leftmargin=2.5em]
+\item It stops after at most $k+\ell-1$ steps.
+\item At every time, if $\sigma$ is the word of the colours so far, then $\Phi(X,Y)\ge c_0n^{1+w}e^{-wA(\sigma)}$ and $\abs Y\ge c_0\,n\,e^{-2kwM_0}$.
+\item At every time at which the process does not stop, $\abs Y\le n\,e^{-k\Delta(m/k)}$, and there are at least $\varrho(\sigma)$ retained rows.
+\item The pivots are distinct and lie outside the final set $Y$. The blue pivots form a blue clique. The red pivots form a red clique, and all edges between them and the final set $Y$ are red.
+\item At most one of the conditions \ref{it:tree:blue}, \ref{it:tree:red}, \ref{it:tree:size} holds at any time. If the process stops by \ref{it:tree:red} or \ref{it:tree:size}, then its last step is red.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Before each step we have $j\le k-1$ and $m\le\ell-1$, and each step raises $j$ or $m$ by one. This proves (a). In particular there are at most $2k$ steps, and $A(\sigma)\le2kM_0$ at every time.
+
+At the start $\Phi(X,Y)\ge c_0n^{1+w}$. A step with charge $a$ multiplies the score by at least $e^{-wa}$, and reductions do not lower it. This proves the first part of (b). By \eqref{eq:tree:phi} and $\abs X\le n$ we get $\abs Y\ge\Phi(X,Y)n^{-w}\ge c_0ne^{-wA(\sigma)}$, which gives the second part.
+
+Suppose that the process does not stop at some time. If $m\ge1$, then \ref{it:tree:size} fails, so $\abs Y<ne^{-k\Delta(m/k)}$. If $m=0$, then $\Delta(0)=0$ and the bound $\abs Y\le n$ is trivial. By \eqref{eq:tree:rows} and (b) the number of retained rows is at least
+\[
+ \Bigl(\frac{\Phi(X,Y)}{\abs Y}\Bigr)^{1/w}\ \ge\ \Bigl(\frac{c_0n^{1+w}e^{-wA(\sigma)}}{n\,e^{-k\Delta(m/k)}}\Bigr)^{1/w}=\varrho(\sigma).
+\]
+This proves (c). Moreover $\Delta\ge0$ and $A(\sigma)\le2kM_0$, so $\varrho(\sigma)\ge c_0^{1/w}ne^{-2kM_0}$. For $n$ sufficiently large this is at least $\tau^3$, and then $\Phi(X,Y)\ge\abs Y\tau^{3w}>0$. This is the hypothesis under which each retained row has a permitted step. So the process is well defined.
+
+All later sets $X$ and $Y$ are subsets of the present ones, and $X$ and $Y$ are disjoint. A pivot lies in $X$ and is not in the next set $X$, because it is not its own neighbour. So the pivots are distinct and none of them lies in $Y$. After a blue step the new set $X$ lies in the blue neighbourhood of the pivot, so all later pivots are joined to it in blue. After a red step the new sets $X$ and $Y$ lie in its red neighbourhood. This proves (d).
+
+It remains to prove (e). At the start $j=m=0$ and no condition holds. Consider a time after a step. Before the step we had $j<k$ and $m<\ell$, and \ref{it:tree:size} failed. If the step was red, then $j<k$ still holds, so \ref{it:tree:blue} fails, while \ref{it:tree:red} and \ref{it:tree:size} exclude each other by their conditions on $m$. If the step was blue, then $m<\ell$ is unchanged, so \ref{it:tree:red} fails. In this case \ref{it:tree:size} also fails. For $m=0$ this is clear. For $m\ge1$ we had $\abs Y<ne^{-k\Delta(m/k)}$ before the step, the right side is unchanged, and $Y$ has not become larger. Hence after a blue step only \ref{it:tree:blue} can hold.
+\end{proof}
+
+By (e) the order in which the rules are tested does not matter, and the three ways of stopping are disjoint events that together have probability one.
+
+\subsection{The probability of a prescribed tuple}
+
+\begin{lemma}\label{lem:tree:tuple}
+Let $n$ be as in Lemma~\ref{lem:tree:process}. Let $\sigma=\sigma_1\cdots\sigma_{N'}$ be a word with $N'$ letters, at most $\ell$ of them red, let $I\subseteq\{1,\dots,N'\}$, and let $z_i$, $i\in I$, be vertices. The probability that the process stops with word $\sigma$ and that its $i$th pivot is $z_i$ for all $i\in I$ is at most
+\[
+ \prod_{i\in I}\frac1{\varrho(\sigma_1\cdots\sigma_{i-1})}.
+\]
+\end{lemma}
+
+This is a bound for the joint probability of the word and the pivots. It is not claimed for the conditional probability given the word.
+
+\begin{proof}
+We may assume that $\sigma$ is the word of a possible run. For $0\le i\le N'$ let $G_i$ be the event that the process makes at least $i$ steps, that the first $i$ colours are $\sigma_1,\dots,\sigma_i$, and that the pivots at the positions of $I$ up to $i$ are the prescribed ones. Fix a history of $i-1$ steps that belongs to $G_{i-1}$. If the process stops there, then $G_i$ has conditional probability zero. Otherwise the current pair and the colour belonging to each retained row are determined by the history, and only the uniform choice of the row is random. If $i\in I$, then at most one row is equal to $z_i$. By Lemma~\ref{lem:tree:process}(c) the conditional probability of $G_i$ is at most $1/\varrho(\sigma_1\cdots\sigma_{i-1})$. This number is the same for all histories in $G_{i-1}$, because $\varrho$ depends on the colours only. If $i\notin I$, we bound the conditional probability by one. Summing over the histories gives $\PP(G_i)\le\PP(G_{i-1})/\varrho(\sigma_1\cdots\sigma_{i-1})$ for $i\in I$ and $\PP(G_i)\le\PP(G_{i-1})$ for $i\notin I$. The claim follows by induction on $i$.
+\end{proof}
+
+For a word $\sigma$ and a position $i$ define the \emph{loss} at $i$ by
+\begin{equation}\label{eq:tree:loss}
+ \lambda_i=A(\sigma_1\cdots\sigma_{i-1})-\frac kw\Delta\Bigl(\frac{m(\sigma_1\cdots\sigma_{i-1})}k\Bigr),
+ \qquad\text{so that}\qquad
+ \frac1{\varrho(\sigma_1\cdots\sigma_{i-1})}=c_0^{-1/w}n^{-1}e^{\lambda_i}.
+\end{equation}
+The number of red steps and the charge are taken before the step $i$.
+
+Let $I$ be the set of positions of one colour in $\sigma$, and suppose that the process stops with word $\sigma$ with probability at least $\theta$. Consider the tuples $(z_i)_{i\in I}$ of pivots at the positions of $I$ that occur in runs with the word $\sigma$. Summing Lemma~\ref{lem:tree:tuple} over them, we see that their number is at least
+\begin{equation}\label{eq:tree:number}
+ \theta\,c_0^{\abs I/w}\,n^{\abs I}\exp\Bigl(-\sum_{i\in I}\lambda_i\Bigr).
+\end{equation}
+
+\subsection{The blue estimate}
+
+\begin{lemma}\label{lem:tree:blue}
+Assume \eqref{eq:B}. There is a constant $C_1$, depending only on $g$ and the data of the cells, such that the following holds for $n$ as in Lemma~\ref{lem:tree:process}. If the process stops by \ref{it:tree:blue} with probability at least $1/2$, then
+\[
+ D_B(k)\ge\exp\bigl(-k^2g(x)-C_1k^{7/4}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+A word that ends by \ref{it:tree:blue} has $k$ blue letters, the last letter is blue, and there are at most $\ell-1$ red letters. The number of such words is at most
+\[
+ \sum_{m=0}^{\ell-1}\binom{k-1+m}{m}=\binom{k+\ell-1}{k}\le2^{2k-1}.
+\]
+So the process stops with some such word $\sigma$ with probability at least $2^{-2k}$. Fix $\sigma$. Number its blue letters by $i=1,\dots,k$, and let $t_i$ be the red time before the $i$th blue step, that is, the number of earlier red steps divided by $k$. Then $0\le t_i\le(\ell-1)/k<x$.
+
+Let $A_i$ be the total charge before the $i$th blue step. Apply Lemma~\ref{lem:tree:hedge} with the schedule $(b_B,L_B)$ on $[0,x]$. The earlier blue steps are those with numbers $i'<i$, and the earlier red steps have red times $0,1/k,\dots,t_i-1/k$. Hence
+\[
+ A_i\le\sum_{i'<i}b_B(t_{i'})+\frac1w\sum_{0\le a<kt_i}L_B(a/k)+e_k .
+\]
+On each interval $[a/k,(a+1)/k]$ the function $L_B/w$ differs from its value at the left end by at most its variation on this interval. Therefore
+\[
+ \frac1w\sum_{0\le a<kt_i}L_B(a/k)\le\frac kw\int_0^{t_i}L_B(v)\dd v+V .
+\]
+By the definition of $Z$ the loss at the $i$th blue step is at most $\sum_{i'<i}b_B(t_{i'})+kZ(t_i)+V+e_k$. In the sum over $i$ the term $b_B(t_{i'})$ occurs once for each of the $k-i'$ later blue steps. So the sum of the losses at the blue positions is at most
+\[
+ k\sum_{i=1}^k\Bigl\{Z(t_i)+\Bigl(1-\frac ik\Bigr)b_B(t_i)\Bigr\}+k(V+e_k).
+\]
+Put $f(s)=\max_{0\le t\le x}\{Z(t)+s\,b_B(t)\}$. Each term in braces is at most $f(1-i/k)$. Since $b_B>0$, the function $f$ is nondecreasing, and \eqref{eq:B} gives
+\[
+ k\sum_{i=1}^kf\Bigl(1-\frac ik\Bigr)=k\sum_{u=0}^{k-1}f\Bigl(\frac uk\Bigr)\le k^2\int_0^1f(s)\dd s\le k^2g(x).
+\]
+By Lemma~\ref{lem:tree:process}(d) the tuples of blue pivots are ordered blue $k$-cliques. By \eqref{eq:tree:number} with $\theta=2^{-2k}$ their number is at least
+\[
+ n^k\exp\Bigl(-k^2g(x)-k(V+e_k)-2k\log2-\frac kw\log\frac1{c_0}\Bigr).
+\]
+Since $e_k$ is a constant times $k^{3/4}$ and there are finitely many values of $w$, the error terms are at most $C_1k^{7/4}$.
+\end{proof}
+
+\subsection{The red estimate}
+
+\begin{lemma}\label{lem:tree:red}
+Assume \eqref{eq:tree:CK} and \eqref{eq:R}. There is a constant $C_2$, depending only on $g$ and the data of the cells, such that the following holds for all $k\ge2$, all $\eps>0$ and $B\ge0$, and all sufficiently large $n$. Assume that for each $m$ with $1\le m<\ell$ the disjunction \eqref{eq:tree:disj} with $j=\ell-m$ holds for all colourings of all sufficiently large complete graphs. If the process stops by \ref{it:tree:red} or \ref{it:tree:size} with probability at least $1/2$, then either
+\[
+ D_B(k)\ge\exp\bigl(-k^2g(x)-E(k,\ell)\bigr),
+\]
+or there is an $m$ with $1\le m\le\ell$ such that
+\[
+ D_R(\ell)\ge\exp\bigl(-k^2r(x)-E(k,\ell-m)-C_2m\,k^{3/4}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Induction in the final set $Y$.} Consider a run that stops by \ref{it:tree:size} with $m$ red steps, $1\le m<\ell$, and put $T=m/k$. The final set satisfies $\abs Y\ge ne^{-k\Delta(T)}$. By Lemma~\ref{lem:tree:process}(b) its size tends to infinity with $n$, for fixed $k$ and $\ell$. So for $n$ sufficiently large the disjunction with $j=\ell-m$ holds for the colouring of the edges inside $Y$. Here $j/k=x-T$. If its first alternative holds, then the number of ordered blue $k$-cliques in $Y$ is at least
+\[
+ \abs Y^ke^{-k^2g(x-T)-E(k,\ell-m)}\ge n^k\exp\bigl(-k^2[\Delta(T)+g(x-T)]-E(k,\ell-m)\bigr).
+\]
+Since $\Delta(T)+g(x-T)=g(x)$ and $E(k,\ell-m)\le E(k,\ell)$, this proves the first conclusion of the lemma. We may therefore assume that the second alternative holds for every run that stops by \ref{it:tree:size}. Since $(\ell-m)k\Delta(T)=k^2(x-T)\Delta(T)$, the set $Y$ then contains at least
+\begin{equation}\label{eq:tree:ext}
+ n^{\ell-m}\exp\bigl(-k^2[(x-T)\Delta(T)+r(x-T)]-E(k,\ell-m)\bigr)
+\end{equation}
+ordered red $(\ell-m)$-cliques. If a run stops by \ref{it:tree:red}, then $m=\ell$ and $T=x$. In this case we count the empty clique once, and \eqref{eq:tree:ext} is again a lower bound, because $r(0)\ge0$ and $E(k,0)\ge0$.
+
+\emph{Choice of a word.} Some $m\in\{1,\dots,\ell\}$ has the property that the process stops by \ref{it:tree:red} or \ref{it:tree:size} with exactly $m$ red steps with probability at least $1/(2k)$. Fix it and put $T=m/k$. The word of such a run has $m$ red letters and at most $k-1$ blue letters, and by Lemma~\ref{lem:tree:process}(e) its last letter is red. The number of such words is at most
+\[
+ \sum_{j=0}^{k-1}\binom{m-1+j}{j}=\binom{k+m-1}{m}\le(2k)^m .
+\]
+So the process stops with some such word $\sigma$ with probability at least $(2k)^{-m-1}$. Fix $\sigma$, let $j\le k-1$ be the number of its blue letters, and let $m_i$ be the number of red letters before the $i$th blue letter. As the last letter is red, $m_i\le m-1$.
+
+\emph{The losses at the red positions.} Number the red steps by $a=0,\dots,m-1$, so that $a$ is the number of earlier red steps. All red times before steps of $\sigma$ are at most $(m-1)/k<T$. So Lemma~\ref{lem:tree:hedge} applies with the schedule $(b_T,L_T)$ on $[0,T]$ to the segment before each red step. The $i$th blue step comes before red step $a$ exactly when $m_i\le a$. Hence the loss at red step $a$ is at most
+\[
+ \sum_{i:\,m_i\le a}b_T\Bigl(\frac{m_i}k\Bigr)+\frac1w\sum_{a'<a}L_T\Bigl(\frac{a'}k\Bigr)-\frac kw\Delta\Bigl(\frac ak\Bigr)+e_k .
+\]
+We sum over $a$. The $i$th blue step is charged at the $m-m_i$ later red steps. By \eqref{eq:tree:CK} the blue terms contribute at most
+\begin{equation}\label{eq:tree:redblue}
+ \sum_{i=1}^j(m-m_i)\,b_T\Bigl(\frac{m_i}k\Bigr)=k\sum_{i=1}^j\Bigl(T-\frac{m_i}k\Bigr)b_T\Bigl(\frac{m_i}k\Bigr)\le jk\,T\,C_T\le k^2T\,C_T .
+\end{equation}
+Red step $a'$ is charged at the $m-1-a'$ later red steps. We increase this number to $m-a'$. The function $\varphi(v)=(T-v)L_T(v)/w$ has variation at most $T(V+M_0)$ on $[0,T]$. Comparing a left sum with the integral as before, we find that the red terms contribute at most
+\[
+ \frac1w\sum_{a'=0}^{m-1}(m-a')L_T\Bigl(\frac{a'}k\Bigr)=k\sum_{a'=0}^{m-1}\varphi\Bigl(\frac{a'}k\Bigr)
+ \le k^2\int_0^T\varphi(v)\dd v+kT(V+M_0)\le\frac{k^2T^2K_T}w+m(V+M_0).
+\]
+Since $\Delta$ is nondecreasing, $\Delta(0)=0$ and $\Delta(T)\le h_{\max}T$, the size terms satisfy
+\[
+ -\frac kw\sum_{a=0}^{m-1}\Delta\Bigl(\frac ak\Bigr)\le-\frac{k^2}w\int_0^T\Delta(v)\dd v+\frac kw\Delta(T)
+ \le-\frac{k^2}w\int_0^T\Delta(v)\dd v+\frac{m\,h_{\max}}w .
+\]
+Altogether the sum of the losses at the red positions is at most
+\begin{equation}\label{eq:tree:redloss}
+ k^2\Bigl[T\,C_T+\frac{T^2K_T}w-\frac1w\int_0^T\Delta(v)\dd v\Bigr]+m\Bigl(e_k+V+M_0+\frac{h_{\max}}w\Bigr).
+\end{equation}
+
+\emph{Counting red cliques.} By \eqref{eq:tree:number} with $\theta=(2k)^{-m-1}$, the number of distinct $m$-tuples of red pivots that occur in runs with word $\sigma$ is at least $(2k)^{-m-1}c_0^{m/w}n^m$ times the exponential of minus \eqref{eq:tree:redloss}. For each of these tuples keep one run that has the word $\sigma$ and this tuple of red pivots, together with its final set $Y$. Append to the tuple all ordered red $(\ell-m)$-cliques in this set $Y$. The set $Y$ satisfies \eqref{eq:tree:ext}, because the run has the word $\sigma$ and hence stops with $m$ red steps. By Lemma~\ref{lem:tree:process}(d) the entries of the resulting $\ell$-tuples are distinct and form a red clique. Two $\ell$-tuples obtained from different $m$-tuples differ in their first $m$ entries. Hence no $\ell$-tuple is counted twice, and
+\begin{multline}\label{eq:tree:redtotal}
+ D_R(\ell)\ge\exp\Bigl(-k^2\Bigl[T\,C_T+\frac{T^2K_T}w-\frac1w\int_0^T\Delta(v)\dd v+(x-T)\Delta(T)+r(x-T)\Bigr]\\
+ -E(k,\ell-m)-\mathcal E\Bigr),
+\end{multline}
+where
+\[
+ \mathcal E=m\Bigl(e_k+V+M_0+\frac{h_{\max}}w+\frac1w\log\frac1{c_0}\Bigr)+(m+1)\log(2k).
+\]
+Since $m\ge1$, we have $(m+1)\log(2k)\le2m\log(2k)$. So $\mathcal E\le C_2m\,k^{3/4}$ with a constant $C_2$ that depends only on $g$ and the cells. This includes the case $m=1$.
+
+\emph{The main term.} The derivative of $(x-v)\Delta(v)$ is $-\Delta(v)+(x-v)h(x-v)$. Integrating from $0$ to $T$ and substituting $y=x-v$ we get
+\[
+ (x-T)\Delta(T)=-\int_0^T\Delta(v)\dd v+\int_{x-T}^xy\,h(y)\dd y .
+\]
+By the definition of $q$ it follows that
+\[
+ r(x)-r(x-T)-(x-T)\Delta(T)=\int_{x-T}^xq(y)\dd y+\int_0^T\Delta(v)\dd v .
+\]
+The same substitution gives $\int_0^T\Delta(v)\dd v=\int_{x-T}^x(g(x)-g(y))\dd y$. Therefore the bracket in \eqref{eq:tree:redtotal} is equal to
+\[
+ r(x)+T\,C_T+\frac{T^2K_T}w-\int_{x-T}^x\Bigl\{q(y)+\Bigl(1+\frac1w\Bigr)\bigl(g(x)-g(y)\bigr)\Bigr\}\dd y ,
+\]
+and by \eqref{eq:R} this is at most $r(x)$. This proves the second conclusion.
+\end{proof}
+
+\begin{remark}
+The factor $m$ in the error term $C_2m\,k^{3/4}$ matters when $m$ is small. We do not assume any slack in \eqref{eq:R}, so the error has to be paid by the difference between $E(k,\ell)$ and $E(k,\ell-m)$. For $m=1$ and fixed $B$ this difference is only of order $k$, and an error of order $k^{7/4}$, as in the blue estimate, would be too large. For $m=1$ the $1$-tuples of red pivots are single vertices. For different vertices the appended tuples have different first entries, so the disjointness used above holds without any condition on the sets $Y$, which may overlap.
+\end{remark}
+
+\subsection{Proof of Proposition~\ref{prop:count}}
+
+Let $C_1,C_2$ be the constants of Lemmas~\ref{lem:tree:blue} and~\ref{lem:tree:red}. Choose $k_0\ge2$ such that $\eps k^2\ge C_1k^{7/4}$ and $2\eps k\ge C_2k^{3/4}$ for all $k\ge k_0$. This choice depends only on $\eps$, $g$ and the data of the cells. Let $k,\ell,B$ be as in the proposition, let $n$ be sufficiently large, and run the process. By Lemma~\ref{lem:tree:process} it stops by exactly one of the three rules.
+
+If it stops by \ref{it:tree:blue} with probability at least $1/2$, then Lemma~\ref{lem:tree:blue} and $E(k,\ell)\ge\eps k^2\ge C_1k^{7/4}$ give the first alternative of \eqref{eq:tree:disj} with $j=\ell$.
+
+Otherwise it stops by \ref{it:tree:red} or \ref{it:tree:size} with probability at least $1/2$, and Lemma~\ref{lem:tree:red} applies. Its first conclusion is the first alternative of \eqref{eq:tree:disj}. If its second conclusion holds, we use
+\[
+ E(k,\ell)-E(k,\ell-m)=\eps m(2k+2\ell-m)+Bm\ \ge\ 2\eps km\ \ge\ C_2m\,k^{3/4},
+\]
+where the first inequality follows from $m\le\ell$ and $B\ge0$. Hence $D_R(\ell)\ge\exp(-k^2r(x)-E(k,\ell))$, which is the second alternative. \qed

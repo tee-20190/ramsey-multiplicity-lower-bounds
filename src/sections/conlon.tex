@@ -1,0 +1,106 @@
+\section{Conlon's constant}\label{sec:conlon}
+
+In this section we evaluate the constant $\CC$ to the accuracy needed for a comparison with Theorem~\ref{thm:asym}. We first recall its definition. All logarithms are natural.
+
+\subsection{The theorem of Conlon}
+For $0<\eps<1$ let $t_\eps$ be the solution of the following initial value problem.
+\begin{equation}\label{eq:conlon:ode}
+ t_\eps'(x)=\log t_\eps(x)\;\frac{t_\eps(x)\bigl(1-t_\eps(x)\bigr)}{x-(1+x)t_\eps(x)},\qquad t_\eps(0)=\eps .
+\end{equation}
+Theorem~1 of \cite{Con2012} states that $c_t\ge\CC^{-(1+o(1))t^2}$, where $\CC$ is defined by
+\begin{equation}\label{eq:conlon:def}
+ L=\lim_{\eps\downarrow0}t_\eps(1),\qquad \CC=\bigl(L(1-L)\bigr)^{-1/2}.
+\end{equation}
+In terms of exponents, this says that $\limsup_{t\to\infty}(-\log c_t)/t^2\le\log\CC$.
+The value printed in \cite{Con2012} is $\CC\approx2.18$. The further digits given below are our evaluation of his constant and are not a quotation. We worked from the arXiv version of \cite{Con2012}.
+
+For $h>0$ put
+\begin{equation}\label{eq:conlon:X}
+ f(h)=\frac1{e^h-1},\qquad X(h)=\int_0^1\frac{\dd u}{e^{h/u}-1},
+\end{equation}
+where the integrand is extended by zero at $u=0$.
+
+\begin{proposition}\label{prop:conlon}
+For every $0<\eps<1$ the problem \eqref{eq:conlon:ode} has a unique solution on $[0,\infty)$ with values in $(0,1)$, and this solution is strictly increasing. The limit $L$ in \eqref{eq:conlon:def} exists and equals $e^{-h_*}$, where $h_*$ is the unique positive root of the equation
+\begin{equation}\label{eq:conlon:root}
+ \int_0^1\frac{\dd u}{e^{h_*/u}-1}=1 .
+\end{equation}
+Consequently
+\[
+ \CC=\bigl(e^{-h_*}(1-e^{-h_*})\bigr)^{-1/2}.
+\]
+Moreover $0.357772<h_*<0.357775$ and
+\[
+ 2.18058<\CC<2.18059 .
+\]
+\end{proposition}
+
+\subsection{Solution of the differential equation}
+We prove the statements of Proposition~\ref{prop:conlon} that precede the numerical bounds.
+
+Fix $0<\eps<1$ and put $H=-\log\eps>0$. We look for the inverse function of a solution, written in the variable $h=-\log q$ with $q=t_\eps(x)$. Since $q=e^{-h}$ and $q/(1-q)=f(h)$, equation \eqref{eq:conlon:ode} gives
+\[
+ \frac{\dd x}{\dd h}=-q\,\frac{x-(1+x)q}{(\log q)\,q(1-q)}=\frac{x(1-q)-q}{h(1-q)}=\frac{x-f(h)}h .
+\]
+Hence $(x/h)'=-f(h)/h^2$. The solution of this linear equation that vanishes at $h=H$ is
+\begin{equation}\label{eq:conlon:XH}
+ X_H(h)=h\int_h^H\frac{f(v)}{v^2}\dd v=\int_{h/H}^1f(h/u)\dd u,\qquad 0<h\le H,
+\end{equation}
+where the second form follows from the substitution $v=h/u$.
+
+We next show that $X_H$ is a decreasing bijection. The function $f$ is strictly decreasing, and $h/u\ge h$ for $0<u\le1$. The second form in \eqref{eq:conlon:XH} therefore gives
+\begin{equation}\label{eq:conlon:below}
+ X_H(h)\le\Bigl(1-\frac hH\Bigr)f(h)<f(h),\qquad 0<h\le H .
+\end{equation}
+It follows that $X_H'(h)=(X_H(h)-f(h))/h<0$. For $h\le H/2$ the part $1/2\le u\le1$ of the integral gives $X_H(h)\ge\tfrac12f(2h)$, which tends to infinity as $h\downarrow0$. Since $X_H(H)=0$, the function $X_H$ maps $(0,H]$ bijectively onto $[0,\infty)$, and its inverse is continuously differentiable.
+
+Let $h(x)$ be this inverse and put $q(x)=e^{-h(x)}$. Then $q(0)=\eps$, the values of $q$ lie in $(0,1)$, and $q$ is strictly increasing. By \eqref{eq:conlon:below} the denominator in \eqref{eq:conlon:ode} satisfies
+\[
+ x-(1+x)q(x)=(1-q(x))\bigl(x-f(h(x))\bigr)<0
+\]
+along this curve. The computation above can therefore be reversed, and $q$ solves \eqref{eq:conlon:ode} on $[0,\infty)$. The right side of \eqref{eq:conlon:ode} is a smooth function of $(x,q)$ on the open set where $0<q<1$ and $x-(1+x)q\ne0$, and the curve stays in this set. By the uniqueness theorem for ordinary differential equations $q=t_\eps$. In particular
+\begin{equation}\label{eq:conlon:value}
+ t_\eps(1)=e^{-h_H},\qquad\text{where } h_H\in(0,H)\text{ is the unique solution of } X_H(h_H)=1 .
+\end{equation}
+
+Now let $\eps\downarrow0$, that is, $H\to\infty$. For fixed $h>0$ the second form in \eqref{eq:conlon:XH} shows that $X_H(h)$ increases strictly with $H$ and converges to $X(h)$. By \eqref{eq:conlon:X} we have $\tfrac12f(2h)\le X(h)\le f(h)$, so $X(h)$ is finite, tends to infinity as $h\downarrow0$, and tends to zero as $h\to\infty$. The integrand $f(h/u)$ is strictly decreasing in $h$ for each $0<u\le1$, so $X$ is strictly decreasing. It is continuous by dominated convergence, because for $h\ge h'>0$ the integrand is at most $f(h')$. Hence $X(h)=1$ has a unique root $h_*>0$.
+
+It remains to show that $h_H\to h_*$. For $H>h_*$ we have $X_H(h_*)<X(h_*)=1$. Since $X_H$ is decreasing, $h_H<h_*$. Conversely let $0<h<h_*$. Then $X(h)>1$, so $X_H(h)>1$ for all sufficiently large $H$, and $h_H>h$ for these $H$. Thus $h_H\to h_*$, and $L=\lim_{H\to\infty}e^{-h_H}=e^{-h_*}$. The formula for $\CC$ follows from \eqref{eq:conlon:def}.
+
+\subsection{The numerical bounds}\label{sec:conlon:numbers}
+Put $h_0=0.357772$ and $h_1=0.357775$. An exact computation, described below, proves the two inequalities
+\begin{equation}\label{eq:conlon:signs}
+ X(h_0)>1>X(h_1).
+\end{equation}
+Since $X$ is strictly decreasing, $h_0<h_*<h_1$, and therefore $e^{-h_1}<L<e^{-h_0}$. The same computation produces rational numbers $\ell\le e^{-h_1}$ and $m\ge e^{-h_0}$ with
+\begin{equation}\label{eq:conlon:ends}
+ \tfrac12<\ell<m<1,\qquad 2.18058^2\,\ell(1-\ell)<1<2.18059^2\,m(1-m).
+\end{equation}
+The function $y(1-y)$ is strictly decreasing on $[\tfrac12,1]$, and $\ell<L<m$. Hence $m(1-m)<L(1-L)<\ell(1-\ell)$, and \eqref{eq:conlon:ends} gives $2.18058<\CC<2.18059$. This completes the proof of Proposition~\ref{prop:conlon} once \eqref{eq:conlon:signs} and \eqref{eq:conlon:ends} are established.
+
+Two programs, listed in Section~\ref{sec:repro} together with a third one, establish these inequalities. They use different integrals and different enclosures of the exponential function. In both, the integrand is convex, so on each panel the midpoint rule gives a lower bound for the integral and the trapezoid rule gives an upper bound. All roundings are outward and all operations are on integers or rational numbers.
+
+\smallskip\noindent\emph{First computation.} Letting $H\to\infty$ in the first form of \eqref{eq:conlon:XH} gives
+\[
+ X(h)=h\int_h^\infty\frac{\dd v}{v^2(e^v-1)} .
+\]
+The functions $v^{-2}$ and $1/(e^v-1)=\sum_{n\ge1}e^{-nv}$ are positive, decreasing and convex on $(0,\infty)$, so their product is convex. Each of the six intervals $[2^jh,2^{j+1}h]$ with $0\le j\le5$ is divided into $1024$ equal panels. The remaining part satisfies
+\[
+ 0<h\int_{64h}^\infty\frac{f(v)}{v^2}\dd v\le h f(64h)\int_{64h}^\infty\frac{\dd v}{v^2}=\frac{f(64h)}{64}.
+\]
+It is dropped in the lower bound and replaced by $f(64h)/64$ in the upper bound. All exponentials have arguments in $(0,24]$. They are enclosed by means of the Taylor polynomial of degree $96$, with every term rounded outward to a multiple of $10^{-18}$. The ratio of consecutive omitted terms, and of the first omitted term to the last retained one, is at most $24/97<1/4$. The omitted tail is therefore smaller than the last retained term, which is added once more in the upper bound.
+
+\smallskip\noindent\emph{Second computation.} This uses the integral in \eqref{eq:conlon:X} with $2048$ equal panels on $[0,1]$. To see that the integrand is convex, put $z=h/u$. Differentiating twice with respect to $u$ gives
+\[
+ \frac{\dd^2}{\dd u^2}f(h/u)=\frac h{u^3}\bigl(zf''(z)+2f'(z)\bigr)=\frac h{u^3}\,\frac{e^z}{(e^z-1)^3}\,P(z),\qquad P(z)=z(e^z+1)-2(e^z-1).
+\]
+Here $P(0)=P'(0)=0$ and $P''(z)=ze^z>0$ for $z>0$, so $P(z)>0$ for $z>0$. The integrand tends to zero as $u\downarrow0$, so its extension by zero is continuous and convex on $[0,1]$. For each node $u>0$ the program encloses $e^{-z/8192}$ between the partial sums of degrees $19$ and $20$ of its alternating Taylor series. It checks that $0<z/8192<1$, so the terms decrease and these sums bound the value from below and above. It then rounds outward to multiples of $2^{-84}$, squares the interval thirteen times with outward rounding, and applies the increasing function $y\mapsto y/(1-y)$ to obtain bounds for $f(z)$.
+
+\subsection{Comparison}
+Proposition~\ref{prop:conlon} and Theorem~\ref{thm:asym} show that the upper bound for $\limsup_{t\to\infty}(-\log c_t)/t^2$ decreases from $\log\CC>\log2.18058$ to $\gamma<\log2.146355$. Conlon conjectured in the concluding remarks of \cite{Con2012} that his constant can be lowered. For comparison, the random colouring gives $c_t\le2^{1-\binom t2}$, and hence $\liminf_{t\to\infty}(-\log c_t)/t^2\ge\tfrac12\log2$. No bound of the form $c_t\ge B^{-(1+o(1))t^2}$ can therefore hold with $B<\sqrt2$.
+
+Equation \eqref{eq:conlon:root} returns in Section~\ref{sec:obstruction}. There $h_*$ is the multiplier in the maximization of an entropy integral over the possible densities of blue steps among the red steps (Proposition~\ref{prop:obstruction:entropy}), and the maximum is
+\[
+ \log\CC=\tfrac12\bigl(h_*-\log(1-e^{-h_*})\bigr).
+\]
+That argument does not use the differential equation \eqref{eq:conlon:ode}. It arrives at the same constant through \eqref{eq:conlon:root}.

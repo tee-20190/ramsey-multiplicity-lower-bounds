@@ -1,0 +1,241 @@
+\section{The induction}\label{sec:induction}
+
+This section reduces Theorem~\ref{thm:asym} to two inputs. The first is a list of inequalities for two functions $g$ and $r$ of one real variable, which is verified in Section~\ref{sec:certificate}. The second is the counting statement of Section~\ref{sec:tree}. All logarithms are natural.
+
+\subsection{Densities and exponents}
+
+A colouring is a colouring of the edges of $K_n$ in red and blue. Its red density is the number of red edges divided by $\binom n2$, and its blue density is defined in the same way. The two add up to one.
+
+For $j\ge1$ let $D_R(j)$ be the number of ordered $j$-tuples of distinct vertices that span a red clique, divided by $n^j$. Define $D_B(j)$ in the same way for blue. Thus $D_R(1)=D_B(1)=1$. We divide by $n^j$ and not by the number of ordered $j$-tuples of distinct vertices, because this makes the passage to a neighbourhood simple.
+
+Let $g,r\colon[0,1]\to(0,\infty)$ be continuous and piecewise polynomial with finitely many pieces. Suppose that $g$ is continuously differentiable and that
+\[
+ h=g',\qquad a(x)=2g(x)-xh(x)
+\]
+are Lipschitz. For real numbers $k\ge\ell\ge0$ with $k>0$ define the exponent functions
+\[
+ F(k,\ell)=k^2g(\ell/k),\qquad R(k,\ell)=k^2r(\ell/k).
+\]
+In this section $R(k,\ell)$ always denotes this function. It is neither the Ramsey number, which was written $R(t,t)$ in the introduction, nor one of the red clique probabilities $R_a$ of Section~\ref{sec:flags}. We look for blue cliques of order $k$ at cost $F(k,\ell)$ or red cliques of order $\ell$ at cost $R(k,\ell)$. The two costs may be different, except on the diagonal $k=\ell$, where we need them to be equal.
+
+We use the following conditions. At a break point of $r'$, an inequality that contains $r'$ is required for both one-sided derivatives.
+
+\begin{enumerate}[label=\textup{(\arabic*)},ref=\textup{(\arabic*)},start=0]
+\item\label{induction:c0} $a>0$ and $h>0$ on $[0,1]$, $r(1)=g(1)$, and $h(1)>\log2$.
+\item\label{induction:c1} $r'(x)\ge xh(x)$ and $2r(x)-xr'(x)\ge xa(x)$ for $0\le x\le1$.
+\item\label{induction:c2} $e^{-a(x)}+e^{-h(x)}\le1$ for $x\in[0,\frac3{10}]\cup[\frac{169}{200},1]$.
+\item\label{induction:c3} The interval $[\frac3{10},\frac{169}{200}]$ is a union of finitely many closed intervals, called cells. Each cell carries fixed numbers $P,w$ with $w>0$ and
+\[
+ 0<P\le1-e^{-a(x)}\qquad\text{for all $x$ in the cell},
+\]
+and a finite menu of rows $(b,L,v,U)$ with $b,L>0$ and $0<v,U<1$, all of which satisfy \eqref{eq:A} for these $P,w$. For every $x$ in the cell there are a continuous blue schedule that satisfies \eqref{eq:B} and, for every $T\in(0,x]$, a continuous red schedule that satisfies \eqref{eq:tree:CK} and \eqref{eq:R} with some constants $C_T,K_T>0$. The schedules take values in the convex hull of the pairs $(b,L)$ of the menu, and their total variation is bounded uniformly in $x$ and $T$.
+\end{enumerate}
+
+Schedules and the inequalities quoted in \ref{induction:c3} are defined in Section~\ref{sec:tree}. In the rest of this section the certificate means the functions $g,r$ together with the cells, their parameters, menus and schedules.
+
+For $\eps>0$ and $B\ge0$ put
+\begin{equation}\label{eq:induction:E}
+ E(k,\ell)=\eps(k+\ell)^2+B(k+\ell).
+\end{equation}
+For a pair of integers $k\ge\ell\ge1$ and a colouring, consider the assertion that at least one of the following two inequalities holds:
+\begin{equation}\label{eq:induction:claim}
+ D_B(k)\ge e^{-F(k,\ell)-E(k,\ell)}\qquad\text{or}\qquad D_R(\ell)\ge e^{-R(k,\ell)-E(k,\ell)}.
+\end{equation}
+
+\begin{theorem}\label{thm:induction}
+Suppose that $g$ and $r$ satisfy conditions \ref{induction:c0}--\ref{induction:c3}. Then for every $\eps>0$ there is a number $B=B(\eps)\ge0$ with the following property. For all integers $k\ge\ell\ge1$ there is $n_0=n_0(k,\ell,\eps)$ such that every colouring of $K_n$ with $n\ge n_0$ satisfies \eqref{eq:induction:claim}.
+\end{theorem}
+
+The number $B$ depends on $\eps$ and on the certificate. It does not depend on $k$, $\ell$, $n$ or the colouring.
+
+We use the counting statement of Section~\ref{sec:tree} in the following form. Let $\eps>0$. By Proposition~\ref{prop:count} there is a number $k_1(\eps)$, which depends only on $\eps$ and the certificate, such that the following holds for every $B\ge0$ and all integers $k\ge k_1(\eps)$ and $\ell\ge2$ for which $x=\ell/k$ lies in a cell with parameter $P$. Suppose that for each $m$ with $1\le m<\ell$ the assertion \eqref{eq:induction:claim} for the pair $(k,\ell-m)$ holds in all colourings of sufficiently large order. Then \eqref{eq:induction:claim} holds for $(k,\ell)$ in every colouring of sufficiently large order whose red density is at least $P$.
+
+\subsection{Vertices of large degree}
+
+The remaining cases need only one step to a neighbourhood. This step is the one of Conlon \cite[Theorems 2 and 3]{Con2012}. He also proves by induction on the pair of orders that a colouring has many red cliques of one order or many blue cliques of the other, and he passes to the neighbourhoods of many vertices of large degree in one colour. Put
+\begin{equation}\label{eq:induction:cdelta}
+ Q=\max\Bigl\{\max_{[0,1]}a,\ \max_{[0,1]}h,\ \log2\Bigr\},\qquad c_\delta=\tfrac12e^{-Q}(1-e^{-\delta})\quad(\delta>0).
+\end{equation}
+
+\begin{lemma}\label{lem:induction:degree}
+Let $\delta>0$, $0\le\kappa\le Q$ and $n\ge1/c_\delta$. If one colour has density at least $e^{-\kappa}$ in a colouring of $K_n$, then at least $c_\delta n$ vertices have degree at least $ne^{-\kappa-\delta}$ in that colour.
+\end{lemma}
+
+\begin{proof}
+Let $\rho$ be the proportion of vertices with degree at least $ne^{-\kappa-\delta}$. The mean degree divided by $n$ is at least $(1-\frac1n)e^{-\kappa}$. Every degree divided by $n$ is at most $1$, and for the vertices not counted by $\rho$ it is at most $e^{-\kappa-\delta}$. Hence
+\[
+ \Bigl(1-\frac1n\Bigr)e^{-\kappa}\le\rho+e^{-\kappa-\delta},
+ \qquad\text{that is,}\qquad
+ \rho\ge e^{-\kappa}\Bigl(1-e^{-\delta}-\frac1n\Bigr).
+\]
+Since $n\ge1/c_\delta=2e^{Q}/(1-e^{-\delta})\ge2/(1-e^{-\delta})$, the last bracket is at least $\frac12(1-e^{-\delta})$. As $\kappa\le Q$, this gives $\rho\ge c_\delta$.
+\end{proof}
+
+\subsection{Unit steps of the exponents}
+
+Let $\Lambda$ be a common Lipschitz constant of $a$ and $h$ on $[0,1]$, and put $M_1=Q+\Lambda$. This number depends only on the certificate.
+
+\begin{lemma}\label{lem:induction:unit}
+Suppose that \ref{induction:c0} and \ref{induction:c1} hold. Let $k\ge\ell\ge1$ be integers and $x=\ell/k$. If $k>\ell$, then
+\begin{align}
+ F(k,\ell)-F(k-1,\ell)&\ge k\,a(x)-M_1,\label{eq:induction:bb}\\
+ R(k,\ell)-R(k-1,\ell)&\ge \ell\,a(x)-M_1.\label{eq:induction:br}
+\end{align}
+If $\ell\ge2$, where $k=\ell$ is allowed, then
+\begin{align}
+ F(k,\ell)-F(k,\ell-1)&\ge k\,h(x)-M_1,\label{eq:induction:rb}\\
+ R(k,\ell)-R(k,\ell-1)&\ge \ell\,h(x)-M_1.\label{eq:induction:rr}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Write $y$ for the ratio of the second argument to the first. At every point with $0<y\le1$ the partial derivatives of $F$ are
+\[
+ \partial_kF=k(2g(y)-yh(y))=k\,a(y),\qquad \partial_\ell F=k\,h(y).
+\]
+Except at the finitely many ratios $y$ where $r'$ has a break, condition \ref{induction:c1} gives
+\[
+ \partial_kR=k(2r(y)-yr'(y))\ge ky\,a(y)=\ell\,a(y),\qquad
+ \partial_\ell R=k\,r'(y)\ge ky\,h(y)=\ell\,h(y).
+\]
+A continuous piecewise polynomial function is absolutely continuous. Along each of the unit segments below, $R$ is therefore the integral of its derivative, and the finitely many breaks do not matter.
+
+Let $k>\ell$ and consider the segment from $(k-1,\ell)$ to $(k,\ell)$. For $s\in[k-1,k]$ we have $\ell\le k-1\le s$, so the ratio $\ell/s$ stays in $(0,1]$, and
+\[
+ 0\le\frac\ell s-\frac\ell k\le\frac{\ell}{k(k-1)}\le\frac1k .
+\]
+Hence $a(\ell/s)\ge a(x)-\Lambda/k$. Integration over $s$ gives
+\[
+ F(k,\ell)-F(k-1,\ell)=\int_{k-1}^k s\,a(\ell/s)\dd s\ge(k-1)a(x)-\Lambda\ge k\,a(x)-Q-\Lambda
+\]
+and
+\[
+ R(k,\ell)-R(k-1,\ell)\ge\int_{k-1}^k\ell\,a(\ell/s)\dd s\ge\ell\,a(x)-\frac{\ell\Lambda}k\ge\ell\,a(x)-\Lambda .
+\]
+
+Now let $\ell\ge2$ and consider the segment from $(k,\ell-1)$ to $(k,\ell)$. For $u\in[\ell-1,\ell]$ the ratio $u/k$ lies in $(0,1]$ and differs from $x$ by at most $1/k$. Hence
+\[
+ F(k,\ell)-F(k,\ell-1)=\int_{\ell-1}^{\ell}k\,h(u/k)\dd u\ge k\,h(x)-\Lambda
+\]
+and
+\[
+ R(k,\ell)-R(k,\ell-1)\ge\int_{\ell-1}^{\ell}u\,h(u/k)\dd u\ge(\ell-1)h(x)-\Lambda\ge\ell\,h(x)-Q-\Lambda .\qedhere
+\]
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:induction}}
+
+\subsubsection*{Order of the constants}
+Fix $\eps>0$. The constants are chosen in the following order.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Put $\delta=\eps/4$. This fixes $c_\delta$ by \eqref{eq:induction:cdelta}.
+\item Choose an integer $k_0\ge k_1(\eps)$ such that
+\begin{equation}\label{eq:induction:k0}
+ \eps k\ \ge\ \delta k+M_1+\log\frac2{c_\delta}\qquad\text{for all }k\ge k_0 .
+\end{equation}
+This is possible because $\delta<\eps$. The number $k_0$ depends only on $\eps$ and the certificate.
+\item Choose $B$ from the finitely many pairs with $2\le\ell\le k<k_0$, as described next.
+\item For each pair $(k,\ell)$ choose $n_0(k,\ell,\eps)$ after the numbers $n_0$ of all pairs with a smaller sum.
+\end{enumerate}
+There is no circularity in (b) and (c), since the arguments for $k\ge k_0$ work for every $B\ge0$.
+
+\subsubsection*{Red target one}
+If $\ell=1$, then $D_R(1)=1$. Since $R(k,1)$ and $E(k,1)$ are nonnegative, the second inequality in \eqref{eq:induction:claim} holds for all $n\ge1$ and all $B\ge0$.
+
+\subsubsection*{Small pairs}
+Let $2\le\ell\le k<k_0$ and put $M=\binom{k+\ell-2}{k-1}$. Then $M\ge\binom k{k-1}=k$. Every colouring of $K_M$ contains a blue $k$-clique or a red $\ell$-clique. This is the bound of Erd\H os and Szekeres \cite{ES1935}. It holds when one of the two orders is $1$. Otherwise Pascal's identity shows that a given vertex has at least $\binom{k+\ell-3}{k-2}$ blue neighbours or at least $\binom{k+\ell-3}{k-1}$ red neighbours, and induction applies to the pair $(k-1,\ell)$ or $(k,\ell-1)$ inside that neighbourhood. For this bound the order of $k$ and $\ell$ plays no role.
+
+Consider a colouring of $K_n$ with $n\ge M$. For one of the two alternatives, at least half of the $M$-subsets of the vertex set contain the clique in question. Let $j$ be its order, so $j=k$ for blue and $j=\ell$ for red, and $j\le k\le M$. Let $p$ be the proportion of $j$-subsets that span a clique of that colour. The average number of such cliques in an $M$-subset is $p\binom Mj$, and it is at least $\frac12$. Hence $p\ge1/(2\binom Mj)$. The corresponding ordered density is $p\,n(n-1)\cdots(n-j+1)/n^j$. For all sufficiently large $n$ it is at least $p/2\ge1/(4\binom Mj)$. We take
+\[
+ B=\max\log\Bigl(4\binom Mj\Bigr),
+\]
+where the maximum is over all pairs with $2\le\ell\le k<k_0$ and $j\in\{k,\ell\}$. If there are no such pairs, we take $B=0$. Since $F$, $R$ are positive and $E(k,\ell)\ge B$, the assertion \eqref{eq:induction:claim} holds for all pairs with $k<k_0$ when $n$ is sufficiently large. From now on $B$ is fixed.
+
+\subsubsection*{The remaining pairs}
+Let $k\ge k_0$ and $2\le\ell\le k$, and suppose that the assertion of the theorem holds for all pairs with a smaller sum. Because $\ell\le k$, every pair is covered either by this case or by the two previous ones. Write $x=\ell/k$. We always take $n$ sufficiently large for the fixed pair $(k,\ell)$.
+
+Suppose first that $k>\ell$. There are three possibilities.
+\begin{itemize}
+\item Let $x\in[\frac3{10},\frac{169}{200}]$. Choose a cell that contains $x$, with parameter $P$. If the red density is at least $P$, then Proposition~\ref{prop:count} gives \eqref{eq:induction:claim}. Its hypothesis holds, because the pairs $(k,\ell-m)$ with $1\le m<\ell$ have a smaller sum and a positive second entry. If the red density is less than $P$, then the blue density is greater than $1-P\ge e^{-a(x)}$. In this case we choose blue as the pivot colour and put $\kappa=a(x)$.
+\item Let $x\notin[\frac3{10},\frac{169}{200}]$ and let the red density be at least $e^{-h(x)}$. We choose red as the pivot colour and put $\kappa=h(x)$.
+\item Let $x\notin[\frac3{10},\frac{169}{200}]$ and let the red density be less than $e^{-h(x)}$. By condition \ref{induction:c2} the blue density is greater than $1-e^{-h(x)}\ge e^{-a(x)}$. We choose blue as the pivot colour and put $\kappa=a(x)$.
+\end{itemize}
+
+Now suppose that $k=\ell$. Then $F(k,k)=k^2g(1)=k^2r(1)=R(k,k)$, so the assertion \eqref{eq:induction:claim} for the pair $(k,k)$ does not change when the two colours are exchanged. We may therefore assume that the red density is at least $\frac12$. We choose red as the pivot colour and put $\kappa=\log2$.
+
+In all cases that are still open, the pivot colour has density at least $e^{-\kappa}$, and $0<\kappa\le Q$. Define the child pair $(k',\ell')$ to be $(k-1,\ell)$ if the pivot colour is blue and $(k,\ell-1)$ if it is red. Blue is used only for $k>\ell$, and red only for $\ell\ge2$. Hence $k'\ge\ell'\ge1$, and the induction hypothesis applies to the child pair.
+
+\subsubsection*{One step to a neighbourhood}
+By Lemma~\ref{lem:induction:degree} there are at least $c_\delta n$ vertices $v$ whose neighbourhood $N(v)$ in the pivot colour has at least $ne^{-\kappa-\delta}$ elements. These sizes tend to infinity with $n$. For $n$ sufficiently large we can therefore apply the induction hypothesis for $(k',\ell')$ to the colouring induced on each of these sets $N(v)$. Each such $v$ gives an output colour, namely a colour for which the inequality in \eqref{eq:induction:claim} holds in $N(v)$. If both colours qualify we choose one arbitrarily. Some output colour occurs for at least $c_\delta n/2$ of these vertices. Fix it, and call the corresponding vertices $v$ good.
+
+Let $j$ be the target order of the output colour for the pair $(k,\ell)$, so $j=k$ for blue and $j=\ell$ for red. Let $d=1$ if the output colour is the pivot colour and $d=0$ otherwise. Then the target order for the child pair is $j-d\ge1$. Let $C$ be the cost of the output colour for the pair $(k,\ell)$, that is, $C=F(k,\ell)$ for blue and $C=R(k,\ell)$ for red. Let $C'$ be the cost of the same colour for the child pair. For each good $v$ the set $N(v)$ contains at least
+\[
+ \abs{N(v)}^{\,j-d}e^{-C'-E(k',\ell')}\ \ge\ n^{j-d}\exp\bigl(-(j-d)(\kappa+\delta)-C'-E(k',\ell')\bigr)
+\]
+ordered cliques of order $j-d$ in the output colour.
+
+If $d=1$, we put $v$ in front of each of these cliques. This gives ordered cliques of order $j$ in the output colour, and cliques that come from different $v$ are different because their first vertices differ. The total number is at least $c_\delta n/2$ times the last bound. If $d=0$, the cliques already have order $j$, and each of them is counted for at most $n$ vertices $v$. The number of different ones is at least $c_\delta/2$ times the last bound. In both cases the density $D$ of ordered $j$-cliques in the output colour satisfies
+\begin{equation}\label{eq:induction:count}
+ D\ \ge\ \frac{c_\delta}2\exp\bigl(-(j-d)(\kappa+\delta)-C'-E(k',\ell')\bigr).
+\end{equation}
+
+\subsubsection*{Comparison of the costs}
+We claim that
+\begin{equation}\label{eq:induction:gain}
+ C-C'\ge j\kappa-M_1 .
+\end{equation}
+For $k>\ell$ this is Lemma~\ref{lem:induction:unit}. The four combinations of pivot colour and output colour correspond to its four inequalities as follows.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+pivot & output & lower bound for $C-C'$ & source\\
+\midrule
+blue & blue & $k\,a(x)-M_1$ & \eqref{eq:induction:bb}\\
+blue & red & $\ell\,a(x)-M_1$ & \eqref{eq:induction:br}\\
+red & blue & $k\,h(x)-M_1$ & \eqref{eq:induction:rb}\\
+red & red & $\ell\,h(x)-M_1$ & \eqref{eq:induction:rr}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $k=\ell$ the pivot is red, and the last two rows hold with $x=1$. Since $h(1)>\log2=\kappa$ by condition \ref{induction:c0}, they imply \eqref{eq:induction:gain}.
+
+The child pair has sum $k+\ell-1$, so
+\[
+ E(k,\ell)-E(k',\ell')=\eps\bigl(2(k+\ell)-1\bigr)+B\ \ge\ \eps k .
+\]
+We also have $(j-d)(\kappa+\delta)\le j\kappa+k\delta$. By \eqref{eq:induction:gain} and \eqref{eq:induction:k0},
+\begin{align*}
+ C+E(k,\ell)
+ &\ge C'+j\kappa-M_1+E(k',\ell')+\eps k\\
+ &\ge C'+j\kappa+k\delta+E(k',\ell')+\log\frac2{c_\delta}\\
+ &\ge C'+(j-d)(\kappa+\delta)+E(k',\ell')+\log\frac2{c_\delta}.
+\end{align*}
+Together with \eqref{eq:induction:count} this gives $D\ge e^{-C-E(k,\ell)}$, which is one of the two inequalities in \eqref{eq:induction:claim}. Only finitely many conditions on $n$ were imposed for the given pair, and none of them depends on the colouring. This completes the induction and the proof of Theorem~\ref{thm:induction}.\qed
+
+\subsection{Proof of Theorem~\ref{thm:asym}}
+
+By Proposition~\ref{prop:certificate} there are functions $g,r$ that satisfy conditions \ref{induction:c0}--\ref{induction:c3} and
+\[
+ g(1)=r(1)=\gamma=\frac{763770671970521854168069}{10^{24}}<\log2.146355 .
+\]
+Fix $\eps>0$ and let $B(\eps)$ be the number from Theorem~\ref{thm:induction}. Let $t\ge2$, and apply the theorem with $k=\ell=t$. We have $F(t,t)=R(t,t)=\gamma t^2$ and $E(t,t)=4\eps t^2+2B(\eps)t$. Hence for all sufficiently large $n$ every colouring of $K_n$ satisfies
+\[
+ D_R(t)+D_B(t)\ge\exp\bigl(-(\gamma+4\eps)t^2-2B(\eps)t\bigr).
+\]
+A set of $t\ge2$ vertices cannot span both a red and a blue clique. The number of ordered monochromatic cliques of order $t$ is therefore $t!\,N_t$, and
+\[
+ \frac{N_t}{\binom nt}=\frac{t!\,N_t}{n(n-1)\cdots(n-t+1)}\ge\frac{t!\,N_t}{n^t}=D_R(t)+D_B(t).
+\]
+We take the minimum over all colourings and let $n\to\infty$ with $t$ and $\eps$ fixed. This gives
+\[
+ c_t\ge\exp\bigl(-(\gamma+4\eps)t^2-2B(\eps)t\bigr),
+ \qquad\text{so}\qquad
+ \frac{-\log c_t}{t^2}\le\gamma+4\eps+\frac{2B(\eps)}t
+\]
+for every $t\ge2$. Since $B(\eps)$ depends on $\eps$, we first let $t\to\infty$ with $\eps$ fixed. The upper limit of the left side is at most $\gamma+4\eps$. This holds for every $\eps>0$, and letting $\eps\to0$ we obtain
+\[
+ \limsup_{t\to\infty}\frac{-\log c_t}{t^2}\le\gamma .
+\]
+Finally, $\gamma<\log2.146355$ is a strict inequality. Hence $-\log c_t<t^2\log2.146355$ for all sufficiently large $t$, which is the last assertion of Theorem~\ref{thm:asym}.\qed
+
+The argument gives no useful bound for the value of $t$ from which $c_t\ge2.146355^{-t^2}$ holds, because we do not estimate $k_0$ and $B(\eps)$.

@@ -1,0 +1,386 @@
+\section{Seven vertices}\label{sec:seven}
+
+Throughout this section we put
+\begin{equation}\label{eq:seven:T}
+ T=\frac{2250}{10^{11}} .
+\end{equation}
+
+\begin{theorem}\label{thm:seven}
+Let a finite set carry a probability distribution and let $W$ be a symmetric matrix on it with entries in $[0,1]$. Then $R_7+B_7\ge T$. Consequently $c_7\ge 2250/10^{11}$, and for every symmetric measurable $W\colon[0,1]^2\to[0,1]$ the homomorphism densities of $K_7$ in $W$ and in $1-W$ have sum at least $T$.
+\end{theorem}
+
+\subsection{Inputs and conventions}\label{sec:seven:inputs}
+
+We work in the finite model. Labels are sampled independently from the given weights. Conditional on the labels, the edge between two positions is red with the probability given by $W$, independently for different pairs of positions. This includes pairs of positions with the same label, for which the diagonal entries of $W$ are used. All expectations $\E_x$, $\E_{x,y}$ are over independent labels with the given law.
+
+The proof uses four inequalities from Theorem~\ref{thm:flags} and Table~\ref{tab:flags}, the first one with a smaller constant. For every finite model,
+\begin{equation}\label{eq:seven:flags}
+ R_5+B_7\ge v_*,\qquad \tfrac32R_6+B_6\ge v_{3/2},\qquad 2R_6+B_6\ge v_2,\qquad 3R_6+B_6\ge v_3,
+\end{equation}
+where the constants are
+\[
+ 10^{11}(v_*,v_{3/2},v_2,v_3)=(1610000,\,3493000,\,3614000,\,3794000).
+\]
+Since $W$ is arbitrary, \eqref{eq:seven:flags} also holds with the two colours exchanged, and for every other probability distribution on the same labels.
+
+We say that a probability distribution on the labels is the law with \emph{density proportional to} a function $f\ge0$ if it arises from the given one by multiplying the weights by $f$ and normalizing. If the total mass of $f$ is zero, the law is not defined. It then occurs only in terms that carry a power of this mass as a factor, and such terms are read as zero.
+
+Several steps below have predecessors. The passage from six to seven vertices by counting how an additional vertex is joined to a clique, and the interpolation between inequalities with different weights on the two colours, build on Tiruviluamala \cite{Tir2026}. The use of the mixed neighbourhood of an edge, that is, of the vertices joined in red to one end and in blue to the other, is related to Arifuddin \cite{Ari2026}. The main further steps are the count of partial incidences in Lemmas~\ref{lem:seven:outer} and~\ref{lem:seven:inner}, the reweighting by codegrees in Lemma~\ref{lem:seven:codegree} and the exchange in Lemma~\ref{lem:seven:exchange}.
+
+\subsection{Optimal weights}
+
+We first bound a clique probability by the next smaller one.
+
+\begin{lemma}\label{lem:seven:holder}
+In every finite model $R_i\le R_{i-1}^{i/(i-1)}$ and $B_i\le B_{i-1}^{i/(i-1)}$ for $i\ge3$.
+\end{lemma}
+\begin{proof}
+Take as independent coordinates the $i$ labels and one uniform variable for each pair of positions, which decides the colour of that edge. For $1\le j\le i$ let $f_j$ be the indicator that all positions other than $j$ span a red clique. Every edge lies in $i-2\ge1$ of these faces, so $\prod_jf_j$ is the indicator of a red clique on all $i$ positions. A label occurs in $i-1$ of the factors and an edge variable in $i-2$ of them. We integrate one coordinate after the other and use H\"older's inequality with exponent $i-1$ each time, where missing factors are replaced by $1$. This replaces every factor by its partial $L^{i-1}$ norm. At the end we obtain $\E\prod_jf_j\le\prod_j\norm{f_j}_{i-1}=R_{i-1}^{i/(i-1)}$. The blue case is the same.
+\end{proof}
+
+Fix $W$. The function $R_7+B_7$ of the weights is continuous, so it attains its minimum on the probability simplex. It suffices to prove the first claim of Theorem~\ref{thm:seven} for minimizing weights. We remove all labels of weight zero and write $M=R_7+B_7$ for the minimum. Let $Q_R(x)$ and $Q_B(x)$ be the conditional probabilities that seven positions span a red, respectively blue, clique, given that the first label is $x$.
+
+\begin{lemma}\label{lem:seven:stationary}
+For the minimizing weights, $Q_R(x)+Q_B(x)=M$ for every label $x$.
+\end{lemma}
+\begin{proof}
+As a polynomial in the weights $w_x$, the function $R_7+B_7$ is homogeneous of degree seven, and by symmetry of the positions its partial derivative with respect to $w_x$ is $7(Q_R(x)+Q_B(x))$. All weights are positive, so weight can be moved in either direction between two labels, and at the minimum the derivative of such a move is zero. Hence $Q_R(x)+Q_B(x)$ does not depend on $x$. Its average is $R_7+B_7=M$.
+\end{proof}
+
+From now on we fix the minimizing weights and suppose for a contradiction that
+\begin{equation}\label{eq:seven:assume}
+ M<T .
+\end{equation}
+Since $(11/200)^6>2.76\cdot10^{-8}>T$, this gives $M^{1/6}<11/200$.
+
+Let $d_x=\E_zW_{xz}$ be the red degree of $x$ and put $m=m(x)=\max(d_x,1-d_x)\ge\frac12$. An \emph{orientation} at $x$ is the choice of one of the two colours. The colour of larger degree gives the majority orientation and the other one the minority orientation, with ties broken arbitrarily. For an orientation we call the chosen colour red and the other one blue, so that $R_i$, $B_i$ and the word red refer to the chosen colour. Let $d$ be the probability of joining $x$ in the chosen colour, and let $H$ be the law of a label conditional on this event. We put
+\begin{equation}\label{eq:seven:dq}
+ (d,q)=(m,2m-1)\ \text{(majority)},\qquad (d,q)=(1-m,0)\ \text{(minority)}.
+\end{equation}
+A sum $\sum$ without an index is over the two orientations at $x$. The number $d^6R_6(H)$ is the one of $Q_R(x),Q_B(x)$ that belongs to the chosen colour. We write $Q_{\mathrm{opp}}(x)$ for the other one. It is computed in the original model, not in $H$.
+
+The eight-cliques are bounded as follows. By Lemma~\ref{lem:seven:holder} in $H$, and since the two numbers $d^6R_6(H)$ at $x$ are nonnegative with sum $M$ and so are at most $M$,
+\begin{equation}\label{eq:seven:eight}
+ R_8+B_8=\E_x\sum d^7R_7(H)\le\E_x\sum\bigl(d^6R_6(H)\bigr)^{7/6}\le M^{1/6}M\le\tfrac{11}{200}M .
+\end{equation}
+
+\subsection{Incidences with a clique at the root}
+
+We define two functions, where $a_+=\max(a,0)$:
+\begin{equation}\label{eq:seven:L}
+ L(d)=\max\Bigl(\frac3{100},\frac6{25}-\frac7{10}\abs{2d-1}\Bigr)+\frac7{10}(1-2d)_+,\qquad \psi(m)=m+L(m).
+\end{equation}
+The function $L$ is at least $3/100$. It is nonincreasing on $[0,1]$: it equals $\frac3{100}+\frac7{10}(1-2d)$ for $d\le\frac7{20}$ and $\frac6{25}$ for $\frac7{20}\le d\le\frac12$, and for $d\ge\frac12$ only the first term remains. The maximum in \eqref{eq:seven:L} depends only on $\abs{2d-1}$, so $L(1-m)-L(m)=\frac7{10}(2m-1)$ for $m\ge\frac12$.
+
+Let $D$ be the probability that seven positions span a monochromatic clique whose first position is joined to an eighth position in the other colour, that is,
+\begin{equation}\label{eq:seven:D}
+ D=\E_x\bigl[(1-d_x)Q_R(x)+d_xQ_B(x)\bigr].
+\end{equation}
+
+\begin{lemma}\label{lem:seven:root}
+We have
+\[
+ M\,\E\psi(m)=D+\E_x\sum\Bigl[\frac3{10}\,q\,d^6R_6(H)+L(d)\,Q_{\mathrm{opp}}(x)\Bigr].
+\]
+\end{lemma}
+\begin{proof}
+We expand the right side at one label $x$. The clique probability $Q$ of the majority colour has the coefficient $1-m$ from \eqref{eq:seven:D}, the coefficient $\frac3{10}(2m-1)$ from the majority orientation, and $L(1-m)$ from the minority orientation, for which it is $Q_{\mathrm{opp}}$. The sum is $1-m+\frac3{10}(2m-1)+\frac7{10}(2m-1)+L(m)=m+L(m)$. The clique probability of the minority colour has the coefficient $m+L(m)$, because $q=0$ in the minority orientation. Hence the right side at $x$ is $\psi(m)(Q_R(x)+Q_B(x))$. This is $\psi(m)M$ by Lemma~\ref{lem:seven:stationary}.
+\end{proof}
+
+In an orientation at $x$ and for a label $y$ sampled from $H$, let $s=s(y)$ be the red degree of $y$ in the model $H$. Let $U$ and $V$ be the laws of a label sampled from $H$ conditional on being joined to $y$ in red, respectively in blue. The colour names in $U$ and $V$ are those of the orientation at $x$. We also put
+\begin{equation}\label{eq:seven:beta}
+ \beta=\min\Bigl(\frac{7q}{25d},\frac2{25}\Bigr)\ \text{ if }d>0,\qquad \beta=0\ \text{ if }d=0 .
+\end{equation}
+By definition $0\le\beta\le\frac2{25}$ and $\beta d\le\frac{7q}{25}$.
+
+\begin{lemma}\label{lem:seven:outer}
+We have
+\begin{multline*}
+ D\ge\frac{M-R_8-B_8}7+\E_x\sum d^7\Bigl[\frac67B_7(H)+(5-5\beta)\,\E_{y\in H}(1-s)^6R_6(V)\\
+ +\beta\,\E_{y\in H}s^5(5-6s)R_5(U)\Bigr].
+\end{multline*}
+\end{lemma}
+\begin{proof}
+Consider seven positions that span a red clique and an extra position, and let $J$ be the number of red edges between them. By symmetry of the seven positions, the first term of \eqref{eq:seven:D} is the expectation of the indicator of the clique times $(7-J)/7$. For $0\le J\le7$ we split this factor as
+\[
+ \frac{7-J}7=\frac17\1_{J<7}+\frac{(6-J)_+}7 .
+\]
+The first part contributes $(R_7-R_8)/7$, because $J=7$ means that all eight positions span a red clique.
+
+In the second part consider $J=0$, where the factor is $\frac67$. The extra position is joined in blue to all seven clique positions. We take it as the root $x$, with blue as the chosen colour. The seven positions are then sampled from $H$ and span a clique in the colour that is not chosen. This gives $\frac67d^7B_7(H)$ in this orientation.
+
+Now let $J\ge1$. We divide the factor $(6-J)_+/7$ equally among the $J$ clique positions that are joined in red to the extra position, and take such a position as the root $x$, with red as the chosen colour. By exchangeability we may fix the root to be the first position and multiply by seven. The other six clique positions and the extra position are all joined to $x$ in red, so they are seven samples from $H$, with the factor $d^7$. Let $j=J-1$ be the number of red edges between the extra position and the six remaining clique positions. The remaining factor is
+\[
+ f(j)=7\cdot\frac1J\cdot\frac{(6-J)_+}7=\frac{(5-j)_+}{j+1}.
+\]
+We claim that
+\[
+ f(j)\ge(5-5\beta)\1_{j=0}+\beta(5-j)\qquad(0\le j\le6).
+\]
+For $j=0$ both sides are $5$. For $1\le j\le4$ the claim is $\beta\le\frac1{j+1}$, which follows from $\beta\le\frac15$. For $j\ge5$ the right side is at most zero.
+
+It remains to multiply the right side of the claim by the indicator that the six positions span a red clique and to take expectations in $H$. For the first term let $y$ be the extra position. All six clique positions are joined to it in blue, which gives $\E_{y\in H}(1-s)^6R_6(V)$. The indicator of the clique alone has expectation $R_6(H)=\E_{y\in H}s^5R_5(U)$, where $y$ is the first clique position. The expectation of $j$ times this indicator is $6\,\E_{y\in H}s^6R_5(U)$: here $y$ is a designated clique position that is joined in red to the extra position, and the five other clique positions are joined to $y$ in red as well. Together the second term gives $\beta\,\E_{y\in H}s^5(5-6s)R_5(U)$.
+
+The second term of \eqref{eq:seven:D} is treated in the same way with the colours exchanged. The sum of the two contributions is the stated bound.
+\end{proof}
+
+\subsection{Incidences inside a neighbourhood}
+
+Conditioning on the first position of a clique gives the identities
+\begin{equation}\label{eq:seven:cond}
+ R_6(H)=\E_{y\in H}s^5R_5(U),\qquad B_7(H)=\E_{y\in H}(1-s)^6B_6(V).
+\end{equation}
+In the majority orientation we also use a second lower bound for $B_7(H)$. It depends on the optimality of the weights and on \eqref{eq:seven:assume}, and it does not hold for every finite model.
+
+\begin{lemma}\label{lem:seven:inner}
+In the majority orientation at any label,
+\[
+ B_7(H)\ge\frac{49}{50}\,\E_{y\in H}\Bigl[s^7B_7(U)+\frac76(1-s)^7B_6(V)\Bigr].
+\]
+\end{lemma}
+\begin{proof}
+Consider seven positions in $H$ that span a blue clique and an extra position in $H$. Now let $J$ be the number of blue edges between them. For $0\le J\le7$ we have
+\[
+ 1\ge\1_{J=0}+\frac J7+\frac17\1_{1\le J\le6}.
+\]
+We multiply by the indicator of the clique and take expectations. If $J=0$, we condition on the extra position $y$ and obtain $\E_{y\in H}s^7B_7(U)$. For the term $J/7$ we condition on a designated clique position $y$. The extra position and the six other clique positions are joined to $y$ in blue, which gives $\E_{y\in H}(1-s)^7B_6(V)$. The last indicator is $1-\1_{J=0}-\1_{J=7}$, and for $J=7$ all eight positions span a blue clique. After rearranging,
+\begin{equation}\label{eq:seven:inner}
+ \frac67B_7(H)\ge\frac67\,\E_{y\in H}s^7B_7(U)+\E_{y\in H}(1-s)^7B_6(V)-\frac17B_8(H).
+\end{equation}
+We bound $B_8(H)$. For a label $y$, the number $(1-s)^6B_6(V)$ is the probability in $H$ of a blue seven-clique with first label $y$. If we write it as an expectation over the original weights, then each of the six other positions carries a factor equal to its probability of joining $x$ in the chosen colour, divided by $d$. These probabilities are at most one, so $(1-s)^6B_6(V)\le d^{-6}Q_{\mathrm{opp}}^{x}(y)$, where $Q_{\mathrm{opp}}^{x}(y)$ is the clique probability at $y$ in the original model in the colour not chosen at $x$. By Lemma~\ref{lem:seven:stationary} this is at most $M/d^6$. With Lemma~\ref{lem:seven:holder} in $V$ and $d\ge\frac12$ we get
+\[
+ B_8(H)=\E_{y\in H}(1-s)^7B_7(V)\le\E_{y\in H}\bigl((1-s)^6B_6(V)\bigr)^{7/6}\le\frac{M^{1/6}}d\,B_7(H)\le\frac{11}{100}B_7(H).
+\]
+We insert this into \eqref{eq:seven:inner} and multiply by $\frac76$. The left side becomes $\bigl(1+\frac{11}{600}\bigr)B_7(H)$, and $\frac{600}{611}\ge\frac{49}{50}$.
+\end{proof}
+
+We now collect the terms. Let $b=b(m)\in[0,1]$ be a number that depends only on $m$. It will be chosen in Section~\ref{sec:seven:scalar}. In the majority orientation we use Lemma~\ref{lem:seven:inner} with weight $b$ and the second identity in \eqref{eq:seven:cond} with weight $1-b$. In the minority orientation we put $b=0$ and use only the identity. We define
+\begin{equation}\label{eq:seven:constants}
+ \kappa=\frac{44}{25},\qquad \omega=\frac{49}{25}\ \text{(majority)},\qquad\omega=\frac{59}{25}\ \text{(minority)},
+\end{equation}
+and the functions
+\begin{align}
+ P(d,q,s,b)&=d^6s^5\,v_*\min\Bigl(\frac3{10}q+\beta d(5-6s),\ \frac{21}{25}\,b\,d\,s^2\Bigr),\label{eq:seven:P}\\
+ Y(b,s)&=\frac67(1-b)+\frac{49}{50}\,b(1-s),\label{eq:seven:Y}\\
+ \Psi_\omega(Y)&=\min\bigl\{v_3Y,\ (3v_2-2v_3)Y+(v_3-v_2)\omega\bigr\}.\label{eq:seven:Psi}
+\end{align}
+
+\begin{lemma}\label{lem:seven:collect}
+In each orientation with $d>0$,
+\begin{multline*}
+ \frac3{10}q\,d^6R_6(H)+d^7\Bigl[\frac67B_7(H)+(5-5\beta)\,\E_{y\in H}(1-s)^6R_6(V)+\beta\,\E_{y\in H}s^5(5-6s)R_5(U)\Bigr]\\
+ \ge\E_{y\in H}\Bigl[P(d,q,s,b)+d^7(1-s)^6\Bigl(\Psi_\omega(Y(b,s))+\frac32\kappa R_6(V)\Bigr)\Bigr].
+\end{multline*}
+\end{lemma}
+\begin{proof}
+We insert the lower bound for $B_7(H)$ and use \eqref{eq:seven:cond} for $R_6(H)$. The terms in $U$ are
+\[
+ \E_{y\in H}d^6s^5\bigl[k_1R_5(U)+k_2B_7(U)\bigr],\qquad k_1=\frac3{10}q+\beta d(5-6s),\quad k_2=\frac67\cdot\frac{49}{50}\,b\,d\,s^2=\frac{21}{25}\,b\,d\,s^2 .
+\]
+Since $5-6s\ge-1$ and $\beta d\le\frac7{25}q\le\frac3{10}q$, the coefficient $k_1$ is nonnegative, and so is $k_2$. Hence $k_1R_5(U)+k_2B_7(U)\ge\min(k_1,k_2)(R_5(U)+B_7(U))\ge v_*\min(k_1,k_2)$ by \eqref{eq:seven:flags}, and this gives $P$.
+
+The terms in $V$ are $\E_{y\in H}d^7(1-s)^6[(5-5\beta)R_6(V)+Y(b,s)B_6(V)]$. In the majority orientation $5-5\beta\ge\frac{23}5$, and in the minority orientation $\beta=0$. Since $\frac32\kappa=\frac{66}{25}$, in both cases $5-5\beta\ge\omega+\frac32\kappa$. It remains to show that $\omega R_6+YB_6\ge\Psi_\omega(Y)$ in the model $V$. We have $0\le Y\le\frac{49}{50}$, so $\omega\ge2Y$. If $\omega\ge3Y$, then $\omega R_6+YB_6\ge Y(3R_6+B_6)\ge v_3Y$. If $2Y\le\omega\le3Y$, then
+\[
+ \omega R_6+YB_6=(3Y-\omega)(2R_6+B_6)+(\omega-2Y)(3R_6+B_6)\ge(3Y-\omega)v_2+(\omega-2Y)v_3 ,
+\]
+and the right side is the second entry in \eqref{eq:seven:Psi}. In each case the bound is one of the two entries, hence at least their minimum.
+\end{proof}
+
+The term $\frac32\kappa R_6(V)$ is kept for a second application of a six-clique inequality, which we prepare next.
+
+\subsection{Reweighting a mixed neighbourhood by codegrees}
+
+In this subsection we fix one of the two colours globally, call it red, and let $W$ be its matrix. For labels $x,y$ let
+\begin{equation}\label{eq:seven:codegree}
+ u_{xy}=\E_zW_{xz}W_{yz},\qquad v_{xy}=\E_zW_{xz}(1-W_{yz})=d_x-u_{xy}
+\end{equation}
+be the red codegree and the mass of the mixed neighbourhood. Let $V_{xy}$ be the law with density proportional to $z\mapsto W_{xz}(1-W_{yz})$. In the red orientation at $x$, for $y$ sampled from $H$, this is the law $V$ of the previous subsections, and $v_{xy}=d_x(1-s)$. Since $y$ has density $W_{xy}/d_x$ in $H$, we have for every bounded function $K$ the identity
+\begin{equation}\label{eq:seven:change}
+ \E_xd_x^7\,\E_{y\in H}(1-s)^6K(x,y)=\E_{x,y}W_{xy}v_{xy}^6K(x,y).
+\end{equation}
+
+We reweight the mixed neighbourhood by
+\begin{equation}\label{eq:seven:rho}
+ \rho_y(z)=\min\Bigl(1,\Bigl(\frac{L(d_y)}{\kappa u_{yz}}\Bigr)^{1/6}\Bigr),\qquad \rho_y(z)=1\ \text{ if }u_{yz}=0 .
+\end{equation}
+Since $L\ge\frac3{100}$, we have $0<\rho_y(z)\le1$. Let $a_{xy}=\E_zW_{xz}(1-W_{yz})\rho_y(z)$, and let $\widehat V_{xy}$ be the law with density proportional to $z\mapsto W_{xz}(1-W_{yz})\rho_y(z)$. Then $a_{xy}\le v_{xy}$, and $a_{xy}=0$ exactly when $v_{xy}=0$.
+
+\begin{lemma}\label{lem:seven:codegree}
+For every label $y$,
+\begin{equation}\label{eq:seven:aux}
+ L(d_y)\,Q_B(y)\ge\kappa\,\E_xW_{xy}\,a_{xy}^6\,B_6(\widehat V_{xy}).
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:seven:reserve}
+ \frac32\kappa\,\E_{x,y}W_{xy}v_{xy}^6R_6(V_{xy})+\E_yL(d_y)Q_B(y)\ge\kappa v_{3/2}\,\E_{x,y}W_{xy}a_{xy}^6 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By definition of $\widehat V_{xy}$ we have
+\[
+ a_{xy}^6B_6(\widehat V_{xy})=\E_{z_1,\dots,z_6}\prod_{i=1}^6W_{xz_i}(1-W_{yz_i})\rho_y(z_i)\prod_{i<j}(1-W_{z_iz_j}).
+\]
+Fix $y,z_1,\dots,z_6$ and let $\sigma=\E_xW_{xy}\prod_{i=1}^6W_{xz_i}$ be the mass of the labels joined in red to all of them. Then $\sigma\le u_{yz_i}$ for every $i$. We claim that
+\begin{equation}\label{eq:seven:sigma}
+ \kappa\,\sigma\prod_{i=1}^6\rho_y(z_i)\le L(d_y).
+\end{equation}
+This is clear if $\sigma=0$. If $\sigma>0$, then all $u_{yz_i}$ are positive and $\rho_y(z_i)\le(L(d_y)/(\kappa\sigma))^{1/6}$ for each of the six indices. The product of these six bounds is $L(d_y)/(\kappa\sigma)$. We multiply \eqref{eq:seven:sigma} by $\prod_i(1-W_{yz_i})\prod_{i<j}(1-W_{z_iz_j})$ and average over $z_1,\dots,z_6$. The right side becomes $L(d_y)Q_B(y)$ and the left side becomes the right side of \eqref{eq:seven:aux}. Equal labels among the $z_i$ need no special treatment, since the factors belong to different pairs of positions.
+
+For the second claim, the expansion of $a_{xy}^6R_6(\widehat V_{xy})$ analogous to the first display and $\rho_y\le1$ give $v_{xy}^6R_6(V_{xy})\ge a_{xy}^6R_6(\widehat V_{xy})$. We multiply this by $\frac32\kappa W_{xy}$, average over $x,y$, and add the average of \eqref{eq:seven:aux} over $y$. The inequality $\frac32R_6+B_6\ge v_{3/2}$ for the law $\widehat V_{xy}$ gives \eqref{eq:seven:reserve}.
+\end{proof}
+
+Each of the six positions $z_i$ contributes the bound by its own codegree $u_{yz_i}$, and \eqref{eq:seven:sigma} uses these six bounds at the same time.
+
+We use \eqref{eq:seven:reserve} for both global choices of the colour called red. The coefficient $\frac32\kappa$ in Lemma~\ref{lem:seven:collect} is the same for the majority and the minority orientation. Therefore the sum over the two orientations at each root can be rearranged as a sum over the two global choices, and by \eqref{eq:seven:change} the terms $\frac32\kappa R_6(V)$ of Lemma~\ref{lem:seven:collect} give the first term of \eqref{eq:seven:reserve}. The term $L(d_y)Q_B(y)$ is the summand $L(d)Q_{\mathrm{opp}}(y)$ of Lemma~\ref{lem:seven:root} for the orientation at $y$ whose chosen colour is the global one. Each of these summands is used exactly once.
+
+\subsection{Exchange of the two ends of an edge}
+
+The right side of \eqref{eq:seven:reserve} depends on the pair $x,y$. We now bound it by an average of a function of one orientation. Put
+\begin{equation}\label{eq:seven:tau}
+ \tau(d)=\frac{206}{1000}-\frac3{25}\Bigl(d-\frac12\Bigr)_+,\qquad
+ \Phi(d,v)=\min\Bigl\{d-v,\ \Bigl(\frac{L(d)\,(d-v)_+^5}\kappa\Bigr)^{1/6}\Bigr\}
+\end{equation}
+for $d\in[0,1]$ and real $v$. For $v>d$ this means $\Phi(d,v)=d-v<0$. On $[0,1]$ both $\tau$ and $L$ are positive and nonincreasing. Finally we define
+\begin{equation}\label{eq:seven:J}
+ J(d,s)=\kappa v_{3/2}\,\tau(1-d)^5\bigl[6d\,\Phi(1-d,d(1-s))-5(1-d)\,\tau(1-d)\bigr].
+\end{equation}
+
+\begin{lemma}\label{lem:seven:exchange}
+The sum over the two global choices of colour of the right side of \eqref{eq:seven:reserve} is at least $\E_x\sum\E_{y\in H}J(d,s)$. For $d=0$ the inner expectation denotes the constant $J(0,s)=-5\kappa v_{3/2}\tau(1)^6$.
+\end{lemma}
+\begin{proof}
+Fix the global colour. The tangent of the convex function $a\mapsto a^6$ at the point $\tau(d_y)$ gives $a_{xy}^6\ge\tau(d_y)^5(6a_{xy}-5\tau(d_y))$. We multiply by $W_{xy}$ and integrate over $x$:
+\begin{equation}\label{eq:seven:tangent}
+ \E_{x,y}W_{xy}a_{xy}^6\ge\E_y\Bigl[6\tau(d_y)^5\,\E_xW_{xy}a_{xy}-5d_y\tau(d_y)^6\Bigr].
+\end{equation}
+In $W_{xy}a_{xy}=\E_zW_{xy}W_{xz}(1-W_{yz})\rho_y(z)$ only $W_{xy}W_{xz}$ depends on $x$, and its integral is $u_{yz}$. By \eqref{eq:seven:rho}, $u_{yz}\rho_y(z)=\min\{u_{yz},(L(d_y)u_{yz}^5/\kappa)^{1/6}\}$. With the notation
+\[
+ \bar v_{zy}=\E_x(1-W_{zx})W_{yx}=d_y-u_{yz}
+\]
+we therefore have
+\begin{equation}\label{eq:seven:swap}
+ \E_xW_{xy}a_{xy}=\E_z(1-W_{yz})\,u_{yz}\rho_y(z)=\E_z(1-W_{yz})\,\Phi(d_y,\bar v_{zy}).
+\end{equation}
+
+Next we show that $K(d,v)=\tau(d)^5\Phi(d,v)$ satisfies
+\begin{equation}\label{eq:seven:incdiff}
+ K(d,v)+K(d',v')\ge K(d,v')+K(d',v)\qquad\text{if }d\ge d'\text{ and }v\ge v'.
+\end{equation}
+For fixed $d$ the function $K$ is continuous and piecewise smooth in $v$. Its slope is $-\tau(d)^5$ if $d-v<L(d)/\kappa$, and
+\[
+ -\frac56\,\tau(d)^5\Bigl(\frac{L(d)}{\kappa(d-v)}\Bigr)^{1/6}
+\]
+if $d-v>L(d)/\kappa$. Fix $v$. Since $\tau$ and $L$ are positive and nonincreasing, both expressions are nondecreasing in $d$. Since $d-v-L(d)/\kappa$ is strictly increasing in $d$, the only transition as $d$ increases is from the first expression to the second, where the slope jumps from $-\tau(d)^5$ up to $-\frac56\tau(d)^5$. Hence the slope in $v$ is nondecreasing in $d$ wherever it is defined. Integration over $[v',v]$ gives \eqref{eq:seven:incdiff}.
+
+We apply \eqref{eq:seven:incdiff} to the pairs $(d_y,\bar v_{zy})$ and $(d_z,\bar v_{yz})$. Since $\bar v_{zy}-\bar v_{yz}=d_y-d_z$, they are ordered in the same way, so
+\[
+ K(d_y,\bar v_{zy})+K(d_z,\bar v_{yz})\ge K(d_y,\bar v_{yz})+K(d_z,\bar v_{zy}).
+\]
+We multiply by the symmetric weight $1-W_{yz}$ and average over $y,z$. On each side the two terms are exchanged by renaming $y$ and $z$, so
+\begin{equation}\label{eq:seven:exchange}
+ \E_{y,z}(1-W_{yz})\,\tau(d_y)^5\Phi(d_y,\bar v_{zy})\ge\E_{y,z}(1-W_{yz})\,\tau(d_y)^5\Phi(d_y,\bar v_{yz}).
+\end{equation}
+
+Finally we read the result in the orientation at the root $y$ whose chosen colour is the global blue. There $d=1-d_y$. If $d>0$, let $H(y)$ be the corresponding law, with density $(1-W_{yz})/d$, and for $z$ in $H(y)$ let $s$ be the degree of $z$ in $H(y)$ in the new chosen colour. Then
+\[
+ \bar v_{yz}=\E_x(1-W_{yx})W_{zx}=d(1-s),\qquad \E_z(1-W_{yz})k(z)=d\,\E_{z\in H(y)}k(z)
+\]
+for every function $k$. By \eqref{eq:seven:tangent}, \eqref{eq:seven:swap} and \eqref{eq:seven:exchange}, the right side of \eqref{eq:seven:reserve} is at least
+\[
+ \kappa v_{3/2}\,\E_y\,\E_{z\in H(y)}\Bigl[6d\,\tau(1-d)^5\Phi(1-d,d(1-s))-5(1-d)\tau(1-d)^6\Bigr]=\E_y\,\E_{z\in H(y)}J(d,s).
+\]
+If $d=0$, the first term vanishes and the second is constant, as stated. The two global choices of colour give the two orientations at each root, once each.
+\end{proof}
+
+\subsection{The scalar inequality}\label{sec:seven:scalar}
+
+For an orientation with the parameters \eqref{eq:seven:dq} we set
+\begin{equation}\label{eq:seven:G}
+ G=P(d,q,s,b)+d^7(1-s)^6\,\Psi_\omega(Y(b,s))+J(d,s).
+\end{equation}
+The numbers $b(m)$ are as follows. Divide $[\frac12,1]$ into $150$ closed panels $[\frac12+\frac i{300},\frac12+\frac{i+1}{300}]$ with $0\le i\le149$. In the majority orientation $b(m)=b_i$ on the $i$th panel, with $b_i$ from Table~\ref{tab:seven:b}. At a common endpoint of two panels either value may be taken. In the minority orientation $b=0$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}r*{10}{r}@{}}
+\toprule
+$i_0$ & $+0$ & $+1$ & $+2$ & $+3$ & $+4$ & $+5$ & $+6$ & $+7$ & $+8$ & $+9$\\
+\midrule
+0 & 2 & 6 & 9 & 13 & 17 & 21 & 24 & 28 & 32 & 36\\
+10 & 40 & 43 & 47 & 51 & 55 & 59 & 63 & 67 & 71 & 72\\
+20 & 73 & 74 & 75 & 76 & 77 & 78 & 73 & 71 & 73 & 74\\
+30 & 75 & 76 & 77 & 78 & 79 & 80 & 81 & 82 & 83 & 84\\
+40 & 85 & 86 & 87 & 87 & 88 & 89 & 90 & 90 & 91 & 92\\
+50 & 92 & 93 & 93 & 94 & 95 & 95 & 96 & 96 & 97 & 97\\
+60 & 98 & 98 & 99 & 99 & 99 & 100 & 100 & 100 & 100 & 100\\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{The integers $100\,b_i$. The entry in the row $i_0$ and the column $+k$ belongs to $i=i_0+k$. For $70\le i\le149$ all entries are $100$.}
+\label{tab:seven:b}
+\end{table}
+
+\begin{proposition}\label{prop:seven:scalar}
+Let $\eta=-1100/10^{11}$. For every $m\in[\frac12,1]$ and every admissible value $b(m)$,
+\begin{equation}\label{eq:seven:scalar}
+ \sum\min_{0\le s\le1}\bigl\{G+\eta d^2s\bigr\}\ \ge\ T\Bigl[\psi(m)-\frac{135}{1000}\Bigr]+\eta\,(1-3m+3m^2),
+\end{equation}
+where the sum is over the majority and the minority orientation.
+\end{proposition}
+
+This is an inequality between explicit functions of $m$ and $s$. It is proved by an exact computation, which we describe in Section~\ref{sec:seven:computation}. We first deduce the theorem.
+
+\begin{proof}[Proof of Theorem~\ref{thm:seven}]
+Assume \eqref{eq:seven:assume}. By \eqref{eq:seven:eight}, $\frac17(M-R_8-B_8)\ge\frac17\cdot\frac{189}{200}M=\frac{135}{1000}M$. We combine Lemmas~\ref{lem:seven:root}, \ref{lem:seven:outer}, \ref{lem:seven:collect}, \ref{lem:seven:codegree} and~\ref{lem:seven:exchange} and obtain
+\begin{equation}\label{eq:seven:assembled}
+ M\,\E\Bigl[\psi(m)-\frac{135}{1000}\Bigr]\ge\E_x\sum\E_{y\in H}G .
+\end{equation}
+If $d=0$, then $G=J(0,s)$ does not depend on $s$, and the inner average denotes this constant. The other terms of that orientation vanish, and so does $d^2\,\E_{y\in H}s$ below.
+Expanding the products in the triangle probabilities gives Goodman's identity \cite{Goo1959} in the form
+\[
+ \E_x\sum d^2\,\E_{y\in H}s=R_3+B_3=1-3\,\E_xd_x(1-d_x)=\E(1-3m+3m^2).
+\]
+We add $\eta$ times this identity to \eqref{eq:seven:assembled}, bound the average over $y$ from below by the minimum over $s$, and use \eqref{eq:seven:scalar}. This gives
+\[
+ M\,\E\Bigl[\psi(m)-\frac{135}{1000}\Bigr]+\eta\,\E(1-3m+3m^2)\ge T\,\E\Bigl[\psi(m)-\frac{135}{1000}\Bigr]+\eta\,\E(1-3m+3m^2).
+\]
+The terms with $\eta$ cancel. Since $\psi(m)\ge\frac12+\frac3{100}>\frac{135}{1000}$, we get $M\ge T$, which contradicts \eqref{eq:seven:assume}. This proves $R_7+B_7\ge T$ for every finite model.
+
+Now let the edges of $K_n$ be coloured with two colours, where $n\ge7$. We take uniform weights on the vertices, let $W$ be the indicator of red, and colour the diagonal arbitrarily. Seven independent samples are not distinct with probability at most $\binom72/n=21/n$. Hence the proportion of monochromatic seven-sets is at least $T-21/n$, and $c_7\ge T$ follows as $n\to\infty$. Finally let $W\colon[0,1]^2\to[0,1]$ be symmetric and measurable. We sample $n$ independent uniform points and colour each pair red with the probability given by $W$, independently. The expected proportion of monochromatic seven-sets is the sum of the densities of $K_7$ in $W$ and in $1-W$. It is at least $T-21/n$ for every $n$, so it is at least $T$.
+\end{proof}
+
+\subsection{What is verified by computer}\label{sec:seven:computation}
+
+The computer is used for Proposition~\ref{prop:seven:scalar} and for the inputs \eqref{eq:seven:flags}, which are treated in Section~\ref{sec:flags}. Two programs prove \eqref{eq:seven:scalar} on all $150$ panels. They share the integers $T,\eta,v_*,v_{3/2},v_2,v_3$ (in units of $10^{-11}$) and $100b_i$, and they use different methods. Both use only integer arithmetic. We describe the methods and why they are sufficient. Write $e=1-d$ and
+\begin{equation}\label{eq:seven:phi}
+ \varphi(z,\ell)=\min\bigl(z,(\ell z_+^5/\kappa)^{1/6}\bigr),\qquad\text{so that}\quad \Phi(e,d(1-s))=\varphi\bigl(e-d(1-s),L(e)\bigr).
+\end{equation}
+
+\subsubsection*{First method: Bernstein coefficients}
+The interval $0\le s\le1$ is divided into $60$ equal parts, so that \eqref{eq:seven:scalar} is examined on rectangles in $(m,s)$. The functions $L(m)$ and $L(1-m)$ are affine on $[\frac12,1]$ except at $m=\frac{13}{20}$, the function $\beta d$ except at $m=\frac7{12}$, and $\tau(m)$, $\tau(1-m)$ are affine there. Both exceptional points are panel endpoints, so all these functions are affine on every panel.
+
+For $\ell>0$ the function $\varphi$ is jointly concave in $(z,\ell)$. For $z\ge0$ the second entry is a constant times a weighted geometric mean, and a minimum of concave functions is concave. For $z\le\ell/\kappa$ the function equals $z$, so it is linear near $z=0$, and concavity holds across this line. For fixed $s$ the arguments in \eqref{eq:seven:phi} are affine in $m$ on a panel, and for fixed $m$ they are affine in $s$. Hence $\Phi(e,d(1-s))$ is concave in each variable separately, and on every rectangle it is at least the bilinear interpolant of lower bounds for its four corner values. The program rounds the corner values down to multiples of $10^{-10}$. The sixth roots are integer roots of rounded-down integers. In $G$ the function $\Phi$ has the factor $6\kappa v_{3/2}\,d\,\tau(e)^5\ge0$, so it may be replaced by this interpolant.
+
+After this replacement, and after choosing one of the two entries in each of the minima $P$ and $\Psi_\omega$, the expression $G+\eta d^2s$ is a polynomial of degree at most seven in $m$ and in $s$ on each rectangle. We write it in the Bernstein basis of degree seven in each variable. For a product of seven affine factors that take the values $\alpha_i$ and $\alpha_i'$ at the two ends of an interval, the coefficient with index $j$ is the coefficient of $X^j$ in $\prod_i(\alpha_i+\alpha_i'X)$ divided by $\binom7j$. The Bernstein polynomials are nonnegative and have sum one. Hence a lower bound for a minimum of two polynomials is obtained by taking the smaller coefficient at each index, and this is done separately for $P$ and $\Psi_\omega$. For each orientation and each index of the variable $m$, the program takes the minimum of the coefficients over all indices of $s$ and all $60$ parts, with all divisions rounded down. This gives a polynomial in $m$ of degree at most seven that bounds $\min_s\{G+\eta d^2s\}$ from below on the panel. The program adds the two polynomials for the two orientations and checks that each of the eight coefficients is at least the corresponding coefficient of the right side of \eqref{eq:seven:scalar}.
+
+\subsubsection*{Second method: monotone boxes}
+Every panel is divided into $24$ equal boxes, which gives $3600$ boxes in $m$. In a given orientation let $[a,t]$ be the range of $d$ on a box. The terms of $G+\eta d^2s$ are bounded below for all $d\in[a,t]$ as follows.
+\begin{enumerate}[label=(\roman*)]
+\item $P$ and $d^7(1-s)^6\Psi_\omega$ are replaced by their values at $d=a$. This is allowed because they are nondecreasing in $d$ for fixed $s$ and $b$. For the first entry in $P$ we write
+\[
+ \frac3{10}q+\beta d(5-6s)=\Bigl(\frac3{10}q-\beta d\Bigr)+6\beta d(1-s).
+\]
+In the majority orientation $\frac3{10}q-\beta d=\max\bigl(\frac q{50},\frac3{10}q-\frac2{25}d\bigr)$ and $\beta d=\min(\frac7{25}q,\frac2{25}d)$, and both are nonnegative and nondecreasing in $d$. In the minority orientation $P=0$.
+\item $\eta d^2s$ is replaced by $\eta t^2s$, since $\eta<0$.
+\item In $J$ the term $-5\kappa v_{3/2}\,e\,\tau(e)^6$ is at least $-5\kappa v_{3/2}(1-a)\,\tau(1-t)^6$.
+\item The function $\varphi$ is nondecreasing in both arguments, so $\Phi(e,d(1-s))\ge\varphi(z_0,\ell_0)$ with $z_0=1-t-t(1-s)$ and $\ell_0=L(1-a)$. The factor $d\,\tau(1-d)^5$ is nondecreasing in $d$. Therefore the product $d\,\tau(1-d)^5\,\Phi(e,d(1-s))$, which occurs in $J$ with the positive factor $6\kappa v_{3/2}$, is at least the smaller of $a\,\tau(1-a)^5\varphi(z_0,\ell_0)$ and $t\,\tau(1-t)^5\varphi(z_0,\ell_0)$, whatever the sign of $\varphi$.
+\end{enumerate}
+The bound in (iv) is concave in $s$, as a minimum of two concave functions. The right side of \eqref{eq:seven:scalar} is bounded above by the larger of the two endpoint values of the convex function $\psi$ and, as $\eta<0$, by the value of $1-3m+3m^2$ at the left endpoint.
+
+The interval $0\le s\le1$ is divided into $96$ equal parts. On each part the concave bound in (iv) is replaced by its chord, with endpoint values rounded down. The remaining terms are combinations of powers of $s$ or of $1-s$. Every nonnegative multiple of a fifth, sixth or seventh power is replaced by its tangent at the midpoint, and the nonpositive multiple of $s^6$ in $P$ by its chord. Here one uses $3v_2-2v_3=3254000/10^{11}>0$ and $v_3-v_2=180000/10^{11}>0$, so that both entries of $\Psi_\omega$, multiplied by $(1-s)^6$, have nonnegative coefficients. What remains on each part is a sum of minima of affine functions, which is concave, so it suffices to check the two endpoints. The minimum over $s$ is taken separately in the two orientations, as \eqref{eq:seven:scalar} requires.
+
+Both programs confirm all the inequalities described here, and this proves Proposition~\ref{prop:seven:scalar}.
+
+\subsection{Comparison with another proof}
+
+The bound $c_7\ge2231/10^{11}$ was released by jamesal1 \cite{JA2026} on 17 December 2026, with a formalization in Lean that relies on native evaluation for the finite checks. We know of no independent review of it, and we have not rerun its verification. Our proof does not use it. The two arguments have several ingredients in common. That proof also minimizes over the vertex masses, uses a mixed red and blue neighbourhood of an edge, and counts the incidences of an additional vertex with a clique. Its final step is different: it compares three neighbourhood counts on the same clique by a certificate on eleven vertices. Our proof has no certificate on more than eight vertices. It uses the codegree weights \eqref{eq:seven:rho} and the exchange \eqref{eq:seven:exchange} to reduce the problem to the inequality \eqref{eq:seven:scalar} in two real variables. The two values differ by less than one percent.

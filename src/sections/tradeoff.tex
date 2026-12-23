@@ -1,0 +1,157 @@
+\section{Convexity of the admissible costs}\label{sec:tradeoff}
+
+Fix $P\in(0,1)$ and $w>0$ throughout this section. We consider pairs $(b,L)$ with $b,L>0$. The number $b$ is the cost of a blue step, which multiplies the score by at least $\mu^w$ with $\mu=e^{-b}$. The number $L$ is the cost of a red step, which multiplies the score by at least $e^{-L}$. For given $(b,L)$ and $0<u<1$ put
+\[
+ A(u)=\frac{1-u}{u}\bigl(L+\log P+w\log(1-u)\bigr).
+\]
+The criterion \eqref{eq:score:crit} of Section~\ref{sec:score} for the pair $(L,\mu)$ with $\mu=e^{-b}$ consists of the following two strict inequalities:
+\begin{align}
+ &L+\log P+w\log(1-\mu)>0, \label{eq:tradeoff:first}\\
+ &Pe^{A(u)}+(1-P)e^{-PA(u)/(1-P)}>(\mu/u)^w\qquad(0<u\le\mu). \label{eq:tradeoff:second}
+\end{align}
+In Section~\ref{sec:tree} the cost of a step is a weighted average of finitely many pairs, and the weights change along the path. We therefore need \eqref{eq:tradeoff:first} and \eqref{eq:tradeoff:second} for all convex combinations of these pairs. Lemma~\ref{lem:score} provides one score for every compact set of pairs that satisfy the criterion, and the set of these combinations is compact. We also give a margin that does not depend on the combination.
+
+For $0<v<1$ put
+\[
+ q=P+v(1-P),\qquad D(v)=q\log\frac qP+(1-q)\log(1-v).
+\]
+Since $1-q=(1-P)(1-v)$, the number $D(v)$ is the relative entropy of a Bernoulli variable with mean $q$ with respect to one with mean $P$. We extend $D$ continuously by $D(0)=0$.
+
+\begin{lemma}\label{lem:tradeoff}
+Let $(b_i,L_i)$, $1\le i\le N$, be pairs with $b_i,L_i>0$. Suppose that for each $i$ there are $v_i,U_i\in(0,1)$ with
+\begin{equation}\label{eq:tradeoff:row}
+ b_i>\frac{D(v_i)}w-\log U_i-(1-v_i)(1-U_i),\qquad
+ L_i>-\log P-w\log(1-U_i)+\frac{w(1-v_i)U_i}{v_i}.
+\end{equation}
+Let $\mathcal H$ be the convex hull of the pairs $(b_i,L_i)$. Then there are $\delta,\kappa>0$ such that every $(b,L)\in\mathcal H$ satisfies, with $\mu=e^{-b}$,
+\begin{align}
+ &L+\log P+w\log(1-\mu)\ge\delta, \label{eq:tradeoff:margin1}\\
+ &\log\Bigl(Pe^{A(u)}+(1-P)e^{-PA(u)/(1-P)}\Bigr)-w\log\frac\mu u\ge\frac\kappa u\qquad(0<u\le\mu). \label{eq:tradeoff:margin2}
+\end{align}
+In particular \eqref{eq:tradeoff:first} and \eqref{eq:tradeoff:second} hold on all of $\mathcal H$.
+\end{lemma}
+
+Condition \eqref{eq:tradeoff:row} is the condition \eqref{eq:A} that is checked for every row of a menu. The proof defines a strictly convex function $J_*$ such that \eqref{eq:tradeoff:row} implies $L_i>J_*(b_i)$, and such that $L>J_*(b)$ implies \eqref{eq:tradeoff:first} and \eqref{eq:tradeoff:second}. We do not claim that the inequality $L>J_*(b)$ is necessary for \eqref{eq:tradeoff:first} and \eqref{eq:tradeoff:second}.
+
+\subsection{A sufficient condition with one auxiliary variable}
+
+We first record the properties of $D$ that we use. Differentiation gives, for $0<v<1$,
+\[
+ D'(v)=(1-P)\log\frac{q}{P(1-v)},\qquad
+ D''(v)=(1-P)\Bigl(\frac{1-P}{q}+\frac1{1-v}\Bigr)>0 .
+\]
+As $v\to0$ both $D(v)$ and $D'(v)$ tend to $0$. Hence $D$ is positive, strictly increasing and strictly convex on $(0,1)$. As $v\to1$ we have $D(v)\to-\log P$ and $D'(v)\to\infty$.
+
+Jensen's inequality for the logarithm, with weights $q$ and $1-q$, gives for every real $A$
+\begin{align}
+ \log\Bigl(Pe^{A}+(1-P)e^{-PA/(1-P)}\Bigr)
+ &\ge q\log\frac{Pe^A}{q}+(1-q)\log\frac{(1-P)e^{-PA/(1-P)}}{1-q}\notag\\
+ &=vA-D(v). \label{eq:tradeoff:jensen}
+\end{align}
+Here the coefficient of $A$ is $q-P(1-v)=v$, and the constant term is $-D(v)$ because $(1-P)/(1-q)=1/(1-v)$.
+
+For $0<u,v<1$ and $b>0$ define
+\[
+ \Psi(u;b,v)=-\log P-w\log(1-u)+\frac{u}{v(1-u)}\bigl(D(v)-wb-w\log u\bigr),\qquad
+ J(b,v)=\sup_{0<u<1}\Psi(u;b,v).
+\]
+Let $\mu=e^{-b}$, so that $w\log(\mu/u)=-wb-w\log u$. The definition of $A(u)$ then gives the identity
+\begin{equation}\label{eq:tradeoff:identity}
+ vA(u)-D(v)-w\log\frac\mu u=\frac{v(1-u)}{u}\bigl(L-\Psi(u;b,v)\bigr).
+\end{equation}
+At $u=\mu$ the bracket in the definition of $\Psi$ equals $D(v)$. Since $D(v)\ge0$, this gives
+\begin{equation}\label{eq:tradeoff:atmu}
+ L+\log P+w\log(1-\mu)=L-\Psi(\mu;b,v)+\frac{\mu D(v)}{v(1-\mu)}\ge L-J(b,v).
+\end{equation}
+By \eqref{eq:tradeoff:jensen}, \eqref{eq:tradeoff:identity} and \eqref{eq:tradeoff:atmu}, both \eqref{eq:tradeoff:first} and \eqref{eq:tradeoff:second} hold as soon as $L>J(b,v)$ for some $v\in(0,1)$. This $v$ may depend on $(b,L)$, but not on $u$.
+
+Next we compute $J(b,v)$ when $D(v)<wb$. Differentiation in $u$ gives
+\begin{equation}\label{eq:tradeoff:F}
+ \frac{\partial\Psi}{\partial u}=\frac{w}{v(1-u)^2}\,F(u;b,v),\qquad
+ F(u;b,v)=\frac{D(v)}w-b-\log u-(1-v)(1-u).
+\end{equation}
+We have $\partial F/\partial u=-1/u+1-v<0$. Moreover $F\to\infty$ as $u\to0$, and $F\to D(v)/w-b<0$ as $u\to1$. Hence $F$ has a unique zero $u=u(b,v)$ in $(0,1)$, and $\Psi$ attains its maximum there. At the zero, $D(v)-wb-w\log u=w(1-v)(1-u)$. Substituting this into $\Psi$ gives
+\begin{equation}\label{eq:tradeoff:J}
+ J(b,v)=-\log P-w\log(1-u)+\frac{w(1-v)u}{v},\qquad u=u(b,v).
+\end{equation}
+
+We now show that a pair $(b_i,L_i)$ with \eqref{eq:tradeoff:row} satisfies
+\begin{equation}\label{eq:tradeoff:rowJ}
+ D(v_i)<wb_i\qquad\text{and}\qquad L_i>J(b_i,v_i).
+\end{equation}
+Since $-\log U_i>1-U_i>(1-v_i)(1-U_i)$, the first inequality of \eqref{eq:tradeoff:row} implies $b_i>D(v_i)/w$. The same inequality says that $F(U_i;b_i,v_i)<0$, so $u(b_i,v_i)<U_i$. The right side of \eqref{eq:tradeoff:J}, considered as a function of $u$ for fixed $v$, is strictly increasing. Hence the second inequality of \eqref{eq:tradeoff:row} gives $L_i>J(b_i,v_i)$.
+
+\subsection{The optimized threshold}
+
+For $b>0$ let
+\[
+ J_*(b)=\inf\{J(b,v):0<v<1,\ D(v)<wb\}.
+\]
+Since $D$ is continuous and strictly increasing with $D(0)=0$, the admissible $v$ form an interval $(0,\bar v)$ with $0<\bar v\le1$. We show that the infimum is attained at exactly one point $v(b)$, and that $J_*$ is strictly convex.
+
+Since $\partial F/\partial u<0$, the implicit function theorem shows that $u(b,v)$ is smooth on the open set where $b>0$, $0<v<1$ and $D(v)<wb$. Differentiating $F(u;b,v)=0$ gives
+\begin{equation}\label{eq:tradeoff:partials}
+ \frac{\partial u}{\partial v}=\frac{D'(v)/w+1-u}{1/u-1+v}>0,\qquad
+ \frac{\partial u}{\partial b}=-\frac{1}{1/u-1+v}<0 .
+\end{equation}
+Because $\partial\Psi/\partial u=0$ at $u=u(b,v)$, the partial derivatives of $J$ are those of $\Psi$ with $u$ held fixed. For the derivative in $v$ we use again $D(v)-wb-w\log u=w(1-v)(1-u)$ and obtain
+\begin{equation}\label{eq:tradeoff:Jv}
+ \frac{\partial J}{\partial v}=\frac{u}{(1-u)v^2}\,G(b,v),\qquad
+ G(b,v)=vD'(v)-w(1-v)(1-u(b,v)).
+\end{equation}
+The derivative in $b$ is
+\begin{equation}\label{eq:tradeoff:Jb}
+ \frac{\partial J}{\partial b}=-\frac{wu}{v(1-u)} .
+\end{equation}
+
+\emph{Existence and uniqueness of the minimizer.} Fix $b$. By \eqref{eq:tradeoff:partials},
+\[
+ \frac{\partial G}{\partial v}=D'(v)+vD''(v)+w(1-u)+w(1-v)\frac{\partial u}{\partial v}>0 .
+\]
+So $G(b,\cdot)$ is strictly increasing on $(0,\bar v)$. We determine its sign near the two ends.
+
+The equation $F(u;b,v)=0$ gives $-\log u<b+1$, so $u(b,v)>e^{-b-1}$. As $v\to0$, the number $u(b,v)$ therefore decreases to the solution $u_0\in(0,1)$ of $-\log u_0-(1-u_0)=b$. Since $vD'(v)\to0$, we get $G(b,v)\to-w(1-u_0)<0$.
+
+At the upper end we distinguish two cases according to the value $D(1-)=-\log P$. Suppose first that $wb<-\log P$. Then $\bar v<1$ and $D(\bar v)=wb$. As $v\to\bar v$, the increasing function $u(b,v)$ tends to a solution $u\in(0,1]$ of $-\log u=(1-\bar v)(1-u)$. Since $-\log u>1-u$ for $0<u<1$, this solution is $u=1$. Hence $G(b,v)\to\bar vD'(\bar v)>0$. Suppose next that $wb\ge-\log P$. Then $\bar v=1$, and $G(b,v)\ge vD'(v)-w\to\infty$ as $v\to1$. In this case $u(b,v)$ tends to $P^{-1/w}e^{-b}$, which is $1$ if $wb=-\log P$ and less than $1$ otherwise, but we do not need this.
+
+Therefore $G(b,\cdot)$ has a unique zero $v(b)$ in $(0,\bar v)$. By \eqref{eq:tradeoff:Jv} the function $J(b,\cdot)$ is strictly decreasing before $v(b)$ and strictly increasing after it. Thus $J_*(b)=J(b,v(b))$, and $v(b)$ is the only minimizer.
+
+\emph{Convexity.} Since $\partial G/\partial v>0$, the implicit function theorem shows that $v(b)$ is smooth. By \eqref{eq:tradeoff:partials} we have $\partial G/\partial b=w(1-v)\,\partial u/\partial b<0$, so
+\[
+ v'(b)=-\frac{\partial G/\partial b}{\partial G/\partial v}>0 .
+\]
+Write $u(b)=u(b,v(b))$. The equation $G(b,v(b))=0$ reads
+\[
+ 1-u(b)=\frac{vD'(v)}{w(1-v)}\qquad\text{at }v=v(b).
+\]
+The right side is strictly increasing in $v$, and $v(b)$ is strictly increasing in $b$. Hence $u(b)$ is strictly decreasing. Since $\partial J/\partial v=0$ at $v=v(b)$, equation \eqref{eq:tradeoff:Jb} gives
+\begin{equation}\label{eq:tradeoff:Jstar}
+ J_*'(b)=-\frac{w\,u(b)}{v(b)\,(1-u(b))} .
+\end{equation}
+Both $u(b)/(1-u(b))$ and $1/v(b)$ are positive and strictly decreasing in $b$. So $J_*'$ is strictly increasing, and $J_*$ is strictly convex on $(0,\infty)$. Consequently the set
+\begin{equation}\label{eq:tradeoff:set}
+ \{(b,L):b>0,\ L>J_*(b)\}
+\end{equation}
+is convex.
+
+\subsection{The convex hull and the uniform margin}
+
+\begin{proof}[Proof of Lemma~\ref{lem:tradeoff}]
+By \eqref{eq:tradeoff:rowJ} and the definition of $J_*$ we have $L_i>J(b_i,v_i)\ge J_*(b_i)$ for each $i$. So all pairs $(b_i,L_i)$ lie in the convex set \eqref{eq:tradeoff:set}, and therefore $\mathcal H$ is contained in it.
+
+The set $\mathcal H$ is compact, and $b>0$ on it. The functions $J_*$ and $v(\cdot)$ are continuous on $(0,\infty)$. Hence the three numbers
+\[
+ \delta=\min_{(b,L)\in\mathcal H}\bigl(L-J_*(b)\bigr),\qquad
+ v_0=\min_{(b,L)\in\mathcal H}v(b),\qquad
+ \mu_1=\max_{(b,L)\in\mathcal H}e^{-b}
+\]
+exist, and $\delta>0$, $v_0>0$, $\mu_1<1$. Put $\kappa=v_0(1-\mu_1)\delta$.
+
+Let $(b,L)\in\mathcal H$, $\mu=e^{-b}$ and $v=v(b)$. Then $J(b,v)=J_*(b)\le L-\delta$, so \eqref{eq:tradeoff:margin1} follows from \eqref{eq:tradeoff:atmu}. For $0<u\le\mu$ we have $\Psi(u;b,v)\le J_*(b)$. By \eqref{eq:tradeoff:jensen} and \eqref{eq:tradeoff:identity} the left side of \eqref{eq:tradeoff:margin2} is at least
+\[
+ vA(u)-D(v)-w\log\frac\mu u=\frac{v(1-u)}u\bigl(L-\Psi(u;b,v)\bigr)\ge\frac{v_0(1-\mu_1)\delta}{u}=\frac\kappa u .
+\]
+This proves \eqref{eq:tradeoff:margin2}. The right sides of \eqref{eq:tradeoff:margin1} and \eqref{eq:tradeoff:margin2} are positive, so \eqref{eq:tradeoff:first} and \eqref{eq:tradeoff:second} hold.
+\end{proof}
+
+The bounds \eqref{eq:tradeoff:margin1} and \eqref{eq:tradeoff:margin2} are uniform on $\mathcal H$, also near $u=0$, where the range $0<u\le\mu$ is not compact. Lemma~\ref{lem:score} needs less, namely a compact set of pairs that satisfy \eqref{eq:score:crit}. Let $Q$ be the set of all pairs $(L,e^{-b})$ with $(b,L)\in\mathcal H$. It is compact, and by Lemma~\ref{lem:tradeoff} all its elements satisfy \eqref{eq:score:crit}. So Lemma~\ref{lem:score} applies to $Q$. Hence one choice of the parameters of the score serves every point of $\mathcal H$, and the score does not change when the costs change along a path. The score still depends on $P$ and $w$. In the application there are finitely many cells, each with its own numbers $P,w$ and its own finite menu, and Lemma~\ref{lem:tradeoff} is applied to each cell separately.

@@ -1,0 +1,51 @@
+\section{Programs and data}\label{sec:repro}
+
+The programs and the certificate data are distributed together with this paper. They need only Python~3.10 or later and its standard library. The command \texttt{python verify\_all.py} first compares every file with a list of SHA-256 hashes and then runs the short checks, which take a few minutes. The command \texttt{python verify\_all.py full} runs all checks. Every decision in a program is a comparison of integers or of rational numbers. Floating-point numbers occur only in printed output and in the choice of a value that is printed. All certificate data are integers. They were found by numerical searches, and nothing about these searches is trusted, because every condition is tested on the data as they stand.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+statement & folder & programs\\
+\midrule
+Proposition~\ref{prop:certificate}, (i)--(iv) & \texttt{asymptotic} & \texttt{verify\_profile}, \texttt{recount\_profile}\\
+Proposition~\ref{prop:certificate}, (v) & \texttt{asymptotic} & \texttt{verify\_blue}, \texttt{recount\_blue}\\
+Proposition~\ref{prop:certificate}, (vi) & \texttt{asymptotic} & \texttt{verify\_red}, \texttt{recount\_red}\\
+Proposition~\ref{prop:certificate}, (i)--(vi) & \texttt{asymptotic} & \texttt{third\_checker}\\
+Proposition~\ref{prop:conlon} & \texttt{comparison} & \texttt{verify\_conlon}, \texttt{recount\_conlon},\\
+ & & \texttt{third\_conlon}\\
+Proposition~\ref{prop:flags:check}, $N=7$ & \texttt{finite/flags} & \texttt{verify7}, \texttt{recount7}\\
+Proposition~\ref{prop:flags:check}, $N=8$ & \texttt{finite/flags} & \texttt{verify8}, \texttt{recount8}\\
+Proposition~\ref{prop:seven:scalar} & \texttt{finite/seven} & \texttt{verify\_seven}, \texttt{recount\_seven}\\
+Proposition~\ref{prop:weighted}(iii) & \texttt{finite/weighted} & \texttt{verify\_weighted}, \texttt{recount\_weighted}\\
+Lemma~\ref{lem:reversal:scalar} & \texttt{finite/exchange} & \texttt{verify\_exchange}, \texttt{recount\_exchange}\\
+Proposition~\ref{prop:obstruction:numbers} & \texttt{obstruction} & \texttt{verify\_obstruction},\\
+ & & \texttt{recount\_obstruction}\\
+Theorem~\ref{thm:sphere}, enclosure of $\kappa_*$ & \texttt{sphere} & \texttt{verify\_kappa}, \texttt{recount\_kappa}\\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{The programs for each computational statement. The folders are inside the folder \texttt{verification}, and the names of the programs end in \texttt{.py}.}
+\label{tab:programs}
+\end{table}
+
+Table~\ref{tab:programs} lists the programs. The programs for one statement share the mathematical statement and the data file, if there is one, but no code, and they use different methods where this was possible.
+
+\emph{Large orders.} The two groups of programs for Proposition~\ref{prop:certificate} differ in the direction of integration, in the enclosure of logarithms, in the treatment of the blue maximum, which is bounded by a trapezoidal sum in one group and integrated exactly in the other, and in the computation of the constants of the red condition. The program \texttt{third\_checker} was written separately. It tests parts (i)--(vi) again, and it also proves the margins in Table~\ref{tab:cert}. The program \texttt{verify\_red} reports $1{,}496{,}250$ tests. These are the $1{,}495{,}775$ inequalities of the text and one more trivial test in each of the $475$ cells. Part (vii) is proved in the text.
+
+\emph{Flag algebras.} For $N=7$ the first program tabulates all $2^{21}$ labelled graphs, and the second one works with the orbits of the symmetric group and eliminates without fractions. For $N=8$ the first program reads a list of the $12346$ isomorphism classes and proves that it is complete from canonical forms and orbit sizes. The second one generates the classes itself. The four programs also compare the smallest surplus in each row with the last column of Table~\ref{tab:flags}. The proofs use only that it is positive.
+
+\emph{Scalar inequalities.} In Sections~\ref{sec:seven}, \ref{sec:weighted} and \ref{sec:reversal} the first program of each pair writes the polynomials in Bernstein form, and the second one uses tangents and chords. The constants that one stage takes from an earlier one are typed into the programs or stored in the data. A table in the documentation of the programs compares each of them with the proved value. The programs for Section~\ref{sec:reversal} read the rows of Proposition~\ref{prop:weighted} without proving them, so the two stages have to be run together.
+
+\emph{Remaining statements.} The programs in the folder \texttt{obstruction} also test the enclosure $0.357772<h_*<0.357775$ with their own code. They confirm in addition a numerical example for Theorem~\ref{thm:product}, which is not used in a proof. The programs do not check the arguments that reduce the theorems to these finite statements. Those are in the text.
+
+Another program, \texttt{controls}, changes a few integers in copies of the data and runs the unmodified checking programs on them. It confirms that they stop with an error at the intended test. There is one exception. The second program for $N=8$ does not read the list of graphs, so it accepts a copy in which a graph in this list is repeated, as it should, while the first program rejects this copy. The controls show only that these particular changes are detected.
+
+\subsection*{Data from other work}
+The eight-vertex certificates for the pair $(6,6)$ are derived from the certificate of Pinho \cite{Pinho2026}, as explained in Section~\ref{sec:flags:source}. The licence of his repository is reproduced in the distributed files. No other certificate or program from another author is included.
+
+\section{Use of AI tools}\label{sec:ai}
+
+The constructions, the proofs, the search for the certificates, the programs and the text of this paper were developed with substantial assistance from AI systems, under the direction and review of the author. The systems were GPT-6.3 Astra Pro (OpenAI), Claude Opus 5.6 (Anthropic) and Gemini through the Antigravity tool (Google). The author takes responsibility for the content.
+
+The arguments and certificates were first produced in long sessions with GPT-6.3 Astra Pro. Separate sessions with Claude Opus 5.6 then examined every theorem and every computational statement of this paper for errors. In these sessions the checking programs were run again from a clean copy, further programs were written from the statements alone, and the errors that were found in the notes were corrected. Finally the text was written from the examined notes with the help of the same system, and each section was compared with these notes in a further session. This examination was done by AI systems. It does not replace refereeing by mathematicians, and no part of the paper has been formally verified in a proof assistant.

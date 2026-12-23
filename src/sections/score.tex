@@ -1,0 +1,246 @@
+\section{A score with a counting form}\label{sec:score}
+
+The score in this section is due to Chen, Fan and Wang \cite{CFW2026}. We use it to choose the pivots of the tree in Section~\ref{sec:tree}. For our purpose it is not enough that one good pivot exists. We need many of them, and we need the score to stay the same while the costs of the steps vary.
+
+We first say what is taken from \cite{CFW2026}. The definition of the score, its exponents and the two scalar conditions~\eqref{eq:score:pert} come from that paper, where the loss $e^{-L}$ of a red step is a parameter. The convexity step~\eqref{eq:score:jensen} and the monotonicity after it are Lemma~3 there. Lemma~\ref{lem:score:basic} is Lemma~4, and the passage to a maximal subpair is made there just before Lemma~5. The removal of rows of weight zero and Lemma~\ref{lem:score:marg} follow Lemma~5, and Lemma~\ref{lem:score:mass} follows Lemma~6 closely. The proof of Lemma~\ref{lem:score} follows Lemmas~7 and~8 and the proof of Claim~2.1. That claim is stated for some vertex, but its proof treats an arbitrary row of positive weight.
+We add the statement for every such row, the lower bound for the number of these rows, the limiting criterion~\eqref{eq:score:crit}, and one choice of all parameters of the score that serves a compact set of costs. We give complete proofs, since the statement we need differs from the one in \cite{CFW2026}.
+
+\subsection{The criterion}
+
+All logarithms are natural. Fix $0<P<1$ and $w>0$. For $L>0$ and $0<\mu<1$ we consider the two conditions
+\begin{equation}\label{eq:score:crit}
+\begin{gathered}
+ L+\log P+w\log(1-\mu)>0,\\
+ Pe^{A(u)}+(1-P)e^{-PA(u)/(1-P)}>(\mu/u)^w\qquad(0<u\le\mu),
+\end{gathered}
+\end{equation}
+where
+\[
+ A(u)=\frac{1-u}{u}\bigl(L+\log P+w\log(1-u)\bigr).
+\]
+Here $P$ plays the role of a red density, $e^{-L}$ is the factor that the score may lose in a red step, and $\mu^w$ is the factor that it may lose in a blue step. The score itself uses parameters $p<c<P$ and $\beta<1$, and it needs the following perturbed form of the criterion.
+
+\begin{lemma}\label{lem:score:pert}
+Let $Q\subset(0,\infty)\times(0,1)$ be a compact set of pairs $(L,\mu)$, all of which satisfy~\eqref{eq:score:crit}. There are $0<p<c<P$ and $0<\beta<1$, depending only on $P,w,Q$, such that every $(L,\mu)\in Q$ satisfies
+\begin{equation}\label{eq:score:pert}
+\begin{gathered}
+ L+\beta^{-1}\log p+w\log(1-\mu)>0,\\
+ pe^{\beta A_p(u)}+(1-p)e^{-\beta pA_p(u)/(1-p)}>(\mu/u)^{w\beta}\qquad(0<u\le\mu),
+\end{gathered}
+\end{equation}
+where
+\[
+ A_p(u)=\frac{1-u}{u}\bigl(L+\beta^{-1}\log p+w\log(1-u)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume that $Q$ is nonempty. Let $d_0>0$ be the minimum of $L+\log P+w\log(1-\mu)$ on $Q$. There is a compact neighbourhood $N$ of $(P,1)$ in the set of pairs $(p,\beta)$ with $0<p\le P$ and $0<\beta\le1$ such that $p\ge P/2$, $\beta\ge1/2$ and
+\[
+ L+\beta^{-1}\log p+w\log(1-\mu)\ge d_0/2
+\]
+for all $(p,\beta)\in N$ and $(L,\mu)\in Q$. This gives the first condition.
+
+For the second condition let first $u\le\min(\mu,1/2)$. Then $\log(1-u)\ge\log(1-\mu)$, so $\beta A_p(u)\ge\frac12\cdot\frac1{2u}\cdot\frac{d_0}2=d_0/(8u)$. The left side of the second condition is therefore at least $\frac P2e^{d_0/(8u)}$. There is $\delta\in(0,1/2]$, depending only on $P,w,d_0$, such that this exceeds $u^{-w}$ for all $u\le\delta$. Since $\mu<1$, $\beta\le1$ and $\mu/u\ge1$, we have $u^{-w}\ge(\mu/u)^{w\beta}$. This settles the range $u\le\delta$.
+
+The set of all $(L,\mu,u)$ with $(L,\mu)\in Q$ and $\delta\le u\le\mu$ is compact. The difference of the two sides of the second condition is jointly continuous in these variables and in $(p,\beta)\in N$, and at $(p,\beta)=(P,1)$ it is positive by~\eqref{eq:score:crit}. By compactness it stays positive on the whole set after we shrink $N$. Finally we choose a pair $(p,\beta)\in N$ with $p<P$ and $\beta<1$, and any $c$ with $p<c<P$.
+\end{proof}
+
+\subsection{The score and its maximal weights}
+
+Let $0<c<1$, $0<\beta<1$, $w>0$ and $\tau>\max(w,1/\beta)$. Define $\rho$ and $\sigma$ by
+\[
+ \frac1\rho=1-\frac w\tau,\qquad \frac1\sigma=1-\frac1{\beta\tau}.
+\]
+Both numbers are larger than $1$, and their conjugate exponents are $\tau/w$ and $\beta\tau$.
+
+Consider a complete graph on a finite vertex set whose edges are coloured red and blue. Let $N_R(v)$ and $N_B(v)$ be the sets of red and blue neighbours of $v$. Neither contains $v$. For disjoint nonempty sets $X,Y$ of vertices let $H_{iy}=1$ if the edge between $i\in X$ and $y\in Y$ is red, and $H_{iy}=0$ otherwise. We call the elements of $X$ rows and those of $Y$ columns. Write $M=\abs Y$ and let $d_R(X,Y)$ be the proportion of red edges between $X$ and $Y$. The score of the pair is
+\begin{equation}\label{eq:score:def}
+\begin{gathered}
+ \Phi(X,Y)=M^{1-1/\beta}\,(K_+)^\tau,\\
+ K=K(X,Y)=\max_{\substack{a,b\ge0\\ \norm a_\rho=\norm b_\sigma=1}}\ \sum_{i\in X}\sum_{y\in Y}a_ib_y(H_{iy}-c),
+\end{gathered}
+\end{equation}
+where $K_+=\max(K,0)$. The maximum exists because the domain is compact. If $X$ or $Y$ is empty we put $\Phi(X,Y)=0$.
+
+\begin{lemma}\label{lem:score:basic}
+For all disjoint nonempty $X,Y$,
+\begin{equation}\label{eq:score:bounds}
+ (d_R(X,Y)-c)_+^\tau\,\abs X^w\abs Y\ \le\ \Phi(X,Y)\ \le\ \abs X^w\abs Y .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\abs{H_{iy}-c}\le1$, H\"older's inequality gives
+\[
+ K\le\sum_ia_i\sum_yb_y\le\abs X^{w/\tau}M^{1/(\beta\tau)} .
+\]
+Raising this to the power $\tau$ and multiplying by $M^{1-1/\beta}$ gives the upper bound. For the lower bound take the constant vectors $a_i=\abs X^{-1/\rho}$ and $b_y=M^{-1/\sigma}$. Their objective is $(d_R(X,Y)-c)\abs X^{w/\tau}M^{1/(\beta\tau)}$.
+\end{proof}
+
+A subpair of $(X,Y)$ is a pair $(S,T)$ with $S\subseteq X$ and $T\subseteq Y$. We call $(X,Y)$ \emph{maximal} if $\Phi(X,Y)>0$ and no subpair has a larger score. Every pair of positive score has a subpair of maximum score, and this subpair is maximal. Passing to it does not decrease the score. A lower bound $\Phi(X,Y)\ge\abs Y\tau^{3w}$ also persists, because the new second set is not larger than $Y$.
+
+Let $(X,Y)$ be maximal, and let $a,b$ be vectors that attain the maximum in~\eqref{eq:score:def}. We call them maximal weights, and we put $X_+=\{i\in X:a_i>0\}$. The rows in $X_+$ are the \emph{retained rows}. The pair $(X_+,Y)$ has the same score as $(X,Y)$. Indeed, the restriction of $a$ to $X_+$ is admissible for $(X_+,Y)$ with the same objective, and vectors on $X_+$ can be extended by zero to $X$. Every subpair of $(X_+,Y)$ is a subpair of $(X,Y)$, so $(X_+,Y)$ is again maximal. The upper bound in~\eqref{eq:score:bounds} for $(X_+,Y)$ gives
+\begin{equation}\label{eq:score:rows}
+ \abs{X_+}\ \ge\ \Bigl(\frac{\Phi(X,Y)}{\abs Y}\Bigr)^{1/w}.
+\end{equation}
+
+We can now state the row choice lemma.
+
+\begin{lemma}[Row choice]\label{lem:score}
+Let $0<P<1$ and $w>0$, and let $Q\subset(0,\infty)\times(0,1)$ be a compact set of pairs $(L,\mu)$ that satisfy~\eqref{eq:score:crit}. There are $0<p<c<P$, $0<\beta<1$ and $\tau_0>\max(w,1/\beta)$, depending only on $P,w,Q$, with the following property for every $\tau\ge\tau_0$.
+
+Let $\Phi$ be the score with parameters $c,\beta,w,\tau$. Let $(X,Y)$ be a maximal pair in a finite complete graph with a red and blue colouring of its edges, and suppose that $\Phi(X,Y)\ge\abs Y\tau^{3w}$. Let $X_+$ be the set of retained rows for some choice of maximal weights. Then $\abs{X_+}\ge(\Phi(X,Y)/\abs Y)^{1/w}$, and for every $v\in X_+$ and every $(L,\mu)\in Q$ at least one of the following two inequalities holds:
+\begin{align}
+ \Phi\bigl(X_+\cap N_R(v),\,Y\cap N_R(v)\bigr)&\ge e^{-L}\,\Phi(X,Y), \label{eq:score:red}\\
+ \Phi\bigl(X_+\cap N_B(v),\,Y\bigr)&\ge \mu^w\,\Phi(X,Y). \label{eq:score:blue}
+\end{align}
+\end{lemma}
+
+The parameters $p,c,\beta,\tau$ do not depend on the order of the graph. The set $X_+$ does not depend on $(L,\mu)$. The score is one fixed function for all $(L,\mu)\in Q$, so the pair $(L,\mu)$ may change from step to step in the tree. The value of $\tau_0$ comes from a compactness argument and is not explicit. In~\eqref{eq:score:red} and~\eqref{eq:score:blue} one may replace $X_+$ by $X$, since extending row weights by zero shows that the score does not decrease when rows are added.
+
+\subsection{Marginals, masses and degrees}
+
+For the rest of the section let $(X,Y)$ be maximal with maximal weights $a,b$, and delete the rows of weight zero. Thus $X=X_+$, and all $a_i$ are positive. Write $\Phi=\Phi(X,Y)$, $K=K(X,Y)>0$ and $M=\abs Y$, and put
+\[
+ W_{iy}=\frac{a_ib_y(H_{iy}-c)}K,\qquad \alpha_i=a_i^\rho,\qquad \nu_y=b_y^\sigma .
+\]
+In this section $W$ denotes this matrix, whose entries may be negative. The vectors $\alpha$ and $\nu$ are probability vectors. For $S\subseteq X$ and $T\subseteq Y$ let $W(S,T)$, $\alpha(S)$ and $\nu(T)$ be the corresponding sums.
+
+\begin{lemma}\label{lem:score:marg}
+For all $i\in X$ and $y\in Y$ we have $\sum_{z\in Y}W_{iz}=\alpha_i$ and $\sum_{j\in X}W_{jy}=\nu_y$. If $S\subseteq X$ and $T\subseteq Y$ satisfy $\alpha(S)>0$ and $\nu(T)>0$, then
+\begin{equation}\label{eq:score:sub}
+ \frac{\Phi(S,T)}{\Phi(X,Y)}\ \ge\ \Bigl(\frac{\abs T}M\Bigr)^{1-1/\beta}\alpha(S)^w\,\nu(T)^{1/\beta}\Bigl(\frac{W(S,T)_+}{\alpha(S)\nu(T)}\Bigr)^\tau .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $C_i=\sum_yb_y(H_{iy}-c)$ and let $\rho'=\tau/w$ be the exponent conjugate to $\rho$. For the fixed vector $b$ the vector $a$ maximizes $\sum_ia_iC_i$ over $a\ge0$ with $\norm a_\rho=1$, and the maximum is $K>0$. By H\"older's inequality this maximum equals $\norm{C_+}_{\rho'}$, where $C_+$ is the vector of positive parts. Equality forces $a_i^\rho=(C_i)_+^{\rho'}/K^{\rho'}$ for every $i$. Hence $a_iC_i=K^{-\rho'/\rho}(C_i)_+^{\rho'}=Ka_i^\rho$, because $\rho'-\rho'/\rho=1$. This is the first identity. The second one follows in the same way with $a$ fixed.
+
+For~\eqref{eq:score:sub} we may assume $W(S,T)>0$. We use the vectors $a_i/\alpha(S)^{1/\rho}$ on $S$ and $b_y/\nu(T)^{1/\sigma}$ on $T$. They have norm $1$, and their objective is $K\,W(S,T)\,\alpha(S)^{-1/\rho}\nu(T)^{-1/\sigma}$. We raise this to the power $\tau$, use $\tau/\rho=\tau-w$ and $\tau/\sigma=\tau-1/\beta$, and multiply by $\abs T^{1-1/\beta}$. Division by $\Phi(X,Y)=M^{1-1/\beta}K^\tau$ gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:score:mass}
+The following statements hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item We have $\nu(T)\le(\abs T/M)^{1-\beta}$ for every $T\subseteq Y$, and $M\nu_y\ge1-\beta$ for every $y\in Y$.
+\item Let $0<p<c$. If $\tau$ is sufficiently large in terms of $\beta$ and $c-p$, then $\nu(Y\cap N_R(i))\ge p$ for every $i\in X$.
+\item For every $i\in X$ we have
+\[
+ \alpha_i\ \le\ \sum_{y\in Y}\abs{W_{iy}}\ \le\ (M/\Phi)^{1/w}.
+\]
+The right side is at most $\tau^{-3}$ if $\Phi\ge M\tau^{3w}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The first bound is clear if $\nu(T)=0$. Otherwise we apply~\eqref{eq:score:sub} to $(X,T)$. By Lemma~\ref{lem:score:marg} we have $W(X,T)=\nu(T)$, and $\alpha(X)=1$. Maximality gives $1\ge(\abs T/M)^{1-1/\beta}\nu(T)^{1/\beta}$, which is the first bound. For the second bound we take $T=Y\setminus\{y\}$ and use $(1-1/M)^{1-\beta}\le1-(1-\beta)/M$.
+
+(ii) By Lemma~\ref{lem:score:marg}, $\sum_yb_y(H_{iy}-c)=K\alpha_i/a_i>0$. Thus $Y\cap N_R(i)$ has measure greater than $c$ in the probability measure $\pi_y=b_y/\sum_zb_z$. We show that $\pi$ is close to $\nu$.
+Put $g_y=M\nu_y$. For $z\ge1$ let $T=\{y:g_y\ge z\}$. Then $\abs T/M\le\nu(T)/z$, and~(i) gives $\nu(T)\le(\nu(T)/z)^{1-\beta}$. Hence $\nu(T)\le z^{-(1-\beta)/\beta}$. We integrate this tail bound with $z=e^s$. The mean with respect to $\nu$ satisfies
+\[
+ \E_\nu(\log g)_+=\int_0^\infty\nu(\log g\ge s)\dd s\le\int_0^\infty e^{-s(1-\beta)/\beta}\dd s=\frac\beta{1-\beta}.
+\]
+Let $f=((1-\beta)/g)^{1/(\beta\tau)}$. Then $0<f\le1$ by~(i). Since $b_y=\nu_y^{1/\sigma}=\nu_y\cdot\nu_y^{-1/(\beta\tau)}$, the density of $\pi$ with respect to $\nu$ is $f/\E_\nu f$. From $\E_\nu f\le1$ we get
+\[
+ \sum_y\abs{\pi_y-\nu_y}=2\,\E_\nu\Bigl(1-\frac f{\E_\nu f}\Bigr)_+\le2\,\E_\nu(1-f).
+\]
+The inequality $1-e^{-x}\le x$ gives $1-f\le\frac1{\beta\tau}\bigl((\log g)_+-\log(1-\beta)\bigr)$. Therefore
+\[
+ \sum_y\abs{\pi_y-\nu_y}\le\frac2{\beta\tau}\Bigl(\frac\beta{1-\beta}-\log(1-\beta)\Bigr),
+\]
+and this is less than $c-p$ for large $\tau$. Then $\nu(Y\cap N_R(i))>c-(c-p)=p$.
+
+(iii) The first inequality follows from $\alpha_i=\sum_yW_{iy}$. For the second one we use $\abs{H_{iy}-c}\le1$, $a_i=\alpha_i^{1-w/\tau}$ and $\sum_yb_y\le M^{1/(\beta\tau)}$. Since $\Phi=M^{1-1/\beta}K^\tau$, we have $K^{-1}M^{1/(\beta\tau)}=(M/\Phi)^{1/\tau}$, and so
+\[
+ \sum_y\abs{W_{iy}}\le\alpha_i^{1-w/\tau}\Bigl(\frac M\Phi\Bigr)^{1/\tau}.
+\]
+The left side is at least $\alpha_i>0$. Dividing by $\alpha_i^{1-w/\tau}$ gives $\alpha_i\le(M/\Phi)^{1/w}$. We insert this bound into the last display. The exponent of $M/\Phi$ becomes $\frac1w(1-\frac w\tau)+\frac1\tau=\frac1w$.
+\end{proof}
+
+\subsection{Proof of the row choice lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:score}]
+We take $p,c,\beta$ from Lemma~\ref{lem:score:pert}. The bound for $\abs{X_+}$ is~\eqref{eq:score:rows}. As above we delete the rows of weight zero and write $X$ for $X_+$. We assume throughout that $\tau$ is large enough for Lemma~\ref{lem:score:mass}(ii).
+
+\emph{Two consequences of failure.} Suppose that $\Phi\ge M\tau^{3w}$ and that both~\eqref{eq:score:red} and~\eqref{eq:score:blue} fail for some $v\in X$ and some $(L,\mu)\in Q$. Put
+\begin{gather*}
+ C=X\cap N_B(v),\qquad U=X\cap N_R(v),\qquad V=Y\cap N_R(v),\\
+ u=\alpha(C),\qquad z=\alpha(U)=1-u-\alpha_v,\qquad m=\nu(V).
+\end{gather*}
+Lemma~\ref{lem:score:mass} gives $m\ge p$ and $\alpha_v\le\tau^{-3}$.
+
+If $C$ is empty, then $u=0<\mu$. Otherwise $u>0$ and $W(C,Y)=u$, so~\eqref{eq:score:sub} for $(C,Y)$ shows that $\Phi(C,Y)\ge u^w\Phi$. Since~\eqref{eq:score:blue} fails, $u<\mu$ in this case too. Hence $z\ge1-\mu-\tau^{-3}$. As $\mu$ is bounded away from $1$ on $Q$, this is bounded below by a positive constant for large $\tau$.
+
+We next bound $W(U,V)$ from above. Put
+\[
+ J=L+w\log z+\beta^{-1}\log p .
+\]
+We claim that
+\begin{equation}\label{eq:score:UV}
+ W(U,V)\le zm\,e^{-J/\tau}.
+\end{equation}
+This is clear if $W(U,V)\le0$. Otherwise we apply~\eqref{eq:score:sub} to $(U,V)$. Its first factor is at least $1$, because $\abs V\le M$ and $1-1/\beta<0$. Since~\eqref{eq:score:red} fails, we get
+\[
+ e^{-L}>z^wm^{1/\beta}\Bigl(\frac{W(U,V)}{zm}\Bigr)^\tau .
+\]
+Now $m\ge p$ gives~\eqref{eq:score:UV}.
+
+The rows of $X$ are those of $C$, those of $U$, and $v$. Since $W(X,V)=m$ and $1-u=z+\alpha_v$, we have the identity
+\[
+ \frac{W(C,V)}m-u=z+\alpha_v-\frac{W(U,V)}m-\frac{W(\{v\},V)}m .
+\]
+By Lemma~\ref{lem:score:mass}(iii) the last term is at most $\tau^{-3}/p$ in absolute value. Together with $\alpha_v\ge0$ and~\eqref{eq:score:UV} this yields
+\begin{equation}\label{eq:score:gain}
+ \frac{W(C,V)}m-u\ \ge\ z\bigl(1-e^{-J/\tau}\bigr)-\frac{\tau^{-3}}p .
+\end{equation}
+By the first condition in~\eqref{eq:score:pert}, compactness of $Q$ and $z\ge1-\mu-\tau^{-3}$, there is a constant $d_1>0$ with $J\ge d_1$ for all large $\tau$. Also $J$ is bounded above on $Q$. Hence there is a constant $d_2>0$, depending only on $P,w,Q,p,\beta$, such that for all large $\tau$ the right side of~\eqref{eq:score:gain} is at least $d_2/\tau$. If $C$ were empty, the left side would be $0$. Thus $u>0$.
+
+\emph{The blue step.} For $y\in Y$ put $D_y=W(C,\{y\})/(u\nu_y)$, where $\nu_y>0$ by Lemma~\ref{lem:score:mass}(i). Then $\E_\nu D=1$. The mean of $D$ over $V$ with respect to $\nu$ is $W(C,V)/(um)$. We write it as $1+t$, so that $ut$ is the left side of~\eqref{eq:score:gain} and
+\begin{equation}\label{eq:score:t}
+ t\ge\frac{d_2}{u\tau}>0 .
+\end{equation}
+Consider the row vector $a_i/u^{1/\rho}$ on $C$. In the objective for $(C,Y)$ the coefficient at the column $y$ is
+\[
+ u^{-1/\rho}\sum_{i\in C}a_i(H_{iy}-c)=\frac{K\,W(C,\{y\})}{u^{1/\rho}b_y}=K\,u^{w/\tau}\,\nu_y^{1/(\beta\tau)}D_y .
+\]
+The best column vector for these coefficients gives the norm of their positive parts with exponent $\beta\tau$. Hence
+\[
+ K(C,Y)\ge K\,u^{w/\tau}\bigl(\E_\nu(D_+)^{\beta\tau}\bigr)^{1/(\beta\tau)},\qquad
+ \Phi(C,Y)\ge\Phi\,u^w\bigl(\E_\nu(D_+)^{\beta\tau}\bigr)^{1/\beta}.
+\]
+Since~\eqref{eq:score:blue} fails, $(\mu/u)^{w\beta}>\E_\nu(D_+)^{\beta\tau}$.
+
+We bound this mean from below. Since $m\ge p$, we can split off a part of $\nu$ of mass $p$ by taking the fraction $p/m$ of each atom in $V$. The mean of $D$ on this part is $1+t$. On the remaining part, of mass $1-p$, it is $1-pt/(1-p)$, because $\E_\nu D=1$. The second mean may be negative. As $\beta\tau>1$, the function $x\mapsto(x_+)^{\beta\tau}$ is convex on all of $\R$, and Jensen's inequality on the two parts gives
+\begin{equation}\label{eq:score:jensen}
+ \Bigl(\frac\mu u\Bigr)^{w\beta}>p(1+t)^{\beta\tau}+(1-p)\Bigl(1-\frac{pt}{1-p}\Bigr)_+^{\beta\tau}.
+\end{equation}
+The right side is nondecreasing in $t\ge0$, since its derivative is
+\[
+ p\beta\tau\Bigl[(1+t)^{\beta\tau-1}-\Bigl(1-\frac{pt}{1-p}\Bigr)_+^{\beta\tau-1}\Bigr]\ge0 .
+\]
+
+\emph{The limit.} Suppose that no $\tau_0$ has the required property. Then for arbitrarily large $\tau$ there are a coloured complete graph, a maximal pair with $\Phi\ge M\tau^{3w}$, a retained row $v$ and a pair $(L,\mu)\in Q$ for which both choices fail. The graphs may have any order. Only the scalars $u,z,m,\alpha_v,t,L,\mu$ enter~\eqref{eq:score:gain}, \eqref{eq:score:t} and~\eqref{eq:score:jensen}. We pass to a sequence with $\tau\to\infty$ along which $(L,\mu)$ converges to some $(L^*,\mu^*)\in Q$ and $u$ converges to some $u^*\in[0,\mu^*]$. Since $\alpha_v\to0$, we have $z\to1-u^*$.
+
+Let first $u^*>0$. Then $J$ converges to $J^*=L^*+w\log(1-u^*)+\beta^{-1}\log p$. We multiply~\eqref{eq:score:gain} by $\tau/u$ and take the limit. This gives
+\[
+ \liminf\tau t\ \ge\ \frac{1-u^*}{u^*}J^*=A^*,
+\]
+where $A^*$ is the value of $A_p(u^*)$ for $(L^*,\mu^*)$. It is positive by the first condition in~\eqref{eq:score:pert}. Let $0<A'<A^*$. Then $t\ge A'/\tau$ from some point on. By monotonicity we may replace $t$ by $A'/\tau$ in~\eqref{eq:score:jensen}, and in the limit we obtain
+\[
+ \Bigl(\frac{\mu^*}{u^*}\Bigr)^{w\beta}\ge pe^{\beta A'}+(1-p)e^{-\beta pA'/(1-p)} .
+\]
+Letting $A'\to A^*$ contradicts the second condition in~\eqref{eq:score:pert} for $(L^*,\mu^*)$ at $u=u^*$. This condition is strict and includes the case $u^*=\mu^*$.
+
+Let now $u^*=0$. Fix a number $q>w$. For fixed $h>0$ the function $x\mapsto(1+h/x)^x$ is increasing in $x>0$. With $h=d_2/u$, \eqref{eq:score:t} gives for $\tau\ge q$
+\[
+ (1+t)^{\beta\tau}\ge\Bigl(1+\frac{d_2}{u\tau}\Bigr)^{\beta\tau}\ge\Bigl(1+\frac{d_2}{uq}\Bigr)^{\beta q}\ge\Bigl(\frac{d_2}{uq}\Bigr)^{\beta q}.
+\]
+By~\eqref{eq:score:jensen} we get $u^{-w\beta}>(\mu/u)^{w\beta}>p\,(d_2/q)^{\beta q}u^{-\beta q}$, that is,
+\[
+ u^{\beta(q-w)}>p\,(d_2/q)^{\beta q}.
+\]
+The right side is a positive constant and the left side tends to $0$. This contradiction proves the lemma.
+\end{proof}
+
+We apply Lemma~\ref{lem:score} in Section~\ref{sec:tree} to the compact set $Q$ of all pairs $(L,e^{-b})$, where $(b,L)$ runs through the convex set of costs in Lemma~\ref{lem:tradeoff}. Only finitely many values of $P$, $w$ and $Q$ occur there, so finitely many scores suffice. The exponent $\tau$ is fixed before the clique orders are taken large, and the order of the graph is taken large after that.

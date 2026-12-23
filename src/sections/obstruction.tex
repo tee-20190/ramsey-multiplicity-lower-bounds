@@ -1,0 +1,355 @@
+\section{What paying for every order costs}\label{sec:obstruction}
+
+Section~\ref{sec:product} describes a score with two extension sets, one for each colour. It is natural to run the counting argument of Section~\ref{sec:tree} with this score on the diagonal $k=\ell$. That argument assigns a cost to each word of pivot colours, and it does not know which word will occur. It therefore needs an inequality for every word. In this section we show that such a family of inequalities forces the constant to be large.
+
+The theorems below concern a method of proof. They are statements about families of inequalities between real numbers. They give no upper bound for the number of monochromatic cliques in any colouring and no upper bound for $c_t$, and we do not claim that the words used in the proofs occur in some colouring.
+
+In this section $g\colon[0,1]\to\R$ is an arbitrary continuous function unless we say otherwise, and $\gamma=g(1)$ and $\Delta(t)=\gamma-g(1-t)$ for $0\le t\le1$. This is the function $\Delta_x$ of Section~\ref{sec:tree} for $x=1$. When we speak of the present profile we mean the functions $g$ and $r$ of Proposition~\ref{prop:certificate} and the value of $\gamma$ in Theorem~\ref{thm:asym}.
+
+\subsection{Scores with two extension sets and their prices}
+
+A \emph{triple} $(X,Y_R,Y_B)$ consists of three finite disjoint sets and a red/blue colouring of the pairs inside $X$, of the pairs in $X\times Y_R$ and of the pairs in $X\times Y_B$. A \emph{subtriple} is given by subsets of the three sets with the induced colouring. For $v\in X$ we write $N_R(v)$ and $N_B(v)$ for the sets of red and blue neighbours of $v$. No vertex is its own neighbour. We fix exponents $U,V\ge0$ and thresholds $p_R,p_B\in(0,1)$. If $U=0$, then $\abs{Y_R}^U$ is read as $1$, also for empty $Y_R$, and the set $Y_R$ may be absent. In that case conditions on $Y_R$ are dropped. The same convention applies to $V$ and $Y_B$. The elements of $X$ are also called \emph{rows}.
+
+\begin{definition}\label{def:obstruction:score}
+A function $\Phi\ge0$ on triples is a \emph{score of type} $(U,V;p_R,p_B)$ if the following two conditions hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Phi(X,Y_R,Y_B)\le\abs X\,\abs{Y_R}^U\abs{Y_B}^V$ for every triple.
+\item There are $\delta_0>0$ and numbers $c(\delta)>0$ for $0<\delta\le\delta_0$, depending only on $\Phi$, such that $\Phi(X,Y_R,Y_B)\ge c(\delta)\abs X\,\abs{Y_R}^U\abs{Y_B}^V$ whenever every $x\in X$ has at least $(p_R+\delta)\abs{Y_R}$ red neighbours in $Y_R$ and at least $(p_B+\delta)\abs{Y_B}$ blue neighbours in $Y_B$. The colouring inside $X$ is arbitrary.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\label{def:obstruction:price}
+A pair $(a,b)$ of real numbers is a \emph{universal price} for $\Phi$ if there is $K_0>0$, depending only on $\Phi,a,b$, such that every triple with
+\[
+ \Phi(X,Y_R,Y_B)\ge K_0\abs{Y_R}^U\abs{Y_B}^V>0
+\]
+has a subtriple $(X',Y_R',Y_B')$ and a vertex $v\in X'$ for which at least one of the following holds.
+\begin{itemize}
+\item Some subtriple of $(X'\cap N_R(v),\,Y_R'\cap N_R(v),\,Y_B')$ has score at least $e^{-a}\Phi(X,Y_R,Y_B)$.
+\item Some subtriple of $(X'\cap N_B(v),\,Y_R',\,Y_B'\cap N_B(v))$ has score at least $e^{-b}\Phi(X,Y_R,Y_B)$.
+\end{itemize}
+\end{definition}
+
+Thus $a$ is the cost of a red step and $b$ is the cost of a blue step, with the power of $\abs X$ normalized to one. The letter $a$ has nothing to do with the function $a(x)=2g(x)-xh(x)$. The score of Theorem~\ref{thm:product} is of this kind with two positive exponents. A score with one extension set, in which $\abs X$ has the power $w$ and $\abs Y$ the power one, gives the case $U=1/w$, $V=0$ after we take its power $1/w$.
+
+\begin{lemma}\label{lem:obstruction:price}
+If $(a,b)$ is a universal price for a score of type $(U,V;p_R,p_B)$, then
+\begin{equation}\label{eq:obstruction:general}
+ e^{-a}p_R^{-U}+e^{-b}p_B^{-V}\le1 .
+\end{equation}
+In particular, if $p_R,p_B\le\frac12$, then
+\begin{equation}\label{eq:obstruction:price}
+ e^{-a}2^U+e^{-b}2^V\le1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose that \eqref{eq:obstruction:general} fails. By continuity there is $\eps>0$ such that $\pi_R=p_R+\eps$ and $\pi_B=p_B+\eps$ are less than $1$ and the numbers $\alpha=e^{-a}\pi_R^{-U}$ and $\alpha'=e^{-b}\pi_B^{-V}$ satisfy $\alpha+\alpha'>1$. Since $\alpha,\alpha'>0$, we have $\max(0,1-\alpha')<\min(1,\alpha)$. Choose $d$ strictly between these two numbers. Then $0<d<1$ and
+\begin{equation}\label{eq:obstruction:theta}
+ \theta:=\max\bigl\{e^a d\,\pi_R^U,\ e^b(1-d)\,\pi_B^V\bigr\}<1 .
+\end{equation}
+Put $\delta=\min(\delta_0,\eps/2)$ and $c=c(\delta)$. These numbers do not depend on the quantities $L$, $\eta$ and $N$ that are chosen next.
+
+Let $L\ge1$ be an integer and $\eta>0$. Take three disjoint sets $X,Y_R,Y_B$ of size $N$. Colour all pairs independently. A pair inside $X$ is red with probability $d$, a pair in $X\times Y_R$ is red with probability $\pi_R$, and a pair in $X\times Y_B$ is blue with probability $\pi_B$. Consider at most $L$ distinct vertices of $X$, called pivots, and give each of them a colour. Let $m$ of them be red and $j$ blue. The following three sets are determined.
+\begin{itemize}
+\item The set of $x\in X$ that are joined to every red pivot in red and to every blue pivot in blue. It contains no pivot.
+\item The set of $y\in Y_R$ that are joined to every red pivot in red.
+\item The set of $y\in Y_B$ that are joined to every blue pivot in blue.
+\end{itemize}
+The size of each set is a sum of at most $N$ independent indicators. Each indicator has mean $\mu=d^m(1-d)^j$ for the first set, $\mu=\pi_R^m$ for the second and $\mu=\pi_B^j$ for the third. By Hoeffding's inequality a given size exceeds $(\mu+\eta)N$ with probability at most $e^{-2\eta^2N}$. In the same way, a given vertex of $X$ has fewer than $(\pi_R-\eps/2)N$ red neighbours in $Y_R$, or fewer than $(\pi_B-\eps/2)N$ blue neighbours in $Y_B$, with probability at most $2e^{-\eps^2N/2}$. There are $O_L(N^L)$ choices of pivots and colours. Hence for all sufficiently large $N$ there is a colouring in which none of these events occurs. We fix such a colouring.
+
+Every $x\in X$ has at least $(p_R+\delta)N$ red neighbours in $Y_R$ and at least $(p_B+\delta)N$ blue neighbours in $Y_B$. So the score of the whole triple is at least $cN^{1+U+V}$. We now make $L$ steps as in Definition~\ref{def:obstruction:price}, always with the same price $(a,b)$. Before each step the current score is at least $c\,e^{-L\max(\abs a,\abs b)}N^{1+U+V}$. For $N$ sufficiently large this is more than $K_0N^{U+V}$. The score is positive, so condition (i) of Definition~\ref{def:obstruction:score} gives $\abs{Y_R}^U\abs{Y_B}^V>0$ for the current sets, and the step is available. After a step with pivot $v$ all later sets of rows are contained in a neighbourhood of $v$. Hence the pivots are distinct. By induction the current three sets are contained in the three sets listed above for the pivots used so far, whatever subsets were taken on the way.
+
+Suppose that $m$ red and $j$ blue steps were made, so $m+j=L$. We compare the lower bound for the final score with condition (i) and divide by $N^{1+U+V}$. This gives
+\[
+ c\,e^{-am-bj}\le\bigl(d^m(1-d)^j+\eta\bigr)\bigl(\pi_R^m+\eta\bigr)^U\bigl(\pi_B^j+\eta\bigr)^V .
+\]
+Such a pair $(m,j)$ exists for every $\eta>0$, and there are only $L+1$ pairs. So one pair occurs for a sequence of values $\eta\to0$. For this pair
+\[
+ c\le\bigl(e^ad\,\pi_R^U\bigr)^m\bigl(e^b(1-d)\pi_B^V\bigr)^j\le\theta^L .
+\]
+Here $L$ was arbitrary, and $c>0$ and $\theta<1$ do not depend on $L$. This is a contradiction, and \eqref{eq:obstruction:general} follows. If $p_R,p_B\le\frac12$, then $p_R^{-U}\ge2^U$ and $p_B^{-V}\ge2^V$, which gives \eqref{eq:obstruction:price}.
+\end{proof}
+
+\subsection{The all-orders test}
+
+A \emph{word} is a finite sequence of the letters red and blue. A \emph{price rule} is a function that assigns to every word $\sigma$ a pair $(a(\sigma),b(\sigma))$ of real numbers. The step after the word $\sigma$ is charged $a(\sigma)$ if it is red and $b(\sigma)$ if it is blue. So the price is fixed before the next colour is seen. The \emph{charge} $A(\sigma)$ of a word is the sum of the charges of its letters. A rule may depend on $k$. It may also be designed for given final numbers of red and blue letters.
+
+We recall where the test comes from. In a process with two extension sets and target order $k$ for both colours, one stops after $m\ge1$ red steps when $\abs{Y_R}\ge ne^{-k\Delta(m/k)}$, and after $j\ge1$ blue steps when $\abs{Y_B}\ge ne^{-k\Delta(j/k)}$. As long as the process continues, the sizes of both sets are at most these bounds. For $m=0$ or $j=0$ the bound is $n$ and is trivial. If the initial score is at least $c\,n^{1+U+V}$, the number of available rows after a word $\sigma$ with $m$ red and $j$ blue letters is therefore at least $c\,ne^{-\lambda(\sigma)}$, where
+\begin{equation}\label{eq:obstruction:loss}
+ \lambda(\sigma)=A(\sigma)-kU\Delta(m/k)-kV\Delta(j/k)
+\end{equation}
+is called the \emph{loss} at $\sigma$. As in Section~\ref{sec:tree}, a word that ends with the $k$th red step and has probability $e^{-o(k^2)}$ yields at least $n^k\exp(-\sum\lambda-o(k^2))$ red cliques of order $k$, where the sum is over the prefixes that precede the red steps. For the target $e^{-\gamma k^2}$ one needs that this sum is at most $\gamma k^2+o(k^2)$. Such a word can have up to $k-1$ blue letters.
+
+\begin{definition}\label{def:obstruction:test}
+Let a price rule be given for each $k\ge1$. For a word with $k$ red and $k-1$ blue letters whose last letter is red, let $A_i$ be the charge of the prefix before the $i$th red letter and let $j_i$ be the number of blue letters in this prefix. The \emph{all-orders test} holds if there are numbers $\eps_k\to0$ such that for every $k$ and every such word
+\begin{equation}\label{eq:obstruction:test}
+ \sum_{i=1}^k\Bigl[A_i-kU\Delta\Bigl(\frac{i-1}k\Bigr)-kV\Delta\Bigl(\frac{j_i}k\Bigr)\Bigr]\le(\gamma+\eps_k)k^2 .
+\end{equation}
+\end{definition}
+
+A complete argument would also have to treat other words. We only use these. Let $h_*>0$ be the root of \eqref{eq:conlon:root} and put
+\begin{equation}\label{eq:obstruction:s}
+ \varphi(u)=\frac1{e^{h_*/u}-1}\quad(0<u\le1),\qquad \varphi(0)=0,\qquad
+ s(t)=\int_0^t\varphi(1-v)\dd v .
+\end{equation}
+The function $\varphi$ is continuous and strictly increasing on $[0,1]$. Hence $s$ is continuously differentiable, $s'(t)=\varphi(1-t)$ is strictly decreasing and positive for $t<1$, $s(0)=0$, and $s(1)=1$ by \eqref{eq:conlon:root}. Finally let
+\begin{equation}\label{eq:obstruction:IRIB}
+ \beta(v)=v\log2-\Delta(v),\qquad I_R=\int_0^1\beta(t)\dd t,\qquad I_B=\int_0^1\beta(s(t))\dd t .
+\end{equation}
+
+\begin{theorem}\label{thm:orders}
+Let $U,V\ge0$ and let $g$ be continuous on $[0,1]$, all independent of $k$. Suppose that for each $k$ a price rule is given whose values satisfy \eqref{eq:obstruction:price}, and that the all-orders test holds. Then
+\begin{equation}\label{eq:obstruction:orders}
+ \gamma\ \ge\ \log\CC+U I_R+V I_B .
+\end{equation}
+\end{theorem}
+
+By Lemma~\ref{lem:obstruction:price} the hypothesis on the values holds if each value $(a,b)$ is a universal price for some score of type $(U,V;p_R,p_B)$ with $p_R,p_B\le\frac12$. The score may be different for different values. The theorem also covers proofs that estimate the charge from above by comparison costs $C_i$ with $A_i\le C_i+o(k)$, uniformly in the word and in $i$, as in Lemma~\ref{lem:tree:hedge}. If \eqref{eq:obstruction:test} holds with $C_i$ in place of $A_i$, then it holds for $A_i$ with other numbers $\eps_k$.
+
+\subsection{An entropy maximization}
+
+The term $\log\CC$ is the maximum of an integral over the possible densities of blue steps in red time. For $z\ge0$ let
+\[
+ \chi(z)=(1+z)\log(1+z)-z\log z,\qquad\chi(0)=0 .
+\]
+This function is continuous, strictly concave and increasing, since $\chi'(z)=\log(1+1/z)$ for $z>0$. If $M'$ red and $zM'$ blue steps are arranged in arbitrary order, the logarithm of the number of orders is $\chi(z)M'$ up to a logarithmic error. Suppose that the blue steps have density $\varrho(t)$ at red time $t$. Then $k\int_0^t\chi(\varrho(v))\dd v$ is the leading term of the logarithm of the number of prefixes up to red time $t$, and the integral of this over $t$ is the left side of \eqref{eq:obstruction:entropy} below, multiplied by $k$.
+
+\begin{proposition}\label{prop:obstruction:entropy}
+For every integrable $\varrho\colon[0,1]\to[0,\infty)$ with $\int_0^1\varrho(t)\dd t=1$ we have
+\begin{equation}\label{eq:obstruction:entropy}
+ \int_0^1(1-t)\,\chi(\varrho(t))\dd t\ \le\ \log\CC ,
+\end{equation}
+with equality if and only if $\varrho=s'$ almost everywhere.
+\end{proposition}
+
+\begin{proof}
+Let $0\le t<1$ and $u=1-t$. Since $1+1/\varphi(u)=e^{h_*/u}$, we have $(1-t)\chi'(s'(t))=u\cdot h_*/u=h_*$. By concavity,
+\[
+ (1-t)\chi(\varrho(t))\le(1-t)\chi(s'(t))+h_*\bigl(\varrho(t)-s'(t)\bigr),
+\]
+and the inequality is strict if $\varrho(t)\ne s'(t)$. Both $\varrho$ and $s'$ have integral one, so integration gives
+\[
+ \int_0^1(1-t)\chi(\varrho(t))\dd t\le\int_0^1(1-t)\chi(s'(t))\dd t,
+\]
+with equality only if $\varrho=s'$ almost everywhere.
+
+It remains to evaluate the right side. Put $\Lambda(u)=-\log(1-e^{-h_*/u})$ for $0<u\le1$. For $z=\varphi(u)$ we have $\log(1+z)=\Lambda(u)$ and $\log z=\Lambda(u)-h_*/u$. Hence $\chi(z)=\Lambda(u)+zh_*/u$, and
+\[
+ \int_0^1u\,\chi(\varphi(u))\dd u=\int_0^1u\Lambda(u)\dd u+h_*\int_0^1\varphi(u)\dd u=\int_0^1u\Lambda(u)\dd u+h_* .
+\]
+We have $\Lambda'(u)=h_*\varphi(u)/u^2$, and $u^2\Lambda(u)\to0$ as $u\to0$. Integration by parts gives
+\[
+ \int_0^1u\Lambda(u)\dd u=\frac{\Lambda(1)}2-\frac12\int_0^1u^2\Lambda'(u)\dd u=\frac{\Lambda(1)}2-\frac{h_*}2 .
+\]
+The value is therefore $\frac12(h_*+\Lambda(1))=\frac12\bigl(h_*-\log(1-e^{-h_*})\bigr)$, which equals $\log\CC$ by Proposition~\ref{prop:conlon}.
+\end{proof}
+
+If all orders of $k$ red and $k-1$ blue steps are treated as equally likely, then $\varrho=1$, and the integral in \eqref{eq:obstruction:entropy} is only $\frac12\chi(1)=\log2$. In the extremal density the blue steps are concentrated at the beginning. The density starts at $s'(0)=1/(e^{h_*}-1)$, which is about $2.32$, and decreases to zero at the end. It is therefore not enough to look at alternating or uniformly random orders.
+
+\subsection{Proof of Theorem~\ref{thm:orders}}
+
+\begin{lemma}\label{lem:obstruction:prefix}
+Let a price rule with values $(a',b')$ satisfy $e^{-a'}+e^{-b'}\le1$ for all words, and let $A'(\sigma)$ be the charge of $\sigma$. Then all prices are nonnegative, and for every $l\ge0$
+\[
+ \sum_{\sigma}e^{-A'(\sigma)}\le1,
+\]
+where the sum is over all words of length $l$. Consequently, if $S$ is a set of $N\ge1$ words of the same length and $y\ge0$, then at most $Ne^{-y}$ words $\sigma\in S$ satisfy $A'(\sigma)<\log N-y$. At least one $\sigma\in S$ satisfies $A'(\sigma)\ge\log N$.
+\end{lemma}
+
+\begin{proof}
+The first assertion is clear. For the second we use induction on $l$. The case $l=0$ is trivial. The two extensions of a word $\sigma$ of length $l$ contribute $e^{-A'(\sigma)}(e^{-a'(\sigma)}+e^{-b'(\sigma)})\le e^{-A'(\sigma)}$. If $q$ words of $S$ satisfy $A'(\sigma)<\log N-y$, then each of them contributes more than $e^y/N$ to the sum, so $q=0$ or $qe^y/N<1$. For $y=0$ this gives $q<N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:orders}]
+For the price rule of a given $k$ put $a'=a-U\log2$ and $b'=b-V\log2$, and let $A'$ be the corresponding charge. By \eqref{eq:obstruction:price} Lemma~\ref{lem:obstruction:prefix} applies to $A'$. For a word $\sigma$ with $m$ red and $j$ blue letters we have $A(\sigma)=A'(\sigma)+mU\log2+jV\log2$. By the definition of $\beta$ the loss \eqref{eq:obstruction:loss} is
+\begin{equation}\label{eq:obstruction:split}
+ \lambda(\sigma)=A'(\sigma)+kU\beta(m/k)+kV\beta(j/k) .
+\end{equation}
+
+\emph{The words.} Fix an integer $M\ge2$ and put $t_i=i/M$ for $0\le i\le M$. Let
+\[
+ \mu_i=\lfloor kt_i\rfloor,\qquad \nu_i=\lfloor(k-1)s(t_i)\rfloor .
+\]
+Then $\mu_M=k$ and $\nu_M=k-1$. Let $W$ be the set of all words that consist of $M$ consecutive blocks such that the $i$th block has $r_i=\mu_i-\mu_{i-1}$ red and $l_i=\nu_i-\nu_{i-1}$ blue letters in any order, and such that the last letter of the word is red. For large $k$ all $r_i$ are positive, and $W$ is not empty. For $1\le i\le M-1$ the prefix that consists of the first $i$ blocks can be any of
+\[
+ N_i=\prod_{i'\le i}\binom{r_{i'}+l_{i'}}{r_{i'}}
+\]
+words, and each of them occurs for the same number of words in $W$. By Lemma~\ref{lem:obstruction:prefix} with $y=\sqrt k$, the proportion of words in $W$ for which this prefix has $A'<\log N_i-\sqrt k$ is at most $e^{-\sqrt k}$. If $k$ is large, then $(M-1)e^{-\sqrt k}<1$. So there is a word in $W$ for which, for every $i\le M-1$, the prefix $\sigma_i$ of the first $i$ blocks satisfies
+\begin{equation}\label{eq:obstruction:good}
+ A'(\sigma_i)\ge\log N_i-\sqrt k .
+\end{equation}
+For the empty prefix $\sigma_0$ this holds with $N_0=1$. We fix such a word for each large $k$.
+
+\emph{The number of prefixes.} For integers $r\ge1$ and $l\ge0$ the largest term in the binomial expansion of $(r+l)^{r+l}$ is the one with $r^rl^l$. There are $r+l+1$ terms. Hence
+\[
+ \log\binom{r+l}r\ge(r+l)\log(r+l)-r\log r-l\log l-\log(r+l+1)=r\,\chi(l/r)-\log(r+l+1).
+\]
+For fixed $M$ and $k\to\infty$ we have $r_i/k\to1/M$, and $l_i/r_i$ tends to $M(s(t_i)-s(t_{i-1}))$, which is the mean value of $s'$ on $[t_{i-1},t_i]$. Since $\chi$ is continuous and concave, Jensen's inequality gives
+\begin{equation}\label{eq:obstruction:Ni}
+ \log N_i\ge k\bigl(H(t_i)-o(1)\bigr),\qquad H(t)=\int_0^t\chi(s'(v))\dd v .
+\end{equation}
+
+\emph{The losses.} Consider a red letter of the chosen word that lies in block $i+1$, where $0\le i\le M-1$. Let $m$ and $j$ be the numbers of earlier red and blue letters. Since the charges $a',b'$ are nonnegative, the charge $A'$ of the prefix before this letter is at least $A'(\sigma_i)$. We have $m/k\le t_{i+1}$, and $\chi(s')\le\chi(s'(0))$. By \eqref{eq:obstruction:good} and \eqref{eq:obstruction:Ni} the charge $A'$ of this prefix is at least
+\[
+ k\Bigl(H(m/k)-\frac{\chi(s'(0))}M-o(1)\Bigr).
+\]
+We also have $\mu_i\le m\le\mu_{i+1}$ and $\nu_i\le j\le\nu_{i+1}$. Both $j/k$ and $s(m/k)$ differ by $O(1/k)$ at most from points of the interval $[s(t_i),s(t_{i+1})]$, whose length is at most $s'(0)/M$. So $\abs{j/k-s(m/k)}\le2s'(0)/M$ for large $k$. Let $\omega$ be the modulus of continuity of $\beta$. By \eqref{eq:obstruction:split} the loss before this letter is at least
+\[
+ k\Bigl(H(m/k)+U\beta(m/k)+V\beta(s(m/k))-\frac{\chi(s'(0))}M-V\omega\Bigl(\frac{2s'(0)}M\Bigr)-o(1)\Bigr),
+\]
+where $o(1)$ is uniform over the red letters for fixed $M$. We sum over the red letters, that is, over $m=0,\dots,k-1$, and divide by $k^2$. By \eqref{eq:obstruction:test} the result is at most $\gamma+\eps_k$. The sums over $m$ are Riemann sums of continuous functions. Letting $k\to\infty$ with $M$ fixed, we get
+\[
+ \gamma\ge\int_0^1H(t)\dd t+U I_R+V I_B-\frac{\chi(s'(0))}M-V\omega\Bigl(\frac{2s'(0)}M\Bigr).
+\]
+Now let $M\to\infty$. By Fubini's theorem and Proposition~\ref{prop:obstruction:entropy},
+\[
+ \int_0^1H(t)\dd t=\int_0^1(1-t)\chi(s'(t))\dd t=\log\CC .
+\]
+This proves \eqref{eq:obstruction:orders}.
+\end{proof}
+
+We do not claim that \eqref{eq:obstruction:orders} is sharp. Proposition~\ref{prop:obstruction:entropy} gives the exact maximum of the entropy integral, not the exact value of the best price rule.
+
+\subsection{Consequences}
+
+\begin{corollary}\label{cor:obstruction:chord}
+In the situation of Theorem~\ref{thm:orders} suppose in addition that $g(x)\ge\gamma x$ on $[0,1]$. This holds for instance if $g$ is concave and $g(0)\ge0$. Put $\sigma_*=\int_0^1s(t)\dd t$. Then
+\[
+ \gamma\ \ge\ \frac{\log\CC+(U/2+\sigma_*V)\log2}{1+U/2+\sigma_*V}\ >\ \log2 .
+\]
+\end{corollary}
+
+\begin{proof}
+We have $\beta(v)=v\log2-\gamma+g(1-v)\ge v(\log2-\gamma)$. Hence $I_R\ge\frac12(\log2-\gamma)$ and $I_B\ge\sigma_*(\log2-\gamma)$. We insert this in \eqref{eq:obstruction:orders} and solve for $\gamma$. The last inequality holds because $\CC>2$.
+\end{proof}
+
+So for such $g$ the test cannot give a base $e^\gamma\le2$. The lower bound for $\gamma$ in the corollary tends to $\log2$ when $U$ or $V$ tends to infinity, so the corollary gives no margin that is uniform in $U$ and $V$. If $g(x)\ge\gamma x$ and $\gamma\le\log2$, then $\beta\ge0$, and $I_R$ and $I_B$ are nonnegative. In general their signs depend on $g$.
+
+The present profile has $\gamma>\log2$, and here the integrals have to be computed. The following inequalities are proved by an exact computation, listed in Section~\ref{sec:repro}.
+
+\begin{proposition}\label{prop:obstruction:numbers}
+For the present profile we have $0.07<\gamma-\log2<0.071$ and $g(x)\ge\gamma x$ on $[0,1]$. Moreover $s'(0)<2.34$, and
+\[
+ \beta(1/2)>\frac3{25},\qquad I_R>\frac1{25},\qquad I_B>\frac1{25}.
+\]
+\end{proposition}
+
+The function $\beta$ is not positive everywhere, since $\beta(1)=\log2-\gamma+g(0)$ is negative. Numerically $\beta(1/2)=0.1241\ldots$, $I_R=0.0850\ldots$ and $I_B=0.0506\ldots$. The inequality $g(x)\ge\gamma x$ is checked on each interval between consecutive knots, where $g(x)-\gamma x$ is a quadratic polynomial. For the integrals we use the bracket $0.357772<h_*<0.357775$ of Proposition~\ref{prop:conlon}. Since $\varphi$ is increasing in $u$ and decreasing in $h_*$, rectangle sums give rational lower and upper bounds for $s$ at the points of an equidistant mesh. Since $g$ is increasing, $\beta(v)\ge v_0\log2-\gamma+g(1-v_1)$ for $v_0\le v\le v_1$. Averaging these lower bounds over the mesh gives the two integrals. The first program uses $256$ panels and integrates from $t=0$. The second uses $512$ panels and bounds $1-s$ from the other end.
+
+\begin{corollary}\label{cor:obstruction:present}
+Let $U,V\ge0$. For the present profile no family of price rules with \eqref{eq:obstruction:price} passes the all-orders test. The same is true for every continuous function $g_1$ on $[0,1]$ with $g_1(1)\le g(1)$ and $g_1(1)-g_1(1-t)\le\Delta(t)$ for $0\le t\le1$.
+\end{corollary}
+
+\begin{proof}
+For $g$ the test would give $\gamma\ge\log\CC+(U+V)/25\ge\log\CC$. But $\gamma<\log2.146355<\log\CC$. For $g_1$ the function $\beta$ does not decrease at any point, so the integrals do not decrease either. The test would give $g_1(1)\ge\log\CC>\gamma$, which is a contradiction.
+\end{proof}
+
+This does not contradict Theorem~\ref{thm:asym}. The proof of that theorem uses one extension set and the path conditions only for ratios $\ell/k$ in $[\frac3{10},\frac{169}{200}]$. On the diagonal it makes a single step to a neighbourhood and never needs \eqref{eq:obstruction:test}.
+
+\begin{remark}
+One can try to discard words on the ground that they cannot occur. If the loss $\lambda(\sigma)$ is less than $-\kappa k$ for some fixed $\kappa>0$, then for large $k$ the guaranteed number of rows after $\sigma$ exceeds $n$, so $\sigma$ does not occur. This simple criterion does not exclude the words used above. If $\beta\ge0$, then \eqref{eq:obstruction:split} shows that all losses are nonnegative. For the present profile the same holds up to $o(k)$ if $U+2.34V\le10$. To see this, note that $\beta(v)\ge-0.071v$, that $s(t)\le2.34t$, and that $\chi(s'(v))$ is decreasing in $v$, so $H(t)\ge tH(1)\ge t\log\CC\ge0.71t$. For a prefix that ends in block $i+1$, the loss is therefore at least
+\[
+ k\bigl(0.71t_i-0.071(U+2.34V)t_{i+1}-o(1)\bigr)\ge-k\Bigl(\frac{0.71}M+o(1)\Bigr)
+\]
+for fixed $M$. We may let $M=M(k)$ tend to infinity sufficiently slowly. The resulting words have all losses at least $-o(k)$ and still give \eqref{eq:obstruction:orders}. This says nothing about criteria that use the actual sizes of the extension sets.
+\end{remark}
+
+\subsection{Short red words after many blue steps}
+
+Theorem~\ref{thm:orders} uses only words that complete a red clique. The process can also stop earlier, after $m<k$ red steps, and complete the clique inside $Y_R$ by induction. We now look at the inequalities that belong to these stops when $m$ is small compared with $k$.
+
+In this subsection we assume that $g$ is continuously differentiable with derivative $h$, that $r$ is continuous on $[0,1]$ and piecewise continuously differentiable, that $r(1)=g(1)=\gamma$, and that for $x<1$ close to $1$, with finitely many exceptions,
+\begin{equation}\label{eq:obstruction:q}
+ 0\le q(x)\le\frac{2r(x)}x-2g(x),\qquad q(x)=r'(x)-xh(x).
+\end{equation}
+The functions $g,r$ of Section~\ref{sec:induction} have these properties if they satisfy conditions \ref{induction:c0} and \ref{induction:c1}. In particular \eqref{eq:obstruction:q} is a rearrangement of condition \ref{induction:c1}, because $a=2g-xh$. Suppose that the process stops with $m$ red steps because $\abs{Y_R}\ge ne^{-k\Delta(T)}$, where $T=m/k<1$. By the computation in Section~\ref{sec:tree} with $x=1$, the red cliques found inside $Y_R$ suffice if the sum of the losses before the $m$ red steps is at most $k^2\Gamma(T)$ plus an error term, where
+\begin{equation}\label{eq:obstruction:Gamma}
+ \Gamma(T)=\gamma-r(1-T)-(1-T)\Delta(T).
+\end{equation}
+The error has to be paid by the difference $E(k,k)-E(k,k-m)=\eps m(4k-m)+Bm$ of the terms \eqref{eq:induction:E}, where $\eps>0$ is arbitrary and $B=B(\eps)$ does not depend on $k$. This is at most $5\eps km$ for large $k$. We therefore say that a word with $m$ red letters whose last letter is red \emph{passes the extension test with error} $\eps$ if
+\begin{equation}\label{eq:obstruction:ext}
+ \sum\lambda\le k^2\Gamma(m/k)+\eps km ,
+\end{equation}
+where the sum is over the $m$ prefixes that precede the red letters. The functions $g,r$ and the exponents $U,V$ do not depend on $\eps$.
+
+\begin{lemma}\label{lem:obstruction:Gamma}
+There are $K>0$ and $T_1\in(0,1)$ such that $\abs{\Gamma(T)}\le KT^2$ for $0\le T\le T_1$.
+\end{lemma}
+
+\begin{proof}
+We have $\Delta'(T)=h(1-T)$, and hence $\Gamma'(T)=r'(1-T)+\Delta(T)-(1-T)h(1-T)=q(1-T)+\Delta(T)$ with finitely many exceptions. Since $\Gamma(0)=0$ and $\Gamma$ is continuous,
+\[
+ \Gamma(T)=\int_{1-T}^1q(y)\dd y+\int_0^T\Delta(v)\dd v .
+\]
+By \eqref{eq:obstruction:q} the function $q$ is bounded near $1$, so $r$ is Lipschitz there. The function $2r(x)/x-2g(x)$ is then Lipschitz near $1$, and it vanishes at $1$. Hence $0\le q(x)\le K_1(1-x)$ near $1$ for some $K_1$. Moreover $\abs{\Delta(v)}\le v\max\abs h$. Both integrals are therefore $O(T^2)$.
+\end{proof}
+
+The point of the lemma is that $\Gamma(T)$ has no linear term at $T=0$.
+
+\begin{theorem}\label{thm:short}
+Let $U\ge0$ and $V>0$ be fixed, and let price rules with \eqref{eq:obstruction:price} be given for all $k$. Suppose that for all $s_0\in(0,1)$ and $\eps>0$ and all sufficiently large $k$ the word consisting of $\lfloor s_0k\rfloor$ blue letters followed by one red letter passes the extension test with error $\eps$. Then
+\begin{equation}\label{eq:obstruction:pointwise}
+ \Delta(v)\ge v\log2\qquad(0\le v\le1),
+\end{equation}
+and in particular
+\[
+ \gamma\ge\log2+g(0).
+\]
+If all blue prices are at least $V\log2+\rho$ for a fixed $\rho>0$, then $\log2$ can be replaced by $\log2+\rho/V$ in both inequalities.
+\end{theorem}
+
+\begin{proof}
+Let $\rho\ge0$ be such that all blue prices are at least $V\log2+\rho$. By \eqref{eq:obstruction:price} this is always true for $\rho=0$. Let $j=\lfloor s_0k\rfloor$. The word has one red letter, and the prefix before it has $j$ blue and no red letters. Since $\Delta(0)=0$, its loss is at least $j(V\log2+\rho)-kV\Delta(j/k)$. By \eqref{eq:obstruction:ext} with $m=1$ and Lemma~\ref{lem:obstruction:Gamma} the loss is at most $K+\eps k$ for large $k$. We divide by $k$ and let $k\to\infty$. This gives
+\[
+ V\bigl(s_0\log2-\Delta(s_0)\bigr)+s_0\rho\le\eps .
+\]
+Letting $\eps\to0$ and dividing by $V$ we obtain $\Delta(s_0)\ge s_0(\log2+\rho/V)$ for $0<s_0<1$. By continuity this holds for $0\le s_0\le1$, and for $s_0=1$ it reads $\gamma-g(0)\ge\log2+\rho/V$.
+\end{proof}
+
+If the thresholds $p_R,p_B\in(0,1)$ are not both at most $\frac12$, the same proof with \eqref{eq:obstruction:general} gives $\log(1/p_B)$ in place of $\log2$. If $V=0$ and all blue prices are at least a fixed $b_0>0$, the same word shows that the extension test fails for every $\eps<b_0s_0$ and all large $k$, because the loss is at least $b_0\lfloor s_0k\rfloor$.
+
+No condition such as $g(x)\ge\gamma x$ is needed in Theorem~\ref{thm:short}. For $g(0)\ge0$ it excludes $e^\gamma<2$. The present profile satisfies $\gamma>\log2+g(0)$, but it violates \eqref{eq:obstruction:pointwise} at $v=\frac12$, because $\beta(1/2)>3/25$. So for this profile and every fixed $V>0$ the extension test fails when $\eps$ is small, for instance when $\eps\le3V/25$. The theorem does not apply to schemes in which $V$ tends to zero with $\eps$.
+
+\subsection{One extension set near the diagonal}
+
+We keep the assumptions on $g$ and $r$ from the previous subsection. With one extension set the blue price has no fixed lower bound such as $V\log2$, and a rule could try to make blue steps cheap. The next theorem shows that this does not help near the diagonal. It allows arbitrarily large red prices and assumes only that the gain from the size of the extension set is at most proportional to the number of red steps. For $x\in(0,1]$ and $0\le T\le x$ put
+\[
+ \Gamma_x(T)=r(x)-r(x-T)-(x-T)\bigl(g(x)-g(x-T)\bigr).
+\]
+This is the quantity that corresponds to \eqref{eq:obstruction:Gamma} for the ratio $\ell/k=x$, and $\Gamma_1=\Gamma$.
+
+\begin{theorem}\label{thm:obstruction:one}
+Let $C\ge0$. For each $k$ let a price rule with $e^{-a}+e^{-b}\le1$ be given, and let $G_k(\sigma)$ be real numbers with
+\[
+ G_k(\sigma)\le C\,m(\sigma)+\delta_kk,\qquad\delta_k\to0,
+\]
+for all words $\sigma$, where $m(\sigma)$ is the number of red letters. Define the loss at $\sigma$ as $A(\sigma)-G_k(\sigma)$. Then there are $T\in(0,1)$, $\eps>0$ and $x_0\in(T,1)$, depending only on $g$, $r$ and $C$, with the following property. For all sufficiently large $k$ there is a word with $m=2\lfloor Tk/2\rfloor$ red and $\lfloor k/2\rfloor$ blue letters, ending in red, such that for every $x\in[x_0,1]$ the sum of the losses before its red letters is greater than
+\[
+ k^2\Gamma_x(m/k)+\eps km .
+\]
+\end{theorem}
+
+The price rule may depend on the numbers of red and blue letters in this word, since the proof uses only one such pair for each $k$.
+
+\begin{proof}
+Let $K,T_1$ be as in Lemma~\ref{lem:obstruction:Gamma}. Choose $T\in(0,T_1]$ so small that $\frac14\log(1/T)\ge K+\frac C2+1$, and put $\eps=T/4$. Let $l=\lfloor Tk/2\rfloor$, $m=2l$ and $j=\lfloor k/2\rfloor$. There are $\binom{j+l}l$ words with $l$ red and $j$ blue letters. By Lemma~\ref{lem:obstruction:prefix} one of them has charge at least
+\[
+ \log\binom{j+l}l=\sum_{i=1}^l\log\frac{j+i}i\ge l\log\frac jl .
+\]
+Append $l$ red letters to this word. All prices are nonnegative. So the charge before each of the last $l$ red letters is at least $l\log(j/l)$, and the charge before each of the first $l$ red letters is at least zero. The sum of $G_k$ over the $m$ prefixes in question is at most $C\sum_{i<m}i+\delta_kkm\le\frac12Cm^2+\delta_kkm$. Hence the sum of the losses is at least
+\[
+ l^2\log\frac jl-\frac{Cm^2}2-\delta_kkm .
+\]
+Divided by $k^2$, this tends to $\frac14T^2\log(1/T)-\frac12CT^2\ge(K+1)T^2$ as $k\to\infty$.
+
+The function $\Gamma_x(T')$ is continuous in $(x,T')$, and $\Gamma_1(T)\le KT^2$. So there are $x_0\in(T,1)$ and $k_1$ such that $\Gamma_x(m/k)\le(K+\frac14)T^2$ for $x\in[x_0,1]$ and $k\ge k_1$. The term $\eps km/k^2$ is at most $\eps T=\frac14T^2$. The bound in the theorem, divided by $k^2$, is therefore at most $(K+\frac12)T^2$, which is smaller than the limit above.
+\end{proof}
+
+The hypotheses hold for the scores with one extension set that we have considered. If the exponent $U$ of the extension set is fixed, then the gain is $kU\Delta(m/k)\le U\max\abs h\,m$, and the prices satisfy $e^{-a}+e^{-b}\le1$ by \eqref{eq:obstruction:general} for every threshold in $(0,1)$. The conclusion is that, with a fixed bound $C$, the argument of Section~\ref{sec:tree} cannot be extended to ratios $\ell/k$ arbitrarily close to $1$ in the form in which it pays for all words. It does not identify the largest possible ratio, and it does not explain the particular endpoint $\frac{169}{200}$ in Section~\ref{sec:certificate}.
+
+For one finite menu with positive prices this can be seen directly from the path conditions. Let $b_{\min}>0$ be the smallest blue price of the menu. Condition \eqref{eq:tree:CK} at $t=0$ gives $C_T\ge b_T(0)\ge b_{\min}$. The part of the integral in \eqref{eq:R} that contains $g$ is $O(T^2)$. Dividing \eqref{eq:R} by $T$ and letting $T\to0$, we find that the limit of $q$ at $x$ from the left is at least $b_{\min}$. By \eqref{eq:obstruction:q} this is false for all $x$ sufficiently close to $1$.
+
+\subsection{What is not excluded}
+
+The results of this section apply to arguments that pay for every order of the pivot colours, that use only the upper bounds $ne^{-k\Delta}$ for the sizes of the extension sets, and that stop at the thresholds given by the same function $g$. They leave open arguments that prove that certain orders do not occur, that use the actual sizes of the sets, that have additional stopping rules, or that use a function $g$ of a different shape. They also do not say that a better constant than $\CC$ is out of reach for two extension sets. By Theorem~\ref{thm:orders} the all-orders test on the diagonal, with prices that satisfy \eqref{eq:obstruction:price}, can improve on $\CC$ only if $U I_R+V I_B<0$.

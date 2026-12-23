@@ -1,0 +1,409 @@
+\section{Exchanging the ends of an edge}\label{sec:reversal}
+
+In this section we prove the bounds for eight, nine and ten vertices in Theorem~\ref{thm:finite}.
+
+\begin{theorem}\label{thm:reversal:bounds}
+In every finite weighted model
+\[
+ R_8+B_8\ \ge\ \frac{304}{10^{14}},\qquad R_9+B_9\ \ge\ \frac{775}{10^{19}},\qquad R_{10}+B_{10}\ \ge\ \frac{383}{10^{24}} .
+\]
+Consequently $c_8\ge304/10^{14}$, $c_9\ge775/10^{19}$ and $c_{10}\ge383/10^{24}$.
+\end{theorem}
+
+The proof extends the argument of Section~\ref{sec:seven} to a family of weighted inequalities. We take a model with minimizing weights and count the edges between a monochromatic clique and one additional vertex. Two different inequalities $\lambda R_p+B_p\ge C$ and $\xi R_p+B_p\ge D$ are then applied to two versions of the mixed neighbourhood of an edge, one of which is reweighted by codegrees. The second version produces a term that depends on the degree at the wrong end of the edge. An exchange of the two ends corrects this, and a condition on a single degree remains.
+
+\subsection{The criterion}\label{sec:reversal:criterion}
+Let $n\ge4$ and put
+\[
+ p=n-1,\qquad f=\frac pn .
+\]
+We use the following data.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{it:reversal:h} A target $T>0$ and an integer $h\ge2$ with $Th^p\le1$. We put $\delta=(1-1/h)/n$.
+\item\label{it:reversal:support} Numbers $\lambda,\xi,C,D>0$ such that $\lambda R_p+B_p\ge C$ and $\xi R_p+B_p\ge D$ in every finite weighted model, and such that
+\[
+ \kappa:=\frac{n-2-\lambda f}\xi>0 .
+\]
+\item\label{it:reversal:rows} A finite nonempty list of pairs $(g,A_g)$ of positive numbers such that $R_p+gB_n\ge A_g$ in every finite weighted model. Let $\mathcal V$ be the set of vertices of the region $\{(r,s):r,s\ge0,\ r+gs\ge A_g\text{ for all }g\}$.
+\item\label{it:reversal:m} A number $\alpha\in[0,1]$ and a positive, continuous, piecewise affine function $m$ on $[\frac12,1]$ with all slopes in $[-2(1-\alpha),0]$. We define a function $L$ on $[0,1]$ by
+\begin{equation}\label{eq:reversal:L}
+ L(1-x)=m(x),\qquad L(x)=m(x)+(1-\alpha)(2x-1)\qquad(\tfrac12\le x\le1).
+\end{equation}
+\item\label{it:reversal:rest} A function $\beta\colon[\frac12,1]\to[0,f)$ and numbers $c>0$ and $\ell\le0$.
+\end{enumerate}
+The two formulas in \eqref{eq:reversal:L} agree at $x=\frac12$. On $[0,\frac12]$ the slopes of $L$ are the negatives of slopes of $m$, and on $[\frac12,1]$ they are slopes of $m$ plus $2(1-\alpha)$. In both cases they lie in $[0,2(1-\alpha)]$. Hence $L$ is continuous, positive and nondecreasing, and its slopes lie in $[0,2]$.
+
+For real $u$ and for $V\ge0$ let
+\begin{equation}\label{eq:reversal:Theta}
+ \Theta(u,V)=\min\Bigl\{u,\ \max(u,0)^{1-1/p}\Bigl(\frac V\kappa\Bigr)^{1/p}\Bigr\}.
+\end{equation}
+Thus $\Theta(u,V)=u$ if $u\le V/\kappa$, in particular if $u\le0$, and the second entry is the minimum if $u>V/\kappa$. We define the constants
+\begin{equation}\label{eq:reversal:SLK}
+ S=\frac C{4^p},\qquad \Lambda=\frac{p\,c^{p-1}\kappa D}S,\qquad K=\frac{(p-1)\,c^p\kappa D}S
+\end{equation}
+and, for $d,z\in[0,1]$ and $0\le b\le f$, the function
+\begin{equation}\label{eq:reversal:G}
+ G(d,b,z)=4^p(f-b)\,d^nz^p-\ell d^2z+\Lambda d\,\Theta\bigl(1-d-dz,L(d)\bigr).
+\end{equation}
+
+\begin{proposition}\label{prop:exchange}
+Suppose that the data satisfy \ref{it:reversal:h} to \ref{it:reversal:rest} and that for every $x\in[\frac12,1]$
+\begin{multline}\label{eq:reversal:scalar}
+ \min_{0\le z\le1}G\bigl(x,\beta(x),z\bigr)+\min_{0\le z\le1}G(1-x,0,z)+\ell x(1-x)-K\\
+ +\min_{(r,s)\in\mathcal V}\frac{\alpha(2x-1)x^p\,r+\beta(x)x^n\,s}S\ \ge\ \frac TS\bigl(x+m(x)-\delta\bigr).
+\end{multline}
+Then $R_n+B_n\ge T$ in every finite weighted model.
+\end{proposition}
+
+The proof occupies Sections~\ref{sec:reversal:model} to~\ref{sec:reversal:end}. The data for Theorem~\ref{thm:reversal:bounds} are given in Section~\ref{sec:reversal:data}, and the verification of \eqref{eq:reversal:scalar} is described in Section~\ref{sec:reversal:verify}.
+
+\subsection{The stationary model and the two orientations}\label{sec:reversal:model}
+Suppose that the conclusion of Proposition~\ref{prop:exchange} fails. We apply Lemma~\ref{lem:weighted:stationary} with both clique orders equal to $n$, with $g=1$ and with $k=h$. Its hypothesis \eqref{eq:weighted:hk} is $Th^{n-1}\le1$, which is part of \ref{it:reversal:h}. We obtain a model with positive weights and
+\begin{equation}\label{eq:reversal:assume}
+ M:=R_n+B_n<T,\qquad R_{n+1}+B_{n+1}\le\frac Mh,
+\end{equation}
+in which the probabilities that a label $a$ and $n-1$ independent samples span a red clique, respectively a blue clique, have the same sum $M$ for every $a$. We fix this model. Expectations are over independent labels $a,b,v$ with its law.
+
+An \emph{orientation} is a choice of one of the two colours. The chosen colour is called red and the other one blue, so that all colour names below depend on the orientation. In a given orientation let $W_{ab}$ be the probability of red, let $d_a=\E_vW_{av}$ be the red degree of $a$, and let $N_a$ be the red neighbourhood, that is, the model with weights proportional to $W_{av}$. Let
+\[
+ H_R(a)=d_a^{\,p}R_p(N_a)
+\]
+be the probability that $a$ and $p$ independent samples span a red clique, and let $H_B(a)$ be the corresponding probability for blue. For labels $a,b$ let
+\[
+ t_{ab}=\E_vW_{av}(1-W_{bv}),
+\]
+and let $U_{ab}$ be the model with weights proportional to $W_{av}(1-W_{bv})$. As before, a product of a positive power of a mass and a clique probability in the corresponding model is read as $0$ if the mass is $0$. A sum $\sum$ without an index is over the two orientations. If a formula contains quantities of both orientations, those of the opposite orientation carry a prime. Thus
+\[
+ W'_{ab}=1-W_{ab},\qquad d'_a=1-d_a,\qquad H'_R=H_B .
+\]
+
+For a label $a$ let $x=x_a=\max(d_a,1-d_a)\ge\frac12$. This number is the same in both orientations. It is not the red degree, which was denoted by $x$ in Section~\ref{sec:weighted}. The orientation in which $d_a=x_a$ is the majority orientation at $a$, and the other one is the minority orientation. If $d_a=\frac12$ we choose one of the two as the majority orientation. Let $H_{\mathrm{maj}}(a)$ and $H_{\min}(a)$ be the values of $H_R(a)$ in these two orientations. The choice of the model gives
+\begin{equation}\label{eq:reversal:root}
+ H_{\mathrm{maj}}(a)+H_{\min}(a)=M\qquad\text{for every label }a.
+\end{equation}
+
+\begin{lemma}\label{lem:reversal:incidence}
+We have
+\begin{multline*}
+ M\,\E(x-\delta)\ \ge\ \E\bigl[(2x-1)H_{\mathrm{maj}}\bigr]+\sum\E_a\,f\,d_a^{\,n}B_n(N_a)\\
+ +\sum\E_{a,b}W_{ab}\,(n-2)\,t_{ab}^{\,p}R_p(U_{ab}).
+\end{multline*}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:reversal:root},
+\[
+ Mx=(2x-1)H_{\mathrm{maj}}+(1-x)H_{\mathrm{maj}}+xH_{\min}=(2x-1)H_{\mathrm{maj}}+\sum(1-d_a)H_R(a).
+\]
+Fix an orientation. Sample $n$ positions and one extra position, let $\mathcal C$ be the event that the $n$ positions span a red clique, and let $J$ be the number of red pairs between the extra position and these $n$ positions. By symmetry of the $n$ positions,
+\[
+ \E_a(1-d_a)H_R(a)=\E\Bigl[\1_{\mathcal C}\,\frac{n-J}n\Bigr].
+\]
+For $J<n$ we write $\frac{n-J}n=\frac1n+\frac{n-1-J}n$. The event $\mathcal C\cap\{J=n\}$ is a red $(n+1)$-clique, so the parts $\frac1n$ contribute $(R_n-R_{n+1})/n$. Over the two orientations this gives
+\[
+ \frac{M-R_{n+1}-B_{n+1}}n\ \ge\ \frac1n\Bigl(1-\frac1h\Bigr)M=\delta M
+\]
+by \eqref{eq:reversal:assume}. The remaining weights $\frac{n-1-J}n$ are nonnegative for $J<n$. We drop them for $J\ge2$.
+
+If $J=0$, the weight is $\frac{n-1}n=f$. Let $a$ be the label of the extra position. All $n$ clique positions are joined to $a$ in blue. The contribution is therefore the expectation of $f\,(d'_a)^nB'_n(N'_a)$, which belongs to the opposite orientation. After summation over the two orientations we obtain the second term of the lemma.
+
+If $J=1$, the weight is $\frac{n-2}n$. There are $n$ choices for the unique clique position that is joined to the extra position in red. Let $a$ be the label of this clique position and $b$ the label of the extra position. The other $p$ clique positions are joined to $a$ in red and to $b$ in blue. The probability of $\mathcal C\cap\{J=1\}$ is thus $n\,\E_{a,b}W_{ab}t_{ab}^{\,p}R_p(U_{ab})$, and the factor $n$ cancels. This gives the third term.
+\end{proof}
+
+\subsection{A share for each root}
+We add $M\,\E m(x)$ to both sides of Lemma~\ref{lem:reversal:incidence}. By \eqref{eq:reversal:root} and \eqref{eq:reversal:L}, for every label,
+\begin{align*}
+ (2x-1)H_{\mathrm{maj}}+m(x)M
+ &=\alpha(2x-1)H_{\mathrm{maj}}+\bigl[m(x)+(1-\alpha)(2x-1)\bigr]H_{\mathrm{maj}}+m(x)H_{\min}\\
+ &=\alpha(2x-1)H_{\mathrm{maj}}+\sum L(d_a)H_R(a).
+\end{align*}
+In the last sum we rename the two orientations, which replaces $L(d_a)H_R(a)$ by $L(1-d_a)H_B(a)$. Hence
+\begin{multline}\label{eq:reversal:share}
+ M\,\E(x+m(x)-\delta)\ \ge\ \E\bigl[\alpha(2x-1)H_{\mathrm{maj}}\bigr]+\sum\E_bL(1-d_b)H_B(b)\\
+ +\sum\E_a\,f\,d_a^{\,n}B_n(N_a)+\sum\E_{a,b}W_{ab}(n-2)\,t_{ab}^{\,p}R_p(U_{ab}).
+\end{multline}
+
+The second term on the right will be bounded in terms of a reweighted mixed neighbourhood, as in Lemma~\ref{lem:seven:codegree}. The function $L$ of the present section is nondecreasing. It plays the role that $d\mapsto L(1-d)$ has for the nonincreasing function $L$ of Section~\ref{sec:seven}. In a fixed orientation let
+\begin{equation}\label{eq:reversal:rho}
+ u_{bv}=\E_aW_{ab}W_{av},\qquad \rho_b(v)=\min\Bigl\{1,\Bigl(\frac{L(1-d_b)}{\kappa u_{bv}}\Bigr)^{1/p}\Bigr\},
+\end{equation}
+with $\rho_b(v)=1$ if $u_{bv}=0$. Since $L>0$ we have $0<\rho_b(v)\le1$. Let
+\[
+ \widehat t_{ab}=\E_vW_{av}(1-W_{bv})\rho_b(v),
+\]
+and let $\widehat U_{ab}$ be the model with weights proportional to $W_{av}(1-W_{bv})\rho_b(v)$. Then $\widehat t_{ab}=0$ exactly when $t_{ab}=0$.
+
+\begin{lemma}\label{lem:reversal:codegree}
+In each orientation and for every label $b$,
+\[
+ L(1-d_b)H_B(b)\ \ge\ \kappa\,\E_aW_{ab}\,\widehat t_{ab}^{\;p}\,B_p(\widehat U_{ab}).
+\]
+Moreover $\widehat t_{ab}^{\;p}R_p(\widehat U_{ab})\le t_{ab}^{\,p}R_p(U_{ab})$ for all labels $a,b$.
+\end{lemma}
+
+\begin{proof}
+Fix $b$ and labels $v_1,\dots,v_p$, and let $\sigma=\E_aW_{ab}\prod_{i=1}^pW_{av_i}$ be the probability that one more independent position is joined to all of them in red. Omitting factors that are at most one we see that $\sigma\le u_{bv_i}$ for every $i$. We claim that
+\begin{equation}\label{eq:reversal:sigma}
+ \kappa\,\sigma\prod_{i=1}^p\rho_b(v_i)\ \le\ L(1-d_b).
+\end{equation}
+This is clear if $\sigma=0$. If $\sigma>0$, then $\rho_b(v_i)\le(L(1-d_b)/(\kappa u_{bv_i}))^{1/p}\le(L(1-d_b)/(\kappa\sigma))^{1/p}$ for each of the $p$ indices, and the product of these bounds is $L(1-d_b)/(\kappa\sigma)$. We multiply \eqref{eq:reversal:sigma} by the probability $\prod_i(1-W_{bv_i})\prod_{i<j}(1-W_{v_iv_j})$ of a blue clique on $b,v_1,\dots,v_p$ and average over $v_1,\dots,v_p$. The right side becomes $L(1-d_b)H_B(b)$. The left side becomes $\kappa$ times
+\[
+ \E_aW_{ab}\,\E_{v_1,\dots,v_p}\prod_iW_{av_i}(1-W_{bv_i})\rho_b(v_i)\prod_{i<j}(1-W_{v_iv_j})=\E_aW_{ab}\,\widehat t_{ab}^{\;p}\,B_p(\widehat U_{ab}).
+\]
+This is the first claim. The second one follows from the same expansion with $W_{v_iv_j}$ in place of $1-W_{v_iv_j}$, because $\rho_b\le1$.
+\end{proof}
+
+\subsection{Two inequalities on two neighbourhoods}
+In the majority orientation at $a$ put $\beta_a=\beta(x_a)$, and in the minority orientation put $\beta_a=0$.
+
+\begin{lemma}\label{lem:reversal:support}
+We have
+\begin{multline*}
+ M\,\E(x+m(x)-\delta)\ \ge\ \E\bigl[\alpha(2x-1)H_{\mathrm{maj}}\bigr]+\sum\E_a\beta_ad_a^{\,n}B_n(N_a)\\
+ +\sum\E_{a,b}W_{ab}\bigl[C(f-\beta_a)t_{ab}^{\,p}+\kappa D\,\widehat t_{ab}^{\;p}\bigr].
+\end{multline*}
+\end{lemma}
+
+\begin{proof}
+In the third term on the right of \eqref{eq:reversal:share} we set aside the part with coefficient $\beta_a$. For the rest we distinguish the label $b$ of the first of the $n$ positions of the blue clique in $N_a$. The other $p$ positions are joined to $a$ in red and to $b$ in blue, so
+\[
+ d_a^{\,n}B_n(N_a)=\E_bW_{ab}\,t_{ab}^{\,p}B_p(U_{ab}).
+\]
+The factor $f-\beta_a$ depends only on $a$, and the identity can be multiplied by it. By \eqref{eq:reversal:share} and Lemma~\ref{lem:reversal:codegree} it remains to show that for all labels $a,b$
+\begin{equation}\label{eq:reversal:budget}
+ (n-2)\,t_{ab}^{\,p}R_p(U_{ab})+(f-\beta_a)\,t_{ab}^{\,p}B_p(U_{ab})+\kappa\,\widehat t_{ab}^{\;p}B_p(\widehat U_{ab})\ \ge\ C(f-\beta_a)t_{ab}^{\,p}+\kappa D\,\widehat t_{ab}^{\;p}.
+\end{equation}
+If $t_{ab}=0$, both sides are $0$. Let $t_{ab}>0$. We apply $\lambda R_p+B_p\ge C$ to $U_{ab}$ with the multiplier $(f-\beta_a)t_{ab}^{\,p}$, and $\xi R_p+B_p\ge D$ to $\widehat U_{ab}$ with the multiplier $\kappa\,\widehat t_{ab}^{\;p}$, with the same names of the colours. The terms with $R_p$ that are needed for this are
+\[
+ \lambda(f-\beta_a)\,t_{ab}^{\,p}R_p(U_{ab})+\xi\kappa\,\widehat t_{ab}^{\;p}R_p(\widehat U_{ab})\ \le\ \bigl(\lambda(f-\beta_a)+\xi\kappa\bigr)t_{ab}^{\,p}R_p(U_{ab})\ \le\ (n-2)\,t_{ab}^{\,p}R_p(U_{ab}).
+\]
+Here we used Lemma~\ref{lem:reversal:codegree} and $\lambda f+\xi\kappa=n-2$. This proves \eqref{eq:reversal:budget}.
+\end{proof}
+
+\subsection{The exchange}
+We now bound the average of $\widehat t_{ab}$ from below by an average of a function of $d_a$ and $t_{ab}$.
+
+\begin{lemma}\label{lem:reversal:exchange}
+We have
+\[
+ \sum\E_{a,b}W_{ab}\,\widehat t_{ab}\ \ge\ \sum\E_{a,b}W_{ab}\,\Theta\bigl(1-d_a-t_{ab},\,L(d_a)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix an orientation. By \eqref{eq:reversal:rho} and \eqref{eq:reversal:Theta}, $u_{bv}\rho_b(v)=\Theta(u_{bv},L(1-d_b))$. Integrating over $a$ first we get
+\[
+ \E_{a,b}W_{ab}\widehat t_{ab}=\E_{b,v}(1-W_{bv})\,u_{bv}\,\rho_b(v)=\E_{b,v}(1-W_{bv})\,\Theta\bigl(u_{bv},L(1-d_b)\bigr).
+\]
+We express this in the opposite orientation. There $1-W_{bv}=W'_{bv}$ and $1-d_b=d'_b$, and
+\[
+ u_{bv}=\E_a(1-W'_{ab})(1-W'_{av})=1-d'_b-\E_aW'_{va}(1-W'_{ba})=1-d'_b-t'_{vb}.
+\]
+Renaming $b,v$ as $a,b$ and summing over the two orientations we obtain
+\begin{equation}\label{eq:reversal:wrong}
+ \sum\E_{a,b}W_{ab}\,\widehat t_{ab}=\sum\E_{a,b}W_{ab}\,\Theta\bigl(1-d_a-t_{ba},\,L(d_a)\bigr).
+\end{equation}
+It remains to replace $t_{ba}$ by $t_{ab}$. We do this in each orientation separately.
+
+For fixed $V>0$ the function $u\mapsto\Theta(u,V)$ is continuous and piecewise smooth. Its derivative is
+\[
+ \Theta_u(u,V)=1\quad\Bigl(u<\frac V\kappa\Bigr),\qquad \Theta_u(u,V)=\Bigl(1-\frac1p\Bigr)\Bigl(\frac V{\kappa u}\Bigr)^{1/p}\quad\Bigl(u>\frac V\kappa\Bigr),
+\]
+where the first case includes all $u\le0$. In the second case the derivative is less than $1-\frac1p$. Therefore $\Theta_u$ is nonincreasing in $u$ and nondecreasing in $V$, wherever it is defined.
+
+Let $a,b$ be labels with $d_a\ge d_b$. From the definition, $t_{ab}-t_{ba}=d_a-d_b\ge0$. For every real $\tau$ we have $1-d_a-\tau\le1-d_b-\tau$ and $L(d_a)\ge L(d_b)$, so
+\[
+ \Theta_u\bigl(1-d_a-\tau,L(d_a)\bigr)\ \ge\ \Theta_u\bigl(1-d_b-\tau,L(d_b)\bigr)
+\]
+for all $\tau$ outside a finite set. We integrate this over $\tau\in[t_{ba},t_{ab}]$ and rearrange. This gives
+\begin{multline}\label{eq:reversal:pair}
+ \Theta\bigl(1-d_a-t_{ba},L(d_a)\bigr)+\Theta\bigl(1-d_b-t_{ab},L(d_b)\bigr)\\
+ \ge\ \Theta\bigl(1-d_a-t_{ab},L(d_a)\bigr)+\Theta\bigl(1-d_b-t_{ba},L(d_b)\bigr).
+\end{multline}
+The inequality is symmetric in $a$ and $b$, so it holds for all pairs of labels. Since $W_{ab}=W_{ba}$, the two orders of the labels have the same weight. We multiply \eqref{eq:reversal:pair} by $W_{ab}$ and average over $a,b$. On each side the two terms have the same average, and we obtain
+\[
+ \E_{a,b}W_{ab}\,\Theta\bigl(1-d_a-t_{ba},L(d_a)\bigr)\ \ge\ \E_{a,b}W_{ab}\,\Theta\bigl(1-d_a-t_{ab},L(d_a)\bigr).
+\]
+Together with \eqref{eq:reversal:wrong} this proves the lemma.
+\end{proof}
+
+On the right side of the lemma the first argument of $\Theta$ may be negative. This is why $\Theta$ is defined for all real $u$. Lemma~\ref{lem:reversal:exchange} contains no clique probabilities. It uses only that $L$ is positive and nondecreasing.
+
+\subsection{Reduction to one degree}\label{sec:reversal:end}
+
+\begin{proof}[Proof of Proposition~\ref{prop:exchange}]
+By convexity, $t^p\ge c^{p-1}(pt-(p-1)c)$ for all $t\ge0$. We apply this with the same $c$ to all numbers $t=\widehat t_{ab}$. For every pair $a,b$ the two orientations have the weights $W_{ab}$ and $1-W_{ab}$, so $\sum\E_{a,b}W_{ab}=1$. With \eqref{eq:reversal:SLK} and Lemma~\ref{lem:reversal:exchange} we get
+\begin{equation}\label{eq:reversal:tangent}
+ \sum\E_{a,b}W_{ab}\,\kappa D\,\widehat t_{ab}^{\;p}\ \ge\ S\Bigl[\Lambda\sum\E_{a,b}W_{ab}\,\Theta\bigl(1-d_a-t_{ab},L(d_a)\bigr)-K\Bigr].
+\end{equation}
+
+Next we introduce the slope $\ell$. We claim that
+\begin{equation}\label{eq:reversal:slope}
+ \sum\E_{a,b}W_{ab}\,t_{ab}=\E\bigl[x(1-x)\bigr].
+\end{equation}
+In one orientation the summand is $\E_{a,b,v}W_{ab}W_{av}(1-W_{bv})$. The summand for the other orientation, written with the same $W$, is $\E_{a,b,v}(1-W_{ab})(1-W_{av})W_{bv}$, and by exchanging the names $a$ and $b$ it becomes $\E_{a,b,v}(1-W_{ab})W_{av}(1-W_{bv})$. The sum is $\E_{a,b,v}W_{av}(1-W_{bv})=\E_vd_v(1-d_v)$, which is the right side of \eqref{eq:reversal:slope}. We may therefore subtract $\ell t_{ab}$ in the average over $a,b$ if we add $\ell x(1-x)$ at the root. By \eqref{eq:reversal:tangent}, \eqref{eq:reversal:slope} and $C=4^pS$,
+\begin{multline}\label{eq:reversal:assembled}
+ \sum\E_{a,b}W_{ab}\bigl[C(f-\beta_a)t_{ab}^{\,p}+\kappa D\,\widehat t_{ab}^{\;p}\bigr]\ \ge\ S\,\E\bigl[\ell x(1-x)-K\bigr]\\
+ +S\sum\E_{a,b}W_{ab}\Bigl[4^p(f-\beta_a)t_{ab}^{\,p}-\ell t_{ab}+\Lambda\,\Theta\bigl(1-d_a-t_{ab},L(d_a)\bigr)\Bigr].
+\end{multline}
+
+Fix an orientation and a label $a$, and write $d=d_a$. If $d=0$, then $W_{ab}=0$ for all $b$, and also $G(0,\beta_a,z)=0$. If $d>0$, we write $t_{ab}=dz$. Here $0\le z\le1$ because $0\le t_{ab}\le d_a$. By \eqref{eq:reversal:G} the last bracket in \eqref{eq:reversal:assembled} is $d^{-1}G(d,\beta_a,z)$, and $\E_bW_{ab}=d$. In both cases the average over $b$ of $W_{ab}$ times this bracket is at least $\min_{0\le z\le1}G(d_a,\beta_a,z)$. The sum over the two orientations is therefore at least
+\[
+ \min_zG\bigl(x,\beta(x),z\bigr)+\min_zG(1-x,0,z),\qquad x=x_a .
+\]
+
+It remains to consider the first two terms on the right of Lemma~\ref{lem:reversal:support}. In the majority orientation at $a$ we have $d_a=x\ge\frac12$ and $H_{\mathrm{maj}}(a)=x^pR_p(N_a)$, and $\beta_a=0$ in the minority orientation. The two terms contribute
+\[
+ \alpha(2x-1)x^p\,R_p(N_a)+\beta(x)x^n\,B_n(N_a).
+\]
+The inequalities in \ref{it:reversal:rows} hold in every finite weighted model and hence in $N_a$, with the names of the colours of this orientation. The point $(R_p(N_a),B_n(N_a))$ lies in the region that defines $\mathcal V$. Since both coefficients are nonnegative, the expression is at least its minimum over the vertices in $\mathcal V$.
+
+We insert these estimates into Lemma~\ref{lem:reversal:support}. By \eqref{eq:reversal:scalar}, multiplied by $S$, the total for each label $a$ is at least $T(x+m(x)-\delta)$. Hence
+\[
+ M\,\E(x+m(x)-\delta)\ \ge\ T\,\E(x+m(x)-\delta).
+\]
+Here $x+m(x)-\delta>\frac12-\frac1n>0$, so $M\ge T$. This contradicts \eqref{eq:reversal:assume}.
+\end{proof}
+
+The condition $\ell\le0$ was not used in this proof. It is needed for the convexity arguments in Section~\ref{sec:reversal:verify}.
+
+\subsection{The data and the proof of the bounds}\label{sec:reversal:data}
+For $n=8,9,10$ we take the targets $T$ of Theorem~\ref{thm:reversal:bounds} and the parameters in Table~\ref{tab:reversal:par}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$n$ & $h$ & $\lambda$ & $\xi$ & $\ell$ & $\alpha$ & $m_0$ & $\theta$ & $c$ & $m_*$\\
+\midrule
+8 & 42 & 3 & 1 & $-9.153800$ & 0.618284 & 0.316422 & 0.845818 & 0.197250 & 0.113635\\
+9 & 95 & 2 & 2 & $-4.694494$ & 0.445732 & 0.287106 & 0.943093 & 0.193757 & 0.139203\\
+10 & 230 & 2 & 2 & $-5.084967$ & 0.354341 & 0.218436 & 0.425157 & 0.190181 & 0.133120\\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{Parameters for Theorem~\ref{thm:reversal:bounds}. All decimals are exact. The numbers $m_0,\theta,m_*$ define the function $m$ by \eqref{eq:reversal:m}.}
+\label{tab:reversal:par}
+\end{table}
+
+The constants $C$ and $D$ are as follows. For $n=8$ we use the row $(7,7)$ with $g=3$ of Proposition~\ref{prop:weighted}, which gives $3R_7+B_7\ge C$ after an exchange of the colours, and $D=2250/10^{11}$ from Theorem~\ref{thm:seven}. For $n=9$ and $n=10$ we have $\lambda=\xi=2$, and $C=D$ is the constant of the row $(8,8)$, respectively $(9,9)$, with $g=2$, again after an exchange of the colours. The list in \ref{it:reversal:rows} consists of the nine rows of Table~\ref{tab:weighted} with orders $(p,n)$. In each case the set $\mathcal V$ has ten elements. All rows are used with their exact values, which are integer multiples of $10^{-45}$. None of these inequalities depends on the present section.
+
+The interval $[\frac12,1]$ is divided into closed segments whose right endpoints are listed in Table~\ref{tab:reversal:seg}. There are $27$, $20$ and $19$ segments for $n=8,9,10$. On each segment $\beta$ is constant, with the value in the table. At a common endpoint of two segments either value may be taken. At $x=\frac12$ and at each right endpoint $x$ we put
+\begin{equation}\label{eq:reversal:m}
+ m(x)=\max\bigl\{m_*,\ m_0-\theta(1-\alpha)(2x-1)\bigr\},
+\end{equation}
+and we interpolate linearly between these points. The function \eqref{eq:reversal:m} has slopes $0$ and $-2\theta(1-\alpha)$. A slope of the interpolated function is an average of these, and $0\le\theta\le1$, so it lies in $[-2(1-\alpha),0]$. Moreover $m\ge m_*>0$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}r@{\qquad}rr@{\qquad}rr@{\qquad}rr@{}}
+\toprule
+ & \multicolumn{2}{c}{$n=8$\qquad\ } & \multicolumn{2}{c}{$n=9$\qquad\ } & \multicolumn{2}{c}{$n=10$}\\
+ & $10^6x$ & $10^6\beta$ & $10^6x$ & $10^6\beta$ & $10^6x$ & $10^6\beta$\\
+\midrule
+1 & 531250 & 139303 & 531250 & 0 & 531250 & 0\\
+2 & 546875 & 452736 & 562500 & 477611 & 562500 & 434328\\
+3 & 562500 & 504975 & 578125 & 552791 & 593750 & 577611\\
+4 & 578125 & 548507 & 593750 & 601437 & 609375 & 635820\\
+5 & 585937 & 570273 & 609375 & 641238 & 625000 & 676119\\
+6 & 593749 & 587686 & 625000 & 667772 & 640625 & 707462\\
+7 & 601561 & 618159 & 640625 & 663349 & 656250 & 702985\\
+8 & 609373 & 635572 & 656250 & 663349 & 671875 & 702985\\
+9 & 617185 & 648631 & 671875 & 698728 & 687500 & 734328\\
+10 & 624997 & 661691 & 703125 & 725262 & 718750 & 761194\\
+11 & 632809 & 644278 & 734375 & 769485 & 750000 & 801492\\
+12 & 640621 & 635572 & 765625 & 804864 & 781250 & 832835\\
+13 & 648433 & 644278 & 796875 & 826976 & 812500 & 850746\\
+14 & 656245 & 652985 & 828125 & 840243 & 843750 & 864179\\
+15 & 671870 & 666044 & 859375 & 853510 & 875000 & 873134\\
+16 & 687495 & 696517 & 890625 & 862354 & 906250 & 882089\\
+17 & 718745 & 718283 & 921875 & 866777 & 937500 & 886567\\
+18 & 749995 & 753109 & 953125 & 871199 & 968750 & 891044\\
+19 & 781245 & 787935 & 984375 & 875621 & 1000000 & 891044\\
+20 & 812495 & 805348 & 1000000 & 880044 & & \\
+21 & 843745 & 822761 & & & & \\
+22 & 874995 & 831467 & & & & \\
+23 & 906245 & 840174 & & & & \\
+24 & 937495 & 848880 & & & & \\
+25 & 968745 & 853233 & & & & \\
+26 & 999995 & 857587 & & & & \\
+27 & 1000000 & 861940 & & & & \\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{The right endpoints $x$ of the segments and the values of $\beta$.}
+\label{tab:reversal:seg}
+\end{table}
+
+\begin{lemma}\label{lem:reversal:scalar}
+For $n=8,9,10$ these data satisfy the conditions \ref{it:reversal:h} to \ref{it:reversal:rest} and the inequality \eqref{eq:reversal:scalar} for every $x\in[\frac12,1]$ and every admissible value of $\beta(x)$.
+\end{lemma}
+
+The conditions \ref{it:reversal:h} to \ref{it:reversal:rest} follow from the choices above and the following numbers. The values of $\kappa$ are $\frac{27}8,\frac{47}{18},\frac{31}{10}$, the products $Th^p$ are less than $0.701$, $0.515$ and $0.690$, and all values of $\beta$ in the table are less than $f=\frac78,\frac89,\frac9{10}$. The inequality \eqref{eq:reversal:scalar} is proved by the exact computation of Section~\ref{sec:reversal:verify}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:reversal:bounds}]
+The first statement follows from Proposition~\ref{prop:exchange} and Lemma~\ref{lem:reversal:scalar}. The bounds for $c_8,c_9,c_{10}$ follow from Lemma~\ref{lem:flags:transfer}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+For $t=7$ the statement is Theorem~\ref{thm:seven}. For $t=8,9,10$ the constants in Theorem~\ref{thm:reversal:bounds} are $3.04\cdot10^{-12}$, $7.75\cdot10^{-17}$ and $3.83\cdot10^{-22}$. The bounds for $c_t$ are contained in that theorem, and the statement for measurable $W$ follows from Lemma~\ref{lem:weighted:limit}.
+\end{proof}
+
+\subsection{What is verified by computer}\label{sec:reversal:verify}
+The computer is used for \eqref{eq:reversal:scalar}, which is an inequality between explicit functions of $x$ and of the two inner variables $z$. The inequalities used as inputs are treated in Sections~\ref{sec:flags}, \ref{sec:seven} and~\ref{sec:weighted}. Two programs prove \eqref{eq:reversal:scalar} on all segments. They share the data and use different estimates. We describe these estimates and show that they are sufficient.
+
+\begin{lemma}\label{lem:reversal:Theta}
+On $\R\times[0,\infty)$ the function $\Theta$ is jointly concave, positively homogeneous of degree one, and nondecreasing in each argument.
+\end{lemma}
+
+\begin{proof}
+For $u,V\ge0$ let $P(u,V)=u^{1-1/p}(V/\kappa)^{1/p}$. This is a constant times a weighted geometric mean, so it is concave and homogeneous. For $u_0>V_0/\kappa>0$ the tangent plane of $P$ at $(u_0,V_0)$ is a linear function $A_1u+A_2V$ with
+\[
+ A_1=\Bigl(1-\frac1p\Bigr)\Bigl(\frac{V_0}{\kappa u_0}\Bigr)^{1/p}\in\Bigl(0,1-\frac1p\Bigr),\qquad A_2>0,
+\]
+and it is at least $P$ on the quadrant $u,V\ge0$. We claim that $\Theta$ is the infimum of the linear function $u$ and of all these planes. This implies the lemma, because all coefficients are nonnegative.
+
+If $u\le0$, every plane has a value of at least $A_1u\ge u$, so the infimum is $u=\Theta(u,V)$. If $0<u\le V/\kappa$, every plane is at least $P(u,V)\ge u$, and the infimum is again $u$. If $u>V/\kappa>0$, all functions are at least $P(u,V)=\Theta(u,V)$, and the plane that touches at $(u,V)$ has this value. If $V=0<u$, the values are $u$ and $A_1u$, where $A_1$ takes arbitrarily small positive values, so the infimum is $0=\Theta(u,0)$.
+\end{proof}
+
+\subsubsection*{The variable $x$}
+Consider one segment, let $w$ be its length and $\bar x$ its midpoint. On the segment $\beta$ is constant and $m$ is affine, so the right side of \eqref{eq:reversal:scalar} is affine in $x$. In each orientation let $d$ be $x$ or $1-x$. Then $d$ runs through an interval of length $w$ on which $L$ is affine. Fix the inner variable $z$ in each orientation and a vertex $(r,s)\in\mathcal V$. We bound every term on the left side from below by an affine function of $x$. The following functions are convex on the segment.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The function $d^n$. Its coefficient $4^p(f-b)z^p$ is nonnegative.
+\item The function $d^2$. Its coefficient $-\ell z$ is nonnegative.
+\item The function $\ell x(1-x)$, since $\ell\le0$.
+\item The functions $(2x-1)x^p$ and $x^n$. The second derivative of the first one is $p\,x^{p-2}\bigl(2(p+1)x-(p-1)\bigr)$, which is positive for $x\ge\frac12$. The coefficients $\alpha r/S$ and $\beta s/S$ are nonnegative.
+\end{enumerate}
+Each of them is replaced by its tangent at the midpoint, with one exception. The tangent of $d^n$ at the midpoint $\bar d$ is negative at the lower end of the interval if $\bar d<nw/2$. In this case the program uses the tangent at the lower end, which is nonnegative on the whole interval. In this way the coefficient of $z^p$ stays nonnegative.
+
+The term $\Lambda d\,\Theta(1-d-dz,L(d))$ is treated differently in the two programs.
+
+\emph{First program.} For fixed $z$ the function $\vartheta(d)=\Theta(1-d-dz,L(d))$ is concave on the interval by Lemma~\ref{lem:reversal:Theta}, so it is at least its chord $\bar\vartheta$. The product $d\bar\vartheta(d)$ is a quadratic polynomial whose leading coefficient is the slope $\varsigma$ of the chord. It is at least its own chord minus $\max(\varsigma,0)w^2/4$. We show that $\varsigma\le2/(pm_*)$. The first argument of $\Theta$ decreases in $d$, and $\Theta$ is nondecreasing in this argument. The slope of $L$ is at most $2$. Where $\Theta$ depends on $V$ we have $u>V/\kappa$ and
+\[
+ \Theta_V=\frac{\Theta}{pV}\le\frac1{pm_*},
+\]
+because $\Theta\le u\le1$ and $V=L(d)\ge m_*$. This proves the bound for $\varsigma$. The program therefore uses the values of $d\,\Theta(1-d-dz,L(d))$ at the two ends of the interval and subtracts $\Lambda w^2/(pm_*)$ once, which is the total loss in the two orientations.
+
+\emph{Second program.} By homogeneity,
+\[
+ d\,\Theta\bigl(1-d-dz,L(d)\bigr)=\Theta\bigl(d(1-d-dz),\,d\,L(d)\bigr).
+\]
+The first argument is concave in $d$. The second one is a quadratic polynomial with leading coefficient equal to the slope of $L$, which is nonnegative. We replace it by its tangent at the midpoint. At both ends of the interval the tangent is smaller than $dL(d)$ by $w\abs{\Delta L}/4$, where $\Delta L$ is the difference of the values of $L$ at the two ends. In the minority orientation of the last segment, where $d$ starts at $0$, the program uses instead the product of $d$ and the smaller endpoint value of $L$. On every other interval it checks that the values of the tangent at the two ends are nonnegative, so that $\Theta$ is applied inside its domain. After this replacement the function is concave in $d$, since $\Theta$ is concave and nondecreasing. It is therefore at least its chord.
+
+After these replacements the difference of the two sides of \eqref{eq:reversal:scalar} is, for fixed inner variables and a fixed vertex, bounded below by an affine function of $x$. It suffices to show that this function is nonnegative at the two ends of the segment. At an end the two inner variables and the vertex occur in separate terms, and the three minima can be taken separately.
+
+\subsubsection*{The variable $z$}
+At each end we need a lower bound for the minimum over $0\le z\le1$ of a function
+\[
+ A\,z^p+A'z+A''\,\Theta(u_0-u_1z,\,V)\qquad\text{with }A,A''\ge0 .
+\]
+The last term is concave in $z$. On a subinterval $[z_0,z_1]$ it is at least its chord.
+
+The first program divides $[0,1]$ into $480$ equal parts. It rounds the values of $\Theta$ at the ends down to multiples of $2^{-45}$, where the $p$th roots are computed as integer roots. On $[z_0,z_1]$ the polynomial $z^p$ has the Bernstein coefficients $z_0^{p-i}z_1^{\,i}$ of degree $p$, for $0\le i\le p$. The coefficients of an affine function are obtained by linear interpolation of its endpoint values. The program adds the coefficients and uses the smallest sum as a lower bound.
+
+The second program divides $[0,1]$ into $352$ equal parts. It rounds the first argument of $\Theta$ and the quotient of the second argument by $\kappa$ down to multiples of $10^{-17}$ and rounds the power down to such a multiple by integer bisection. This is allowed because $\Theta$ is nondecreasing. The function $z^p$ is replaced by its tangent at the midpoint of the part. The result is affine, and the smaller endpoint value is a lower bound.
+
+The two programs also determine the minimum over $\mathcal V$ in different ways. The first one lists the points on the axes and all feasible intersections of two lines. The second one constructs the lower boundary of the region by adding the lines in the order of their slopes. All other operations and all comparisons are carried out with integers or rational numbers. Both programs accept all $66$ segments, and this proves Lemma~\ref{lem:reversal:scalar}.
+
+The targets $T$ are rounded down and are not the largest numbers that this method gives. We do not claim that the parameters are optimal.

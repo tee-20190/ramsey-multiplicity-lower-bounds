@@ -1,0 +1,402 @@
+\section{Two extension sets}\label{sec:product}
+
+The score of Section~\ref{sec:score} has one extension set $Y$, which shrinks at red steps only. In this section we study a score with two extension sets $Y_R$ and $Y_B$, one for each colour. We prove a local theorem: one fixed score allows a red or a blue step at every price from a convex set. We then show how this step would be used in a counting argument on the diagonal. That second result is conditional. It assumes a family of inequalities, one for each word of pivot colours, and Section~\ref{sec:obstruction} shows that these inequalities are restrictive. Nothing in this section is used in the proofs of Theorems~\ref{thm:asym} and~\ref{thm:finite}.
+
+Tanaka \cite{Tan2026} uses a red and a blue common neighbourhood simultaneously to bound diagonal Ramsey numbers. Sukhatankar \cite{Suk2026} assigns prices to the pivots of a descent, and Grenfell \cite{Gre2026} pools such prices over different ratios of the two clique orders. These preprints concern Ramsey numbers. The score below is a variant with two extension sets of the score of Chen, Fan and Wang \cite{CFW2026}. We make no claim of priority for the local method.
+
+\subsection{Admissible prices}
+
+A \emph{triple} $(X,Y_R,Y_B)$ consists of three disjoint finite sets, a red/blue colouring of the pairs inside $X$, and a red/blue colouring of the pairs in $X\times Y_R$ and in $X\times Y_B$. A \emph{subtriple} is given by subsets of the three sets with the induced colouring. For $v\in X$ let $N_R(v)$ and $N_B(v)$ be the sets of red and blue neighbours of $v$. No vertex is its own neighbour. The elements of $X$ are also called \emph{rows}. The index $j$ always runs over the two colours $R,B$.
+
+Fix $u_R,u_B>0$ and thresholds $p_R,p_B\in(0,1)$, and put $\omega_j=(1-p_j)/p_j$. With $0\log0=0$ let
+\begin{equation}\label{eq:product:K}
+ K_p(z)=\bigl(p+z(1-p)\bigr)\log\Bigl(1+\frac{z(1-p)}p\Bigr)+(1-z)(1-p)\log(1-z)
+ \qquad(0<p\le1,\ 0\le z\le1).
+\end{equation}
+If a set $N$ has probability $p$ and $f=1+z(\1_N/p-1)$, then $f$ has mean one and $K_p(z)$ is the mean of $f\log f$. By Jensen's inequality $K_p\ge0$. The function $s\log s$ is convex on $[0,\infty)$ and $f$ is affine in $z$, so $K_p$ is convex. Moreover $K_p(0)=0$ and $K_p(1)=\log(1/p)$, and hence $K_p\le\log(1/p)$.
+
+For $0\le y,z\le1$ put
+\[
+ \Psi(y,z)=\frac12\sqrt{u_R\,\omega_R(1-y)^2+u_B\,\omega_B(1-z)^2}.
+\]
+Let $\mathcal R$ be the set of all pairs $(a,b)$ of real numbers for which there are $y,z\in[0,1]$ and $\theta\in(0,1)$ with
+\begin{equation}\label{eq:product:region}
+\begin{split}
+ a&>u_R\log\frac1{p_R}+u_B\,K_{p_B}(z)+\Psi(y,z)-\log\theta,\\
+ b&>u_B\log\frac1{p_B}+u_R\,K_{p_R}(y)+\Psi(y,z)-\log(1-\theta).
+\end{split}
+\end{equation}
+Here $a$ is the price of a red step and $b$ is the price of a blue step. All terms on the right are nonnegative and the first is positive, so both prices are positive.
+
+\begin{lemma}\label{lem:product:convex}
+The set $\mathcal R$ is open and convex. If $P\subset\mathcal R$ is finite and nonempty, then there is $\xi>0$ such that for every $(a,b)$ in the convex hull of $P$ there are $y,z\in[0,1]$ and $\theta\in(0,1)$ for which \eqref{eq:product:region} holds with $a-\xi$ and $b-\xi$ in place of $a$ and $b$.
+\end{lemma}
+
+\begin{proof}
+It is clear that $\mathcal R$ is open. The function $\Psi$ is half the norm of a vector that is affine in $(y,z)$, so it is convex. The functions $K_p$, $-\log\theta$ and $-\log(1-\theta)$ are convex. Hence both right sides of \eqref{eq:product:region} are convex functions of $(y,z,\theta)$. Choose $(y,z,\theta)$ for each point of $P$, and let $\xi$ be smaller than all differences between the left and right sides. For a convex combination of points of $P$ take the same convex combination of the chosen parameters. By convexity the inequalities with $\xi$ are preserved. This also proves that $\mathcal R$ is convex.
+\end{proof}
+
+\subsection{The score}
+
+Let $0<\eta\le1$ and put $J_j=u_j+\eta$. Let $H\ge2\max(2,J_R,J_B)$ be an integer and put $\kappa_j=1-J_j/H$, so that $\frac12\le\kappa_j<1$. For a triple with nonempty parts write $M_j=\abs{Y_j}$. For $i\in X$ and $y\in Y_j$ let $A_{ijy}=1$ if the pair $iy$ has colour $j$, and $A_{ijy}=0$ otherwise. For probability vectors $\nu_R$ on $Y_R$ and $\nu_B$ on $Y_B$ let
+\[
+ S_{ij}(\nu_j)=\sum_{y\in Y_j}\nu_j(y)^{\kappa_j}(A_{ijy}-p_j).
+\]
+The score is
+\begin{equation}\label{eq:product:score}
+ \Phi(X,Y_R,Y_B)=M_R^{-\eta}M_B^{-\eta}\max_{\nu_R,\nu_B}\ \sum_{i\in X}\ \prod_{j}\bigl(S_{ij}(\nu_j)\bigr)_+^H .
+\end{equation}
+The maximum exists by continuity and compactness. If one of the parts is empty, the score is zero.
+
+\begin{lemma}\label{lem:product:basic}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item We have $\Phi(X,Y_R,Y_B)\le\abs X\,\abs{Y_R}^{u_R}\abs{Y_B}^{u_B}$. More precisely, for all $\nu_R,\nu_B$ the term of each row $i$ in \eqref{eq:product:score}, multiplied by $M_R^{-\eta}M_B^{-\eta}$, is at most $M_R^{u_R}M_B^{u_B}$.
+\item Let $\delta>0$ and suppose that at least $G$ vertices $i\in X$ have at least $(p_j+\delta)M_j$ neighbours of colour $j$ in $Y_j$ for both $j$. Then $\Phi(X,Y_R,Y_B)\ge G\,\delta^{2H}M_R^{u_R}M_B^{u_B}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By concavity of $s^{\kappa_j}$ we have $S_{ij}\le\sum_y\nu_j(y)^{\kappa_j}\le M_j^{1-\kappa_j}=M_j^{J_j/H}$. The $H$th power is at most $M_j^{J_j}$, and $J_j-\eta=u_j$. This proves (a). For the uniform vectors and a vertex $i$ as in (b), $S_{ij}\ge M_j^{-\kappa_j}\delta M_j=\delta M_j^{J_j/H}$, and (b) follows in the same way.
+\end{proof}
+
+The next lemma produces a triple with a large score from a condition on the degrees.
+
+\begin{lemma}\label{lem:product:init}
+Let $c,\delta>0$ and let the score be fixed. For all sufficiently large $n$ the following holds. Suppose that in a colouring of $K_n$ at least $cn$ vertices have red degree at least $(p_R+2\delta)(n-1)$ and blue degree at least $(p_B+2\delta)(n-1)$. Then there is a partition of the vertex set into three parts $X,Y_R,Y_B$ with sizes that differ by at most one, such that
+\[
+ \Phi(X,Y_R,Y_B)\ \ge\ \frac{c\abs X}2\,\delta^{2H}\abs{Y_R}^{u_R}\abs{Y_B}^{u_B}\ \ge\ \frac c2\,\delta^{2H}\Bigl(\frac n4\Bigr)^{1+u_R+u_B}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $n\ge8$, so that each part has at least $n/4$ vertices. Choose the partition uniformly at random. Call the vertices in the hypothesis good. A good vertex $v$ lies in $X$ with probability $\abs X/n$. Given this, $Y_j$ is a uniformly random subset of size $M_j$ of the other $n-1$ vertices. The proportion of vertices of $Y_j$ that are joined to $v$ in colour $j$ has mean at least $p_j+2\delta$. In sampling without replacement the indicators have nonpositive covariances, so the variance of this proportion is at most $1/(4M_j)\le1/n$. By Chebyshev's inequality the proportion is less than $p_j+\delta$ with probability at most $1/(n\delta^2)$. For $n\ge4/\delta^2$ the sum of these probabilities for the two colours is at most $\frac12$. So the expected number of good vertices in $X$ with proportions at least $p_R+\delta$ and $p_B+\delta$ is at least $cn\cdot\frac{\abs X}n\cdot\frac12=\frac{c\abs X}2$. Some partition attains this mean, and Lemma~\ref{lem:product:basic}(b) applies.
+\end{proof}
+
+Since $c$, $\delta$ and $H$ are fixed, the score in Lemma~\ref{lem:product:init} exceeds $H^3\abs{Y_R}^{u_R}\abs{Y_B}^{u_B}$ for large $n$. The hypothesis is about single vertices. It does not follow from the global densities of the two colours alone. If $p_R=p_B=p<\frac12$, then every vertex that is not good has a proportion greater than $1-p-2\delta$ of its neighbours in some colour, so at least half of these vertices have it in the same colour. We do not pursue this case here.
+
+By \emph{reducing} a triple of positive score we mean the following. Pass to a subtriple whose score is the largest among all subtriples, choose a maximizing pair $(\nu_R,\nu_B)$ in \eqref{eq:product:score}, and delete from $X$ all rows whose term in the sum is zero. The deletion does not change the value of the sum. So the reduced triple still has the largest score among all its subtriples, and $(\nu_R,\nu_B)$ is still a maximizing pair. All its parts are nonempty, and $S_{ij}(\nu_j)>0$ for all its rows $i$ and both $j$. Reducing does not lower the score and does not increase the size of any part. In particular, if the inequality $\Phi\ge H^3\abs{Y_R}^{u_R}\abs{Y_B}^{u_B}$ holds before reducing, it holds afterwards.
+
+\begin{theorem}\label{thm:product}
+Let $u_R,u_B>0$ and $p_R,p_B\in(0,1)$, and let $P$ be a finite nonempty subset of $\mathcal R$. There is $\eta_0>0$, and for every $\eta\in(0,\eta_0]$ there is $H_0$, depending only on $u_R,u_B,p_R,p_B,P$ and $\eta$, such that for every integer $H\ge H_0$ the score \eqref{eq:product:score} has the following property. Let $(X,Y_R,Y_B)$ be a reduced triple with
+\[
+ \Phi(X,Y_R,Y_B)\ \ge\ H^3\abs{Y_R}^{u_R}\abs{Y_B}^{u_B}.
+\]
+Then $\abs X\ge\Phi(X,Y_R,Y_B)\,\abs{Y_R}^{-u_R}\abs{Y_B}^{-u_B}$, and for every $(a,b)$ in the convex hull of $P$ and \emph{every} $v\in X$ at least one of the following two inequalities holds:
+\begin{align*}
+ \Phi\bigl(X\cap N_R(v),\ Y_R\cap N_R(v),\ Y_B\bigr)&\ \ge\ e^{-a}\,\Phi(X,Y_R,Y_B),\\
+ \Phi\bigl(X\cap N_B(v),\ Y_R,\ Y_B\cap N_B(v)\bigr)&\ \ge\ e^{-b}\,\Phi(X,Y_R,Y_B).
+\end{align*}
+\end{theorem}
+
+The score is the same for all prices in the hull, so the price can change from step to step.
+
+For example, let $u_R=u_B=1$ and $p_R=p_B=\frac{49}{100}$. Then $a=b=\frac{39}{20}$ belongs to $\mathcal R$. With $y=z=\theta=\frac12$ both right sides of \eqref{eq:product:region} are equal to
+\[
+ \log2+\log\frac{100}{49}+\frac{149}{200}\log\frac{149}{98}-\frac{51}{200}\log2+\sqrt{\frac{51}{392}}\ <\ 1.902581 .
+\]
+
+The lower bound for $\abs X$ in the theorem follows from Lemma~\ref{lem:product:basic}(a). The rest of the proof takes the next two subsections.
+
+\subsection{Variation of the optimal vectors}
+
+Let $(X,Y_R,Y_B)$ be a reduced triple with positive score $\Phi$ and maximizing pair $(\nu_R,\nu_B)$. Write $S_{ij}=S_{ij}(\nu_j)$. Let $\alpha$ be the probability distribution on $X$ for which $\alpha_i$ is proportional to $\prod_jS_{ij}^H$. We write $\E_\alpha$ for the mean over $i$ with respect to $\alpha$ and $\E_{\nu_j}$ for the mean over $Y_j$ with respect to $\nu_j$. By Lemma~\ref{lem:product:basic}(a), under the hypothesis of Theorem~\ref{thm:product},
+\begin{equation}\label{eq:product:alpha}
+ \alpha_i\le\frac{M_R^{u_R}M_B^{u_B}}{\Phi}\le H^{-3}\qquad(i\in X).
+\end{equation}
+For a real function $f$ on $Y_j$ put
+\[
+ L_{ij}(f)=\frac1{S_{ij}}\sum_{y\in Y_j}\nu_j(y)^{\kappa_j}(A_{ijy}-p_j)f(y).
+\]
+This is linear in $f$, and $L_{ij}(1)=1$.
+
+\begin{lemma}\label{lem:product:tilt}
+Let $f_j\ge0$ be functions on $Y_j$ with $\E_{\nu_j}f_j>0$. Let $C\subseteq X$, and let $Y_j'\subseteq Y_j$ contain all $y$ with $\nu_j(y)f_j(y)>0$. Then
+\begin{equation}\label{eq:product:tilt}
+ \frac{\Phi(C,Y_R',Y_B')}{\Phi(X,Y_R,Y_B)}\ \ge\ \prod_j\Bigl(\frac{\abs{Y_j'}}{M_j}\Bigr)^{-\eta}\cdot
+ \frac{\E_\alpha\bigl[\1_C(i)\prod_jL_{ij}(f_j)_+^H\bigr]}{\prod_j\bigl(\E_{\nu_j}f_j^{1/\kappa_j}\bigr)^{\kappa_jH}} .
+\end{equation}
+The left side is at most one, and the first product on the right is at least one. In particular
+\begin{equation}\label{eq:product:opt}
+ \E_\alpha\prod_jL_{ij}(f_j)_+^H\ \le\ \prod_j\bigl(\E_{\nu_j}f_j^{1/\kappa_j}\bigr)^{\kappa_jH}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\nu_j'=\nu_jf_j^{1/\kappa_j}/\E_{\nu_j}f_j^{1/\kappa_j}$. This is a probability vector on $Y_j$ that vanishes outside $Y_j'$, and
+\[
+ S_{ij}(\nu_j')=S_{ij}\,L_{ij}(f_j)\,\bigl(\E_{\nu_j}f_j^{1/\kappa_j}\bigr)^{-\kappa_j}.
+\]
+Use $\nu_R',\nu_B'$ as test vectors for the score of $(C,Y_R',Y_B')$, and divide by $\Phi(X,Y_R,Y_B)=M_R^{-\eta}M_B^{-\eta}\sum_i\prod_jS_{ij}^H$. This gives \eqref{eq:product:tilt}. The left side is at most one because the reduced triple has the largest score among its subtriples. For \eqref{eq:product:opt} take $C=X$ and $Y_j'=Y_j$.
+\end{proof}
+
+\begin{lemma}\label{lem:product:second}
+For every real function $d$ on $Y_j$ we have
+\begin{equation}\label{eq:product:first}
+ \E_\alpha L_{ij}(d)=\E_{\nu_j}d .
+\end{equation}
+Let $d_R,d_B$ be functions on $Y_R,Y_B$ with $\E_{\nu_j}d_j=0$, and put $Z_{ij}=H\,L_{ij}(d_j)$. Then
+\begin{equation}\label{eq:product:second}
+ \E_\alpha(Z_{iR}+Z_{iB})^2-\frac1H\,\E_\alpha\bigl(Z_{iR}^2+Z_{iB}^2\bigr)\ \le\ \sum_j\frac{J_j}{\kappa_j}\,\E_{\nu_j}d_j^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $f_j=1+td_j$ in \eqref{eq:product:opt} with real $t$. There are finitely many rows and columns, so for small $\abs t$ all $f_j$ and all $L_{ij}(f_j)=1+tL_{ij}(d_j)$ are positive. Both sides are then smooth functions of $t$, and they are equal to one at $t=0$. Since $t$ may have either sign, their first derivatives at $t=0$ agree. If the function for the other colour is zero, the derivative of the left side is $H\,\E_\alpha L_{ij}(d_j)$ and that of the right side is $\kappa_jH\cdot\kappa_j^{-1}\E_{\nu_j}d_j$. This proves \eqref{eq:product:first}.
+
+Now let both means be zero. Then both first derivatives vanish, and the second derivative of the left side at $t=0$ is at most that of the right side. With $L_j=L_{ij}(d_j)$ the left one is
+\[
+ \E_\alpha\bigl[H(H-1)(L_R^2+L_B^2)+2H^2L_RL_B\bigr]=\E_\alpha(Z_{iR}+Z_{iB})^2-\frac1H\,\E_\alpha(Z_{iR}^2+Z_{iB}^2).
+\]
+The function $\E_{\nu_j}(1+td_j)^{1/\kappa_j}$ has value one, first derivative zero and second derivative $\kappa_j^{-1}(\kappa_j^{-1}-1)\E_{\nu_j}d_j^2$ at $t=0$. Hence the second derivative of the right side is
+\[
+ \sum_j\kappa_jH\cdot\frac1{\kappa_j}\Bigl(\frac1{\kappa_j}-1\Bigr)\E_{\nu_j}d_j^2=\sum_j\frac{H(1-\kappa_j)}{\kappa_j}\E_{\nu_j}d_j^2=\sum_j\frac{J_j}{\kappa_j}\E_{\nu_j}d_j^2 .\qedhere
+\]
+\end{proof}
+
+If we replace one of the two functions by zero, \eqref{eq:product:second} becomes
+\begin{equation}\label{eq:product:single}
+ \Bigl(1-\frac1H\Bigr)\E_\alpha Z_{ij}^2\ \le\ \frac{J_j}{\kappa_j}\,\E_{\nu_j}d_j^2 .
+\end{equation}
+
+The next lemma controls the vectors $\nu_j$ and gives the mass of the neighbourhood of a row.
+
+\begin{lemma}\label{lem:product:mass}
+Put $\rho_j=\eta/J_j$ and $g_j(y)=M_j\nu_j(y)$ for $y\in Y_j$. Then $0<\rho_j<1$, and the following holds.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\nu_j(T)\le(\abs T/M_j)^{\rho_j}$ for every nonempty $T\subseteq Y_j$.
+\item $g_j(y)\ge\rho_j$ for all $y\in Y_j$.
+\item $\E_{\nu_j}(\log g_j)_+\le(1-\rho_j)/\rho_j$.
+\item For every $v\in X$ the number $m_j=\nu_j(Y_j\cap N_j(v))$ satisfies
+\[
+ m_j>p_j-\frac{J_j}H\Bigl(\frac{1-\rho_j}{\rho_j}-\log\rho_j\Bigr).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We have $\rho_j=\eta/(u_j+\eta)<1$ since $u_j>0$. In (a) we may assume $\nu_j(T)>0$. Apply \eqref{eq:product:tilt} with $f_j=\1_T$, with the constant one for the other colour, with $C=X$, and with $T$ in place of $Y_j$. By Jensen's inequality for the convex function $s_+^H$ and by \eqref{eq:product:first}, the numerator is at least $\nu_j(T)^H$. The denominator is $\nu_j(T)^{\kappa_jH}=\nu_j(T)^{H-J_j}$. Hence $1\ge(\abs T/M_j)^{-\eta}\nu_j(T)^{J_j}$, which is (a).
+
+If $M_j=1$, then $g_j=1$. Otherwise apply (a) to $T=Y_j\setminus\{y\}$. This gives $1-\nu_j(y)\le(1-1/M_j)^{\rho_j}\le1-\rho_j/M_j$ and proves (b).
+
+For $s\ge1$ let $T=\{y:g_j(y)\ge s\}$. Then $\nu_j(T)\ge s\abs T/M_j$. If $T$ is not empty, (a) gives $\nu_j(T)\le(\nu_j(T)/s)^{\rho_j}$, that is, $\nu_j(T)\le s^{-\rho_j/(1-\rho_j)}$. Therefore
+\[
+ \E_{\nu_j}(\log g_j)_+=\int_0^\infty\nu_j(g_j\ge e^t)\dd t\le\int_0^\infty e^{-t\rho_j/(1-\rho_j)}\dd t=\frac{1-\rho_j}{\rho_j}.
+\]
+
+For (d) let $\nu_j^*$ be the probability vector proportional to $\nu_j^{\kappa_j}$. Since $S_{vj}>0$, we have $\nu_j^*(N_j(v))>p_j$. By (b) the function $F=(\rho_j/g_j)^{J_j/H}$ satisfies $0<F\le1$, and $\nu_j^{\kappa_j}$ is a constant multiple of $\nu_jF$. So $\nu_j^*=\nu_jF/\E_{\nu_j}F$. Since $\E_{\nu_j}F\le1$, we have $F/\E_{\nu_j}F\ge F$, and for every set $N$
+\[
+ \nu_j^*(N)-\nu_j(N)\le\E_{\nu_j}\Bigl(1-\frac F{\E_{\nu_j}F}\Bigr)_+\le\E_{\nu_j}(1-F)\le\frac{J_j}H\,\E_{\nu_j}\log\frac{g_j}{\rho_j}.
+\]
+In the first step we used that $\nu_j^*-\nu_j$ has total sum zero. By (c) the last mean is at most $(1-\rho_j)/\rho_j-\log\rho_j$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:product}}
+
+Let $\xi$ be the number of Lemma~\ref{lem:product:convex} for the set $P$. In this proof $C_1,C_2,\dots$ denote positive constants that depend only on $u_R,u_B,p_R,p_B$. We write $O_\eta(\cdot)$ if the implied constant depends on these numbers and on $\eta$. All estimates are uniform in the triple, in $v\in X$, in $y,z\in[0,1]$ and $\theta\in(0,1)$, and in the point $(a,b)$ of the hull.
+
+Let $(X,Y_R,Y_B)$ be as in the theorem, let $v\in X$, and let $(a,b)$ be in the hull of $P$. Let $y,z,\theta$ be given by Lemma~\ref{lem:product:convex}. Suppose that both inequalities of the theorem fail. We derive a contradiction for a suitable choice of $\eta$ and $H$.
+
+\subsubsection*{The test functions}
+By Lemma~\ref{lem:product:mass}(d) we have $m_j\ge p_j-O_\eta(1/H)$. We take $H$ so large that $m_j\ge p_j/2$. Put
+\[
+ d_j=\frac{\1_{N_j(v)}}{m_j}-1\quad\text{on }Y_j,\qquad
+ \E_{\nu_j}d_j=0,\qquad \E_{\nu_j}d_j^2=\frac{1-m_j}{m_j},
+\]
+and $Z_{ij}=H\,L_{ij}(d_j)$. The case $m_j=1$ is allowed. Then $d_j=0$ and $K_1(t)=0$ for all $t$. By \eqref{eq:product:first} we have $\E_\alpha Z_{ij}=0$. Since $\kappa_j\ge\frac12$, $\eta\le1$ and $H\ge2$, \eqref{eq:product:single} gives
+\begin{equation}\label{eq:product:moments}
+ \E_\alpha(Z_{iR}^2+Z_{iB}^2)\le C_1 .
+\end{equation}
+
+\subsubsection*{The upper bound}
+For the red step we use $f_R=1+d_R$ and $f_B=1+zd_B$. The function $f_R$ vanishes outside $N_R(v)$. So \eqref{eq:product:tilt} applies with $C=X\cap N_R(v)$, $Y_R'=Y_R\cap N_R(v)$ and $Y_B'=Y_B$. The vector on $Y_B$ is changed, but the set $Y_B$ is kept. For the blue step we use $f_R=1+yd_R$, $f_B=1+d_B$, $C=X\cap N_B(v)$, $Y_R'=Y_R$ and $Y_B'=Y_B\cap N_B(v)$. The two numerators in \eqref{eq:product:tilt} are
+\begin{align*}
+ \mathcal N_R&=\E_\alpha\Bigl[\1_{N_R(v)}(i)\Bigl(1+\frac{Z_{iR}}H\Bigr)_+^H\Bigl(1+\frac{zZ_{iB}}H\Bigr)_+^H\Bigr],\\
+ \mathcal N_B&=\E_\alpha\Bigl[\1_{N_B(v)}(i)\Bigl(1+\frac{yZ_{iR}}H\Bigr)_+^H\Bigl(1+\frac{Z_{iB}}H\Bigr)_+^H\Bigr].
+\end{align*}
+
+We bound the denominators from above. Let $f=1+td_j$ with $0\le t\le1$. Then $\E_{\nu_j}f=1$, $0\le f\le1/m_j\le2/p_j$ and $\E_{\nu_j}f\log f=K_{m_j}(t)$. Put $s=1/\kappa_j-1=J_j/(H-J_j)$. Since $H\ge2J_j$, we have $0<s\le1$. The function $x^{1+s'}\log^2x$ is bounded for $0\le x\le2/p_j$ and $0\le s'\le1$. Taylor's formula in the exponent gives $\E_{\nu_j}f^{1+s}\le1+sK_{m_j}(t)+C_2s^2$. As $\kappa_jH=H-J_j$ and $\log(1+x)\le x$, it follows that
+\begin{equation}\label{eq:product:den}
+ \kappa_jH\log\E_{\nu_j}f^{1/\kappa_j}\le J_jK_{m_j}(t)+\frac{C_2J_j^2}{H-J_j}=J_jK_{m_j}(t)+O(1/H).
+\end{equation}
+Next we compare $K_{m_j}$ with $K_{p_j}$. For $0<m\le1$ and $0\le t<1$ we have
+\[
+ \frac{\partial K_m(t)}{\partial m}=(1-t)\log\Bigl(1+\frac t{m(1-t)}\Bigr)-\frac tm ,
+\]
+and the derivative of $K_m(1)=-\log m$ is $-1/m$. By $0\le\log(1+x)\le x$ this derivative lies between $-1/m$ and $0$. So $K_m(t)$ is nonincreasing in $m$, and $m_j\ge p_j-O_\eta(1/H)$ gives $K_{m_j}(t)\le K_{p_j}(t)+O_\eta(1/H)$. Since $K_{p_j}\le\log(1/p_j)$, replacing $J_j$ by $u_j$ costs at most $\eta\log(1/p_j)$.
+
+The red step fails, so the left side of \eqref{eq:product:tilt} is less than $e^{-a}$ for the red step. We use $K_{p_R}(1)=\log(1/p_R)$, the bounds above and \eqref{eq:product:region} with the margin $\xi$. This gives
+\[
+ \mathcal N_R<\exp\Bigl(-a+u_R\log\frac1{p_R}+u_BK_{p_B}(z)+C_3\eta+O_\eta(1/H)\Bigr)
+ \le\theta\exp\bigl(-\Psi(y,z)-\xi+C_3\eta+O_\eta(1/H)\bigr).
+\]
+In the same way the failure of the blue step gives this bound for $\mathcal N_B$ with $1-\theta$ in place of $\theta$. Adding the two bounds we obtain
+\begin{equation}\label{eq:product:upper}
+ \mathcal N_R+\mathcal N_B<\exp\bigl(-\Psi(y,z)-\xi+C_3\eta+O_\eta(1/H)\bigr).
+\end{equation}
+
+\subsubsection*{The mean of the smaller exponent}
+Put
+\[
+ W_i=\min\bigl(Z_{iR}+zZ_{iB},\ yZ_{iR}+Z_{iB}\bigr).
+\]
+The minimum of two numbers is half of their sum minus half of the absolute value of their difference. The two linear forms have mean zero, and their difference is $(1-y)Z_{iR}-(1-z)Z_{iB}$. By the Cauchy--Schwarz inequality
+\[
+ \E_\alpha W_i=-\frac12\E_\alpha\bigl|(1-y)Z_{iR}-(1-z)Z_{iB}\bigr|\ge-\frac12\Bigl(\E_\alpha\bigl((1-y)Z_{iR}-(1-z)Z_{iB}\bigr)^2\Bigr)^{1/2}.
+\]
+Apply \eqref{eq:product:second} to the functions $(1-y)d_R$ and $-(1-z)d_B$, and bound the term with the factor $1/H$ by \eqref{eq:product:moments}. This shows that the last mean is at most
+\[
+ \frac{J_R}{\kappa_R}(1-y)^2\frac{1-m_R}{m_R}+\frac{J_B}{\kappa_B}(1-z)^2\frac{1-m_B}{m_B}+\frac{C_1}H
+ \le4\Psi(y,z)^2+C_4\eta+O_\eta(1/H).
+\]
+Here we used $J_j/\kappa_j=u_j+\eta+O(1/H)$ and $(1-m_j)/m_j\le\omega_j+O_\eta(1/H)$. Since $\sqrt{s+s'}\le\sqrt s+\sqrt{s'}$, we get
+\begin{equation}\label{eq:product:W}
+ \E_\alpha W_i\ \ge\ -\Psi(y,z)-C_5\sqrt\eta-O_\eta(H^{-1/2}).
+\end{equation}
+
+\subsubsection*{The lower bound}
+Let $Q\ge1$ and $H>2Q$. Let $G$ be the set of rows $i\ne v$ with $\abs{Z_{iR}}+\abs{Z_{iB}}\le Q$, and let $\beta=\alpha(G)$. By \eqref{eq:product:alpha}, \eqref{eq:product:moments} and Chebyshev's inequality,
+\[
+ 1-\beta\le H^{-3}+\frac{2C_1}{Q^2}.
+\]
+Since $\abs{W_i}\le\abs{Z_{iR}}+\abs{Z_{iB}}$, the Cauchy--Schwarz inequality gives
+\begin{equation}\label{eq:product:lost}
+ \E_\alpha\bigl[\abs{W_i}\1_{i\notin G}\bigr]\le\sqrt{2C_1(1-\beta)}\le C_6\bigl(H^{-3/2}+Q^{-1}\bigr).
+\end{equation}
+Let $i\in G$. The pair $iv$ has exactly one colour, so $i$ contributes to exactly one of $\mathcal N_R$ and $\mathcal N_B$. The numbers $Z_{iR},Z_{iB},yZ_{iR},zZ_{iB}$ have absolute value at most $Q<H/2$. For $\abs x\le\frac12$ we have $\log(1+x)\ge x-x^2$. Hence the product that belongs to the row $i$ is at least $\exp(W_i-Q^2/H)$ in both cases. The other rows contribute nonnegative amounts. By Jensen's inequality for the exponential function,
+\[
+ \mathcal N_R+\mathcal N_B\ \ge\ \sum_{i\in G}\alpha_ie^{W_i-Q^2/H}\ \ge\ \beta\exp\Bigl(\frac1\beta\sum_{i\in G}\alpha_iW_i-\frac{Q^2}H\Bigr).
+\]
+By \eqref{eq:product:W} and \eqref{eq:product:lost} the sum over $G$ is at least $-\Psi(y,z)-C_5\sqrt\eta-C_6/Q-O_\eta(H^{-1/2})$. The function $\Psi$ is bounded in terms of $u_R,u_B,p_R,p_B$. If $Q$ is sufficiently large in terms of $C_1$ and $H\ge2$, then $\beta\ge\frac12$, and $1/\beta-1$ and $\abs{\log\beta}$ are at most $2(1-\beta)$. Therefore
+\begin{equation}\label{eq:product:lower}
+ \mathcal N_R+\mathcal N_B\ \ge\ \exp\Bigl(-\Psi(y,z)-C_7\Bigl(\sqrt\eta+\frac1Q\Bigr)-O_\eta(H^{-1/2})-\frac{Q^2}H\Bigr).
+\end{equation}
+
+\subsubsection*{The choice of the constants}
+Choose $\eta_0\le1$ such that $C_3\eta+C_7\sqrt\eta\le\xi/4$ for $0<\eta\le\eta_0$. Then choose $Q$, depending on $u_R,u_B,p_R,p_B$ and $\xi$ only, so large that the condition on $Q$ above holds and $C_7/Q\le\xi/4$. For given $\eta\in(0,\eta_0]$ choose $H_0$ such that for $H\ge H_0$ all conditions on $H$ made above are satisfied and the remaining error terms in \eqref{eq:product:upper} and \eqref{eq:product:lower} add up to at most $\xi/4$. Then \eqref{eq:product:upper} and \eqref{eq:product:lower} contradict each other. So at least one of the two inequalities of the theorem holds. No choice depends on the triple, on $v$ or on the point of the hull.\qed
+
+\subsection{A conditional count on the diagonal}\label{sec:product:count}
+
+We now describe how Theorem~\ref{thm:product} would be used on the diagonal $k=\ell$. We write $U=u_R$ and $V=u_B$. Let $g,r$ be continuous on $[0,1]$, with $g$ nondecreasing, $r\ge0$ and $g(1)=r(1)=\gamma$. As in Section~\ref{sec:tree} with $x=1$ put
+\[
+ \Delta(t)=\gamma-g(1-t)\quad(0\le t\le1),\qquad E(k,\ell)=\eps(k+\ell)^2+B(k+\ell)
+\]
+with $\eps>0$ and $B\ge0$. Thus $\Delta(0)=0$ and $\Delta\ge0$. The numbers $D_R(i)$ and $D_B(i)$ of ordered red and blue $i$-cliques, divided by $n^i$, are defined as in Section~\ref{sec:induction}. Let $r^*(0)=0$ and $r^*(x)=r(x)$ for $0<x\le1$. For a clique that is completed by pivots alone nothing has to be paid for further vertices, and this is the reason for the value $r^*(0)=0$.
+
+The choices are made in this order. First fix $U,V>0$, thresholds $p_R,p_B$ and a finite set $P\subset\mathcal R$. Then fix a score as in Theorem~\ref{thm:product}. A \emph{price rule} assigns to every $k$ and every word of colours a point $(a,b)$ of the convex hull of $P$, which is the price of the next step. It depends only on $k$ and on the earlier colours. The \emph{charge} $A(\sigma)$ of a word $\sigma$ is the sum of the prices $a$ of its red letters and the prices $b$ of its blue letters. If $\sigma$ has $m$ red and $j$ blue letters, its \emph{loss} is
+\begin{equation}\label{eq:product:loss}
+ \lambda(\sigma)=A(\sigma)-kU\Delta\Bigl(\frac mk\Bigr)-kV\Delta\Bigl(\frac jk\Bigr).
+\end{equation}
+The \emph{loss at a position} of a word is the loss of the prefix before this position. The \emph{word inequalities} are the following two families, where $(\delta_k)$ is a sequence with $\delta_k\to0$.
+\begin{enumerate}[label=\textup{(W\arabic*)},leftmargin=3em]
+\item\label{it:product:red} For every $k$ and every word whose last letter is red, with $m$ red letters, $1\le m\le k$, and at most $k-1$ blue letters, the sum of the losses at the red positions is at most
+\[
+ k^2\bigl[\gamma-r^*(1-T)-(1-T)\Delta(T)\bigr]+\delta_k\,km,\qquad T=\frac mk .
+\]
+\item\label{it:product:blue} For every $k$ and every word whose last letter is blue, with $j$ blue letters, $1\le j\le k$, and at most $k-1$ red letters, the sum of the losses at the blue positions is at most
+\[
+ k^2\bigl[\gamma-r^*(1-S)-(1-S)\Delta(S)\bigr]+\delta_k\,kj,\qquad S=\frac jk .
+\]
+\end{enumerate}
+These inequalities are required for all such words, whether or not the word occurs in some colouring. The error terms are proportional to $m$ and $j$, which matters when these numbers are small.
+
+\begin{proposition}\label{prop:product:count}
+Let $\mathcal C$ be a class of colourings of complete graphs. Assume the following.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There is $c\in(0,1]$ such that for every $k$ every colouring in $\mathcal C$ of a sufficiently large $K_n$ contains a triple of disjoint vertex sets with $\Phi(X,Y_R,Y_B)\ge c\,n^{1+U+V}$.
+\item For $1\le\ell<k$ every colouring of a sufficiently large complete graph, in $\mathcal C$ or not, satisfies
+\[
+ D_B(k)\ge e^{-k^2g(\ell/k)-E(k,\ell)}\qquad\text{or}\qquad D_R(\ell)\ge e^{-k^2r(\ell/k)-E(k,\ell)} .
+\]
+\item The word inequalities \ref{it:product:red} and \ref{it:product:blue} hold.
+\end{enumerate}
+Then there is $k_0$, depending on $\eps$, $c$ and the sequence $(\delta_k)$ but not on $B$, with the following property. If $k\ge k_0$, then every colouring in $\mathcal C$ of a sufficiently large $K_n$ satisfies
+\[
+ D_B(k)\ge e^{-\gamma k^2-E(k,k)}\qquad\text{or}\qquad D_R(k)\ge e^{-\gamma k^2-E(k,k)} .
+\]
+\end{proposition}
+
+In (i) and (ii) the meaning of sufficiently large may depend on $k$, $\ell$, $B$ and $\eps$. The number $c$ in (i) does not depend on $k$ or $n$. For the conclusion at a given $k$, assumption (ii) is used only for this $k$. By Lemma~\ref{lem:product:init} assumption (i) holds for the colourings in which at least a fixed proportion of the vertices have a proportion of at least $p_R+2\delta$ red and at least $p_B+2\delta$ blue neighbours, for some fixed $\delta>0$. We do not verify (iii) for any choice of $g$, $r$ and $P$.
+
+\begin{proof}
+Let $k\ge1$ and let $n$ be sufficiently large. Let $M_0$ be an upper bound for all prices in the hull of $P$. Prices are positive.
+
+\emph{The process.} Start with the triple of (i) and reduce it. Let $(X,Y_R,Y_B)$ be the current reduced triple, and let $m$ and $j$ be the numbers of red and blue steps so far. Stop if one of the following rules applies.
+\begin{enumerate}[label=(P\arabic*),leftmargin=3em]
+\item\label{it:product:donered} $m=k$.
+\item\label{it:product:doneblue} $j=k$.
+\item\label{it:product:extred} $1\le m<k$ and $\abs{Y_R}\ge n\,e^{-k\Delta(m/k)}$.
+\item\label{it:product:extblue} $1\le j<k$ and $\abs{Y_B}\ge n\,e^{-k\Delta(j/k)}$.
+\end{enumerate}
+Otherwise choose $v\in X$ uniformly at random, make a step for $v$ that is possible by Theorem~\ref{thm:product} at the current price, with red preferred if both are possible, and reduce the new triple. All choices in the reductions are made by fixed rules, as in Section~\ref{sec:tree:process}. So the only random element is the choice of the pivots $v$.
+
+There are at most $2k-1$ steps, and $A(\sigma)\le2kM_0$ for the word $\sigma$ of the colours so far. Since reductions do not lower the score,
+\begin{equation}\label{eq:product:scorebound}
+ \Phi(X,Y_R,Y_B)\ge c\,n^{1+U+V}e^{-A(\sigma)} .
+\end{equation}
+Suppose that the process does not stop at some time. Then $\abs{Y_R}\le ne^{-k\Delta(m/k)}$. For $m\ge1$ this holds because \ref{it:product:extred} fails, and for $m=0$ it is trivial. Similarly $\abs{Y_B}\le ne^{-k\Delta(j/k)}$. We divide \eqref{eq:product:scorebound} by $\abs{Y_R}^U\abs{Y_B}^V$ and obtain
+\begin{equation}\label{eq:product:rows}
+ \frac{\Phi(X,Y_R,Y_B)}{\abs{Y_R}^U\abs{Y_B}^V}\ \ge\ c\,n\,e^{-\lambda(\sigma)}\ \ge\ c\,n\,e^{-2kM_0}.
+\end{equation}
+For large $n$ the right side is at least $H^3$. So Theorem~\ref{thm:product} applies, the step is possible, and there are at least $c\,ne^{-\lambda(\sigma)}$ choices of $v$. Both extension sets contribute to this number.
+
+By Lemma~\ref{lem:product:basic}(a) and $\abs X,\abs{Y_B}\le n$, inequality \eqref{eq:product:scorebound} gives $\abs{Y_R}\ge n(ce^{-A(\sigma)})^{1/U}$, and similarly $\abs{Y_B}\ge n(ce^{-A(\sigma)})^{1/V}$. So for fixed $k$ both sets have size at least a positive constant times $n$ at every time, also when the process stops.
+
+A red step keeps only red neighbours of its pivot in $X$ and in $Y_R$. Hence the red pivots are distinct, form a red clique and are joined in red to all vertices of the final set $Y_R$, which does not contain them. In the same way the blue pivots form a blue clique that is joined in blue to the final set $Y_B$.
+
+If the process stops, then its last step is red in the cases \ref{it:product:donered} and \ref{it:product:extred}, and blue in the other two cases. Indeed, no rule applies at the start. A blue step does not change $m$ and does not enlarge $Y_R$, so \ref{it:product:donered} and \ref{it:product:extred} cannot begin to hold after it. The same argument applies with the colours exchanged. So exactly one of the four rules applies when the process stops, and the order of the rules does not matter.
+
+\emph{Red output.} One of the two colours is the colour of the last step with probability at least $\frac12$. Suppose first that this colour is red. Consider a run that stops by \ref{it:product:extred}, and put $T=m/k$. For large $n$ we may apply (ii) with $\ell=k-m$ to the colouring inside $Y_R$, and here $\abs{Y_R}\ge ne^{-k\Delta(T)}$. If the first alternative of (ii) holds there, then the number of ordered blue $k$-cliques is at least
+\[
+ n^k\exp\bigl(-k^2[\Delta(T)+g(1-T)]-E(k,k-m)\bigr)\ge n^ke^{-\gamma k^2-E(k,k)},
+\]
+and the proposition is proved. So we may assume that the second alternative holds for all these runs. Then $Y_R$ contains at least
+\begin{equation}\label{eq:product:ext}
+ n^{k-m}\exp\bigl(-k^2[r^*(1-T)+(1-T)\Delta(T)]-E(k,k-m)\bigr)
+\end{equation}
+ordered red $(k-m)$-cliques. For a run that stops by \ref{it:product:donered} we have $m=k$ and $T=1$. We count the empty clique once, and \eqref{eq:product:ext} is at most one.
+
+Some $m\in\{1,\dots,k\}$ has the property that the process ends in red with exactly $m$ red steps with probability at least $1/(2k)$. Words that end in red with $m$ red and at most $k-1$ blue letters number at most $\binom{k+m-1}m\le(2k)^m$. So some such word $\sigma$ has probability at least $(2k)^{-m-1}$. Fix it. The loss depends on the colours only. By \eqref{eq:product:rows} the proof of Lemma~\ref{lem:tree:tuple} applies with $c\,ne^{-\lambda}$ in place of $\varrho$. So the probability that the process stops with word $\sigma$ and with a prescribed $m$-tuple of red pivots is at most $(cn)^{-m}\exp(\sum\lambda)$, where the sum is over the losses at the red positions of $\sigma$. Hence at least
+\[
+ (2k)^{-m-1}(cn)^m\exp\Bigl(-\sum\lambda\Bigr)
+\]
+different $m$-tuples of red pivots occur in runs with the word $\sigma$. For each of them keep one run, and append to the $m$-tuple all ordered red $(k-m)$-cliques in the final set $Y_R$ of this run. This gives ordered red $k$-cliques. Those that come from different $m$-tuples differ in their first $m$ entries, so all of them are different. By \eqref{eq:product:ext} and \ref{it:product:red},
+\[
+ D_R(k)\ge\exp\Bigl(-\gamma k^2-E(k,k-m)-\delta_k\,km-m\log\frac1c-2m\log(2k)\Bigr).
+\]
+Finally
+\[
+ E(k,k)-E(k,k-m)=\eps m(4k-m)+Bm\ge3\eps km .
+\]
+Choose $k_0$ such that $3\eps k\ge\delta_kk+\log(1/c)+2\log(2k)$ for all $k\ge k_0$. Then $D_R(k)\ge e^{-\gamma k^2-E(k,k)}$ for $k\ge k_0$.
+
+\emph{Blue output.} If the last step is blue with probability at least $\frac12$, we exchange the two colours in the argument. Assumption (ii) holds for all colourings, so we may apply it with $\ell=k-j$ to the colouring inside $Y_B$ in which red and blue are exchanged. The inequality \ref{it:product:blue} replaces \ref{it:product:red}.
+\end{proof}
+
+\subsection{Comparison after the word is known}
+
+For the price rule we can take the multiplicative weights rule of Section~\ref{sec:tree:price}. The rows are now the points $(a_i,b_i)$ of $P$, and row $i$ is charged $a_i$ at a red step and $b_i$ at a blue step. Then the word inequalities may be checked for other prices, which can be chosen after the word is known.
+
+A \emph{comparison path} for a word with $N'$ letters is a sequence of $N'$ points $(\bar a_i,\bar b_i)$ of the convex hull of $P$. Its variation is $\sum_{i<N'}(\abs{\bar a_{i+1}-\bar a_i}+\abs{\bar b_{i+1}-\bar b_i})$. The path may depend on the whole word. In particular it may depend on the numbers of red and blue letters and, at each step, on both numbers of earlier letters.
+
+\begin{lemma}\label{lem:product:compare}
+Let the prices be given by the multiplicative weights rule with blocks of $\lceil\sqrt k\,\rceil$ steps. Suppose that for each $k$ and each word in \ref{it:product:red} and \ref{it:product:blue} there is a comparison path such that all these paths have variation at most $V_0$, where $V_0$ depends neither on $k$ nor on the word. If the word inequalities hold when all charges are computed with the comparison paths, then they hold for the prices of the rule, with another sequence $\delta_k\to0$.
+
+For a word with $m$ red letters let $m_i$ and $j_i$ be the numbers of red and blue letters before position $i$. The sum of the losses at the red positions, computed with the comparison path, is
+\begin{equation}\label{eq:product:cost}
+ \sum_{i\text{ red}}\Bigl[(m-1-m_i)\bar a_i-kU\Delta\Bigl(\frac{m_i}k\Bigr)-kV\Delta\Bigl(\frac{j_i}k\Bigr)\Bigr]+\sum_{i\text{ blue}}(m-m_i)\bar b_i .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The proof of Lemma~\ref{lem:tree:hedge} applies with two changes. The charge of a red step is $a$ in place of $L/w$, and the comparison path is indexed by the steps in place of the red time. Within one block we compare with the value of the path at the first step of the block. The change to the actual values costs at most $\lceil\sqrt k\,\rceil$ times the variation of the path within the block. So on every prefix the charge of the rule exceeds the charge of the comparison path by at most $C k^{3/4}$, where $C$ depends only on $P$ and $V_0$. Summing over the $m$ red positions, or over the $j$ blue positions, we see that the sum of the losses for the rule exceeds the sum for the comparison path by at most $C\,m\,k^{3/4}=C k^{-1/4}\,km$, or by the same expression with $j$ in place of $m$. This proves the first claim.
+
+For the formula, a red letter at position $i$ is followed by $m-1-m_i$ red letters, and its price is contained in the loss at each of them. A blue letter at position $i$ is followed by $m-m_i$ red letters.
+\end{proof}
+
+For a word in \ref{it:product:blue} with $j$ blue letters the corresponding sum is
+\[
+ \sum_{i\text{ blue}}\Bigl[(j-1-j_i)\bar b_i-kU\Delta\Bigl(\frac{m_i}k\Bigr)-kV\Delta\Bigl(\frac{j_i}k\Bigr)\Bigr]+\sum_{i\text{ red}}(j-j_i)\bar a_i .
+\]
+The lemma requires a uniform bound for the variation. It gives nothing for comparison paths whose variation grows in proportion to $k$.
+
+Proposition~\ref{prop:product:count} alone gives no improvement of Theorem~\ref{thm:asym}. The word inequalities contain the all-orders test and the extension test of Section~\ref{sec:obstruction}. By Lemma~\ref{lem:product:basic} and Theorem~\ref{thm:product} every price in the convex hull of $P$ is a universal price in the sense of Definition~\ref{def:obstruction:price} for a score of type $(U,V;p_R,p_B)$. Suppose that $p_R,p_B\le\frac12$. Then Lemma~\ref{lem:obstruction:price} gives the inequality \eqref{eq:obstruction:price} for these prices. We also have $V>0$ here. By Theorem~\ref{thm:short} and the remarks after it, the word inequalities fail already for words with one red letter, both for the functions $g,r$ used in the proof of Theorem~\ref{thm:asym} and for all functions $g,r$ that satisfy the hypotheses stated there and $\gamma<\log2+g(0)$. A useful application would therefore need information about the words that can occur, or a different way of stopping.

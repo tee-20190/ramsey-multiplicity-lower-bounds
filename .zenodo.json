@@ -1,0 +1,24 @@
+{
+  "title": "Lower bounds for the Ramsey multiplicity of complete graphs",
+  "upload_type": "software",
+  "description": "<p>We prove that the Ramsey multiplicity constants satisfy c_t &ge; 2.146355^(-t^2) for all sufficiently large t, where Conlon's theorem of 2012 has a constant between 2.18058 and 2.18059, and that c_7 &ge; 2.25e-8, c_8 &ge; 3.04e-12, c_9 &ge; 7.75e-17 and c_10 &ge; 3.83e-22. The repository contains the paper, the certificates, and programs that check all finite computations in exact integer or rational arithmetic. The paper has not been peer reviewed.</p><p>The constructions, proofs, programs and text were developed with substantial assistance from AI systems (GPT-6.3 Astra Pro, Claude Opus 5.6, and Gemini through Antigravity) under the direction and review of the author.</p><p>Program code: MIT License. Certificates, data and documentation: CC BY 4.0. Manuscript (LaTeX, PDF and Markdown copy): Copyright (c) 2026 Thomas Shanahan. All rights reserved. See LICENSE, LICENSE-DATA and LICENSE-MANUSCRIPT.</p>",
+  "creators": [
+    {
+      "name": "Shanahan, Thomas",
+      "affiliation": "Independent",
+      "orcid": "0009-0002-8914-5603"
+    }
+  ],
+  "version": "1.0.0",
+  "language": "eng",
+  "access_right": "open",
+  "license": "MIT",
+  "notes": "The licence field of this record covers the program code only. Program code: MIT License. Certificates, data and documentation: CC BY 4.0. Manuscript (LaTeX, PDF and Markdown copy): Copyright (c) 2026 Thomas Shanahan. All rights reserved. See LICENSE, LICENSE-DATA and LICENSE-MANUSCRIPT.",
+  "keywords": [
+    "Ramsey multiplicity",
+    "monochromatic cliques",
+    "flag algebras",
+    "exact certificates",
+    "extremal combinatorics"
+  ]
+}

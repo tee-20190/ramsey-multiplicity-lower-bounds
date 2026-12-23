@@ -1,0 +1,224 @@
+\section{Flag algebra inequalities}\label{sec:flags}
+
+This section proves linear inequalities between the densities of red $a$-cliques and blue $b$-cliques. They are the inputs for Sections~\ref{sec:seven}, \ref{sec:weighted} and~\ref{sec:reversal}. The method is the semidefinite method of Razborov's flag algebras \cite{Raz2007}. We write it out for finite weighted models, so that repeated vertices and the diagonal are treated explicitly.
+
+\subsection{Weighted models and the result}
+A finite weighted model consists of a finite set $X$, a probability measure $\mu$ on $X$, and a symmetric function $W\colon X\times X\to[0,1]$. The diagonal values $W(x,x)$ are arbitrary, and points of measure zero are allowed. For $N\ge1$ we sample labels $x_1,\dots,x_N$ independently from $\mu$. Given the labels, we colour each pair of positions $i<j$ red with probability $W(x_i,x_j)$ and blue otherwise, independently over all pairs of positions. This rule is also used when $x_i=x_j$. For $a\le N$ let $R_a$ be the probability that a fixed set of $a$ positions spans a red clique, and let $B_a$ be the corresponding probability for a blue clique. These numbers do not depend on $N$ or on the choice of the positions.
+
+\begin{theorem}\label{thm:flags}
+For every finite weighted model and every row of Table~\ref{tab:flags} we have
+\[
+ \lambda R_a+B_b\ \ge\ v .
+\]
+The same inequalities hold with the two colours exchanged, that is, $\lambda B_a+R_b\ge v$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccrcr@{}}
+\toprule
+$N$ & $(a,b)$ & $\lambda$ & $10^{12}\,v$ & $(\alpha,\beta)$ & surplus\\
+\midrule
+7 & $(5,7)$ & $1$ & 14560000 & $(1,1)$ & 5141091336644\\
+7 & $(5,7)$ & $1/2$ & 13100000 & $(1,2)$ & 51527660613864\\
+7 & $(4,7)$ & $1$ & 224000000 & $(1,1)$ & 2175796615742920\\
+7 & $(3,7)$ & $1$ & 5868000000 & $(1,1)$ & 1475743767538320\\
+\midrule
+8 & $(6,6)$ & $1$ & 33123925 & $(1,1)$ & 3049193280\\
+8 & $(6,6)$ & $3/2$ & 34930000 & $(3,2)$ & 12350480894080\\
+8 & $(6,6)$ & $2$ & 36140000 & $(2,1)$ & 8371766544400\\
+8 & $(6,6)$ & $9/4$ & 36660000 & $(9,4)$ & 67630012955120\\
+8 & $(6,6)$ & $5/2$ & 37150000 & $(5,2)$ & 49285148518480\\
+8 & $(6,6)$ & $3$ & 37940000 & $(3,1)$ & 17623275308800\\
+8 & $(6,6)$ & $7/2$ & 38630000 & $(7,2)$ & 22248270996000\\
+8 & $(6,6)$ & $4$ & 39200000 & $(4,1)$ & 14515569667760\\
+8 & $(6,6)$ & $5$ & 39510000 & $(5,1)$ & 10590867493400\\
+8 & $(5,7)$ & $1$ & 16235000 & $(1,1)$ & 322382036760\\
+8 & $(4,7)$ & $1$ & 229000000 & $(1,1)$ & 432174386150080\\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{The inequalities $\lambda R_a+B_b\ge v$ of Theorem~\ref{thm:flags}. The number $N$ is the number of vertices of the graphs on which the inequality is checked. The integers $\alpha,\beta$ satisfy $\lambda=\alpha/\beta$. The last column is the minimum defined in Proposition~\ref{prop:flags:check}, and only its sign is used.}
+\label{tab:flags}
+\end{table}
+
+The second row says that $R_5+2B_7\ge2620000/10^{11}$. The first and third rows are implied by the last two rows, and we keep them as smaller separate checks. The rows with $\lambda=9/4$ and $\lambda=5$ are not used later. Since the inequalities are linear, every convex combination of rows with the same pair $(a,b)$ is valid as well. We do not claim that any of the constants is optimal.
+
+The symmetric row $R_6+B_6\ge33123925/10^{12}$ is due to Pinho; see Section~\ref{sec:flags:source}.
+
+\subsection{Types, flags and the averaging inequality}
+We identify a two-colouring of the pairs of an ordered vertex set with the graph of its red edges. Let $N=k+2m$ with $k,m\ge1$. A type of size $k$ is a graph $\tau$ on $\{1,\dots,k\}$. A labelled $\tau$-flag is a graph on $\{1,\dots,k+m\}$ whose restriction to the first $k$ vertices, called the roots, equals $\tau$. Let $\varphi_\tau$ be a map from the set of labelled $\tau$-flags to a finite index set $\Phi_\tau$, and let $Q^\tau$ be a real symmetric matrix with rows and columns indexed by $\Phi_\tau$.
+
+Let $G$ be a graph on $\{1,\dots,N\}$ and let $\pi$ be a permutation of $\{1,\dots,N\}$. The permutation selects the ordered roots $\pi(1),\dots,\pi(k)$ and two ordered lists
+\[
+ U=(\pi(k+1),\dots,\pi(k+m)),\qquad U'=(\pi(k+m+1),\dots,\pi(N)).
+\]
+If the ordered roots induce exactly $\tau$ in $G$, then the roots followed by $U$ and the roots followed by $U'$ induce two labelled $\tau$-flags $F$ and $F'$, and we put $S_\tau(G,\pi)=Q^\tau_{\varphi_\tau(F),\varphi_\tau(F')}$. Otherwise we put $S_\tau(G,\pi)=0$. The edges of $G$ between $U$ and $U'$ play no role.
+
+For $a\le N$ let $r_a(G)$ be the fraction of the $a$-subsets of the vertex set that are red cliques, and let $s_a(G)$ be the corresponding fraction for blue cliques.
+
+\begin{lemma}\label{lem:flags:average}
+Let $\mathcal T$ be a finite set of types whose sizes $k$ satisfy $1\le k<N$ and $k\equiv N\pmod2$. Let $w_\tau\ge0$ for $\tau\in\mathcal T$, and let all matrices $Q^\tau$ be positive semidefinite. Let $\alpha,\beta,u$ be real numbers, let $c>0$ and let $a,b\le N$. Suppose that every graph $G$ on $\{1,\dots,N\}$ satisfies
+\begin{equation}\label{eq:flags:pointwise}
+ c\bigl(\alpha r_a(G)+\beta s_b(G)-u\bigr)\ \ge\ \sum_{\tau\in\mathcal T}w_\tau\sum_{\pi}S_\tau(G,\pi),
+\end{equation}
+where $\pi$ runs over all permutations of $\{1,\dots,N\}$. Then $\alpha R_a+\beta B_b\ge u$ for every finite weighted model.
+\end{lemma}
+
+\begin{proof}
+Let $G$ be the random graph of red pairs on the positions $1,\dots,N$. We first show that $\E S_\tau(G,\pi)\ge0$ for every $\tau$ and $\pi$. The labels are independent and identically distributed, and the colouring rule is symmetric. Hence the joint law of labels and colours is invariant under permutations of the positions, and we may assume that $\pi$ is the identity.
+
+Let $x=(x_1,\dots,x_k)$ be the labels of the roots, and let $A$ be the event that the roots induce $\tau$. Consider a value of $x$ which has positive probability together with $A$, and condition on it and on $A$. The index $\varphi_\tau(F)$ is a function of the labels in $U$, the colours of the pairs between $U$ and the roots, and the colours of the pairs inside $U$. The index $\varphi_\tau(F')$ is the same function of the corresponding data for $U'$. The two families of data involve disjoint sets of positions outside the roots and disjoint sets of pairs. Given $x$ and $A$ they are therefore independent and identically distributed. Coincidences between labels do not matter, because the colours are attached to pairs of positions. Let $p_x$ be the common conditional law of the two indices, regarded as a vector indexed by $\Phi_\tau$. The conditional expectation of $S_\tau(G,\pi)$ is
+\[
+ \sum_{f,f'\in\Phi_\tau}p_x(f)\,p_x(f')\,Q^\tau_{f,f'}=p_x^{\mathsf T}Q^\tau p_x\ \ge\ 0 .
+\]
+On the complement of $A$ we have $S_\tau(G,\pi)=0$. Summation over $x$ gives $\E S_\tau(G,\pi)\ge0$.
+
+Every $a$-subset of the positions is a red clique with probability $R_a$, so $\E r_a(G)=R_a$. In the same way $\E s_b(G)=B_b$. Taking expectations in \eqref{eq:flags:pointwise} gives $c(\alpha R_a+\beta B_b-u)\ge0$, and $c>0$.
+\end{proof}
+
+\begin{remark}\label{rem:flags:measurable}
+The proof uses only that the labels are independent and identically distributed. It therefore applies without change to a symmetric measurable function $W\colon[0,1]^2\to[0,1]$ and uniform labels, if sums over $x$ are replaced by integrals. In that case $R_a$ and $B_a$ are the homomorphism densities of $K_a$ in $W$ and in $1-W$. Theorem~\ref{thm:flags} holds for these densities too.
+\end{remark}
+
+Both sides of \eqref{eq:flags:pointwise} depend only on the isomorphism class of $G$. For the right-hand side this holds because $\pi$ runs over all permutations. It is therefore enough to check one graph from each isomorphism class. There are $1044$ classes of graphs on seven vertices and $12346$ classes on eight vertices.
+
+\subsection{The matrices}
+The set $\mathcal T$ contains one representative of each isomorphism class of graphs on $k$ vertices, for the values of $k$ in the following table.
+\[
+\begin{array}{c@{\qquad}ccc@{\qquad\qquad}ccc}
+\toprule
+N & 7 & 7 & 7 & 8 & 8 & 8\\
+\midrule
+k & 1 & 3 & 5 & 2 & 4 & 6\\
+m & 3 & 2 & 1 & 3 & 2 & 1\\
+\text{number of types} & 1 & 4 & 34 & 2 & 11 & 156\\
+\abs{\Phi_\tau} & 64 & 128 & 32 & 120 & 272 & 64\\
+\bottomrule
+\end{array}
+\]
+This gives $39$ matrices for each row with $N=7$ and $169$ matrices for each row with $N=8$, hence $4\cdot39+11\cdot169=2015$ matrices in all.
+
+For $N=7$ the map $\varphi_\tau$ is the identity, so $\Phi_\tau$ is the set of all $2^{km+\binom m2}$ labelled $\tau$-flags. All weights are $w_\tau=1$.
+
+For $N=8$ the map $\varphi_\tau$ sends a labelled flag to its class under permutations of the $m$ vertices that are not roots. The matrices $Q^\tau$ are symmetric and invariant under the simultaneous action of the automorphism group $\operatorname{Aut}(\tau)$ on both indices. The weights are
+\[
+ w_\tau=\frac1{2\,(m!)^2\,\abs{\operatorname{Aut}(\tau)}} .
+\]
+With these weights the right-hand side of \eqref{eq:flags:pointwise} is a short sum. Call a pair $(A,\{U,U'\})$ a split of size $k$ if $A$ is a set of $k$ vertices and $\{U,U'\}$ is an unordered partition of the other vertices into two sets of size $m$. Exactly one type $\tau\in\mathcal T$ is isomorphic to the graph induced on $A$. There are $\abs{\operatorname{Aut}(\tau)}$ orders of $A$ that realize $\tau$, there are $(m!)^2$ orders of the two sets, and there are two choices of the set that comes first. By the invariance and the symmetry of $Q^\tau$, all these $2(m!)^2\abs{\operatorname{Aut}(\tau)}$ permutations have the same value $S_\tau(G,\pi)$, which we call the value of the split. The right-hand side of \eqref{eq:flags:pointwise} is thus the sum of the values of all splits of $G$. Their number is
+\[
+ \binom82\cdot10+\binom84\cdot3+\binom86\cdot1=280+210+28=518 .
+\]
+
+The next proposition states the finite computation. In each row we write the inequality with integer coefficients as $\alpha R_a+\beta B_b\ge\beta v$.
+
+\begin{proposition}\label{prop:flags:check}
+For each row of Table~\ref{tab:flags} there are symmetric integer matrices $Q^\tau$, $\tau\in\mathcal T$, as described above and listed in the supplementary files, with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every matrix $Q^\tau$ is positive semidefinite.
+\item Let $c=7!\cdot21\cdot10^{16}$ in the first two rows, $c=7!\cdot35\cdot10^{16}$ in the third and fourth rows, and $c=10^{19}$ in the rows with $N=8$. Put $M=1$ if $N=7$ and $M=280$ if $N=8$. The minimum over all graphs $G$ on $N$ vertices of the integer
+\[
+ M\Bigl(c\bigl(\alpha r_a(G)+\beta s_b(G)-\beta v\bigr)-\sum_{\tau\in\mathcal T}w_\tau\sum_\pi S_\tau(G,\pi)\Bigr)
+\]
+is the number in the last column of the table. In particular it is positive.
+\end{enumerate}
+\end{proposition}
+
+The factor $M=280$ makes the expression an integer, because $280$ is a common multiple of $\binom84=70$, $\binom85=56$, $\binom86=28$ and $\binom87=8$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:flags}]
+Proposition~\ref{prop:flags:check} gives the hypotheses of Lemma~\ref{lem:flags:average} with $u=\beta v$. Hence $\alpha R_a+\beta B_b\ge\beta v$, and we divide by $\beta$. For the last statement we apply the result to the model with $1-W$ in place of $W$, which exchanges $R$ and $B$.
+\end{proof}
+
+\subsection{The exact verification}\label{sec:flags:verify}
+Proposition~\ref{prop:flags:check} is verified in integer arithmetic by two programs for $N=7$ and two programs for $N=8$; see Section~\ref{sec:repro}. We describe what has to be checked and why the tests are sufficient.
+
+\emph{Isomorphism classes.} For $N=7$ the list of $1044$ representatives is checked by generating their orbits under relabelling, which cover all $2^{21}$ graphs on seven labelled vertices. For $N=8$ the first program computes a canonical form and the order of the automorphism group of each of the $12346$ graphs in the list. The canonical forms are distinct and the orbit sizes add up to $2^{28}$, so the list is complete. The second program does not read this list. It generates all graphs by adding a vertex of minimum degree to the graphs with one vertex less. Every graph arises in this way, since we can delete a vertex of minimum degree, and the program again finds $12346$ classes.
+
+\emph{The pointwise inequality.} For every class and every row the integer in Proposition~\ref{prop:flags:check}(ii) is computed from the definition. The two programs in each pair compute flag indices and clique counts in different ways and find the same minima.
+
+\emph{Positive semidefiniteness.} The programs use the following elementary facts, which allow rounding but never accept a matrix that is not positive semidefinite. For a real symmetric matrix $A$ we write $A\ge0$ if $A$ is positive semidefinite.
+
+\begin{lemma}\label{lem:flags:psd}
+Let $A$ be a real symmetric matrix.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If each diagonal entry of $A$ is at least the sum of the absolute values of the other entries in its row, then $A\ge0$.
+\item Suppose that two rows of $A$ are equal, and let $A'$ be obtained by deleting one of them and the corresponding column. Then $A\ge0$ if and only if $A'\ge0$.
+\end{enumerate}
+Now let
+\[
+ A=\begin{pmatrix}B&z\\ z^{\mathsf T}&p\end{pmatrix}
+\]
+with a $d\times d$ matrix $B$, where $d\ge1$, a column $z$ and a number $p$.
+\begin{enumerate}[label=\textup{(\alph*)},resume]
+\item If $p>0$, then $A\ge0$ if and only if $pB-zz^{\mathsf T}\ge0$. If $p=0$, then $A\ge0$ if and only if $z=0$ and $B\ge0$.
+\item Let $s$ be a real number and $y$ a real column, and put $e_i=\abs{z_i-sy_i}$. If $p-s^2\ge\sum_ie_i$ and $B-yy^{\mathsf T}-\operatorname{diag}(e)\ge0$, then $A\ge0$.
+\item Let $p>0$, and let $\lfloor zz^{\mathsf T}/p\rfloor$ be the matrix with entries $\lfloor z_iz_j/p\rfloor$. If $B-\lfloor zz^{\mathsf T}/p\rfloor-dI\ge0$, then $A\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) We have $2\abs{x_ix_j}\le x_i^2+x_j^2$. Hence $x^{\mathsf T}Ax\ge\sum_i\bigl(A_{ii}-\sum_{j\ne i}\abs{A_{ij}}\bigr)x_i^2\ge0$.
+
+(b) By symmetry the two corresponding columns are equal as well. Therefore $x^{\mathsf T}Ax$ depends on the two coordinates only through their sum, and it equals the form of $A'$ at the vector in which they are replaced by this sum. Every vector for $A'$ arises in this way.
+
+(c) For $p>0$ and a vector $(x,\xi)$ we complete the square and get
+\[
+ x^{\mathsf T}Bx+2\xi z^{\mathsf T}x+p\xi^2=p\bigl(\xi+z^{\mathsf T}x/p\bigr)^2+x^{\mathsf T}\bigl(B-zz^{\mathsf T}/p\bigr)x .
+\]
+The right-hand side is nonnegative for all $x,\xi$ if and only if $B-zz^{\mathsf T}/p\ge0$. If $p=0$ and $A\ge0$, then the $2\times2$ principal minors give $-z_i^2\ge0$, so $z=0$. The rest is clear.
+
+(d) We have
+\[
+ A=\begin{pmatrix}y\\ s\end{pmatrix}\begin{pmatrix}y\\ s\end{pmatrix}^{\mathsf T}
+ +\begin{pmatrix}\operatorname{diag}(e)&z-sy\\ (z-sy)^{\mathsf T}&p-s^2\end{pmatrix}
+ +\begin{pmatrix}B-yy^{\mathsf T}-\operatorname{diag}(e)&0\\ 0&0\end{pmatrix}.
+\]
+The first matrix is positive semidefinite, the second is so by (a), and the third by assumption.
+
+(e) Let $F=zz^{\mathsf T}/p-\lfloor zz^{\mathsf T}/p\rfloor$. This matrix is symmetric with entries in $[0,1)$. Each row of $F$ has sum less than $d$. In the matrix $dI-F$ the diagonal entry $d-F_{ii}$ is therefore larger than the sum $\sum_{j\ne i}F_{ij}$ of the absolute values of the other entries, and $dI-F\ge0$ by (a). Hence
+\[
+ B-zz^{\mathsf T}/p=\bigl(B-\lfloor zz^{\mathsf T}/p\rfloor-dI\bigr)+(dI-F)\ge0,
+\]
+and (c) applies.
+\end{proof}
+
+For $N=7$ one program first removes repeated rows by (b). It then finds an integer lower triangular matrix $L$, a rounded Cholesky factor, and checks by (a) that $2^{160}Q^\tau-LL^{\mathsf T}\ge0$, where $Q^\tau$ now denotes the reduced matrix. No assumption about the accuracy of $L$ is needed. The other program eliminates one variable after the other by (c). After each elimination it divides all entries by the previous nonzero pivot, which is positive, and checks that these divisions leave no remainder. This is an exact $LDL^{\mathsf T}$ decomposition without fractions. For $N=8$ one program applies (d) repeatedly to $2^{80}Q^\tau$ with integers $s>0$ and integer columns $y$, and the other applies (e) repeatedly to $2^{48}Q^\tau$. In both cases the size drops by one in each step until a $1\times1$ matrix remains, whose entry must be positive. The scaling reduces the relative size of the rounding losses. Whether it is sufficient need not be known in advance, because too large a loss can only cause a rejection. All matrices pass both tests.
+
+\subsection{From weighted models to colourings of complete graphs}
+An inequality for weighted models gives a bound for every finite $n$ with an explicit error. Recall that $N_t$ is the number of monochromatic $t$-cliques in a colouring.
+
+\begin{lemma}\label{lem:flags:transfer}
+Let $t\ge2$ and suppose that $R_t+B_t\ge v$ for every finite weighted model. Then every two-colouring of the edges of $K_n$, $n\ge t$, satisfies
+\[
+ \frac{N_t}{\binom nt}\ \ge\ v-\frac1n\binom t2 .
+\]
+In particular $c_t\ge v$.
+\end{lemma}
+
+\begin{proof}
+Let $X$ be the vertex set of $K_n$ and $\mu$ the uniform measure. Put $W=1$ on red pairs and $W=0$ on blue pairs, and choose the diagonal arbitrarily. Let $q$ be the probability that $t$ independent labels are distinct. A given pair of labels coincides with probability $1/n$, so $1-q\le\binom t2/n$. If the labels are distinct, they form a uniformly random $t$-set, and the positions span a monochromatic clique exactly when this set does. Therefore
+\[
+ v\le R_t+B_t\le q\,\frac{N_t}{\binom nt}+(1-q)\le\frac{N_t}{\binom nt}+\frac1n\binom t2 .
+\]
+The last statement follows as $n\to\infty$.
+\end{proof}
+
+\begin{corollary}[Pinho]\label{cor:flags:six}
+Every two-colouring of the edges of $K_n$, $n\ge6$, satisfies
+\[
+ \frac{N_6}{\binom n6}\ \ge\ \frac{33123925}{10^{12}}-\frac{15}n .
+\]
+Hence $c_6\ge33123925/10^{12}$.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:flags:transfer} with $t=6$ to the row $(a,b)=(6,6)$, $\lambda=1$ of Table~\ref{tab:flags}.
+\end{proof}
+
+\subsection{Source of the matrices}\label{sec:flags:source}
+The bound for $c_6$ in Corollary~\ref{cor:flags:six} is due to Pinho \cite{Pinho2026}, and we claim no improvement. The value listed in \cite{OC89c} is $8280981029/(250\cdot10^{12})$, which is smaller than ours by $221/(250\cdot10^{12})$. Pinho's documentation records a remaining slack of $112016854832021/(56\cdot10^{24})$ in his certificate, and the listed value plus this slack exceeds $3.31239261\cdot10^{-5}$. The additional digits in our bound are therefore already implicit in his work. His documentation describes the result as a candidate that has not been refereed and was prepared with AI agents. The proof above does not rely on his verification, since the matrices we use are checked from the beginning.
+
+Our matrices for $R_6+B_6$ were obtained from Pinho's certificate. We formed Gram matrices from the factors for one colour, averaged them over the automorphisms of the types, added the matrices that correspond to each other under exchange of the colours, and rounded to integers. The matrices for the other values of $\lambda$ with $(a,b)=(6,6)$ were found by numerical optimization that started from these. The certificate files are public in the repository \texttt{rpinho/math-certificates}. We used the version of 3 November 2026. The repository has carried the MIT licence, with copyright 2026 by Ricardo Pinho, since 10 November 2026.
+
+The matrices with $N=7$ were found by numerical semidefinite optimization, followed by symmetrization, rounding and a small shift of the diagonal. Flag algebra certificates on seven vertices are also the starting point of the working paper of Eriksson \cite{Eri2026} on $K_7$ and $K_8$. The matrices for the last two rows of the table were found by optimization that started from those with $N=7$, after one additional root had been inserted. None of these numerical steps is part of the proof.

@@ -1,0 +1,143 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Lower bounds for the Ramsey multiplicity of complete graphs},pdfauthor={Thomas Shanahan (ORCID 0009-0002-8914-5603)}}
+
+% ---- shared notation ----
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CC}{C_{\mathrm{Con}}}      % Conlon's constant
+\newcommand{\dd}{\,\mathrm d}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\emergencystretch=3em
+
+\title[Lower bounds for Ramsey multiplicity]{Lower bounds for the Ramsey multiplicity\\ of complete graphs}
+\author{Thomas Shanahan}
+\address{Independent. ORCID: \href{https://orcid.org/0009-0002-8914-5603}{0009-0002-8914-5603}}
+\date{23 December 2026}
+\subjclass[2020]{05C55, 05C35, 05D10}
+\keywords{Ramsey multiplicity, monochromatic cliques, flag algebras, book algorithm}
+
+\begin{document}
+
+\begin{abstract}
+Let $c_t$ be the limiting minimum proportion of $t$-sets that span a monochromatic clique in a two-colouring of the edges of $K_n$.
+We prove that $c_t\ge 2.146355^{-t^2}$ for all sufficiently large $t$. Conlon proved in 2012 that $c_t\ge\CC^{-(1+o(1))t^2}$ for an explicit constant $\CC$ between $2.18058$ and $2.18059$.
+The proof counts cliques along one stopping tree, with a score adapted from recent work of Chen, Fan and Wang on diagonal Ramsey numbers. The cost of each step is chosen by a multiplicative weights rule, so that different cost estimates can be used for the same path once its colours are known.
+For small orders we prove $c_7\ge2.25\cdot10^{-8}$, $c_8\ge3.04\cdot10^{-12}$, $c_9\ge7.75\cdot10^{-17}$ and $c_{10}\ge3.83\cdot10^{-22}$. These proofs combine flag algebra inequalities on seven and eight vertices with incidence counts inside neighbourhoods and an exchange of the two ends of an edge.
+We also show that, with the cost functions used here and density thresholds at most $\frac12$, a natural two-sided version of the large-order argument cannot improve Conlon's constant as long as it has to pay for every order of the pivot colours.
+The computational parts of the proofs are certified in exact integer or rational arithmetic by at least two programs each.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For a two-colouring of the edges of $K_n$ let $N_t$ be the number of $t$-sets of vertices that span a monochromatic clique, and put
+\[
+ c_t=\lim_{n\to\infty}\min\frac{N_t}{\binom nt},
+\]
+where the minimum is over all two-colourings of $K_n$. The limit exists because the minimum proportion is nondecreasing in $n$, by averaging over induced subgraphs.
+A uniformly random colouring gives $c_t\le2^{1-\binom t2}$, and Erd\H os \cite{Erd1962} conjectured equality. This is true for $t=3$ by Goodman's formula \cite{Goo1959}. Thomason \cite{Tho1989} disproved it for every $t\ge4$.
+The present paper is about lower bounds.
+
+\subsection{Large cliques}
+Counting copies of $K_t$ in vertex sets of size $R(t,t)$ gives $c_t\ge4^{-(1+o(1))t^2}$. Conlon \cite{Con2012} improved this to
+\[
+ c_t\ge \CC^{-(1+o(1))t^2},\qquad 2.18058<\CC<2.18059,
+\]
+where $\CC$ is defined by the solution of a differential equation. The numerical enclosure is proved in Section~\ref{sec:conlon}. In the other direction the random colouring gives $c_t\le(\sqrt2)^{-(1+o(1))t^2}$.
+
+\begin{theorem}\label{thm:asym}
+We have
+\[
+ \limsup_{t\to\infty}\frac{-\log c_t}{t^2}\ \le\ \gamma:=\frac{763770671970521854168069}{10^{24}}\ <\ \log 2.146355 .
+\]
+In particular $c_t\ge2.146355^{-t^2}$ for all sufficiently large $t$.
+\end{theorem}
+
+The proof does not give a useful value of $t$ from which the bound holds.
+
+The upper bounds for diagonal Ramsey numbers that follow Campos, Griffiths, Morris and Sahasrabudhe \cite{CGMS} do not directly give lower bounds for $c_t$ of this quality, because a proof that some monochromatic clique exists need not produce many. Our starting point is a score function due to Chen, Fan and Wang \cite{CFW2026}. Several preprints of December 2026 change the weights in this score or give prices to the steps of a descent, in order to bound Ramsey numbers \cite{Gu2026,Suk2026,Gre2026}. A preprint of Tanaka \cite{Tan2026} follows red and blue common neighbours at the same time. We found no multiplicity bound in them. The argument of Chen, Fan and Wang applies to every row of positive weight, and Section~\ref{sec:score} records it in a form that keeps track of the number of available choices. Section~\ref{sec:tradeoff} gives an explicit sufficient condition for a pair of costs of a red and a blue step, and shows that all convex combinations of finitely many pairs satisfying it are admissible for one fixed score. Section~\ref{sec:tree} contains the main counting argument. A path of random pivots is stopped when the second vertex set is still large compared with the number of red pivots so far, or when one of the two cliques is complete. The cost of each step is a weighted average over a finite menu, with weights updated according to the colours already seen. This one rule does as well, up to a lower-order error, as any cost schedule of bounded variation that depends only on the number of red steps so far and has values in the convex hull of the menu, including a schedule chosen after the whole colour word is known. The estimates for red and blue cliques can therefore use different schedules on the same path. Section~\ref{sec:induction} combines the count with an induction on two clique orders, and Section~\ref{sec:certificate} describes the exact verification of the resulting inequalities on real intervals.
+
+\subsection{Small cliques}
+Table~\ref{tab:finite} gives our bounds for $7\le t\le10$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$t$ & lower bound for $c_t$ & earlier values & status and source\\
+\midrule
+7 & $2.25\cdot10^{-8}$ & $7.7755207\cdot10^{-9}$ & unrefereed, Gupta \cite{Gup2026}, listed in \cite{OC89d}\\
+ & & $1.0336\cdot10^{-8}$ & candidate, unrefereed, Arifuddin \cite{Ari2026}\\
+ & & $2.231\cdot10^{-8}$ & unrefereed, with a proof in Lean, jamesal1 \cite{JA2026}\\
+8 & $3.04\cdot10^{-12}$ & $1.1407852\cdot10^{-13}$ & working paper, Eriksson \cite{Eri2026}\\
+ & & $1.2317685\cdot10^{-13}$ & conditional, Eriksson \cite{Eri2026}\\
+9 & $7.75\cdot10^{-17}$ & & \\
+10 & $3.83\cdot10^{-22}$ & & \\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{Lower bounds for $c_t$ and the largest earlier explicit values that we found on 23 December 2026. Smaller earlier values are not all listed. The earlier values are quoted from their sources and were not checked by us. For $t=9,10$ we did not find an explicit earlier value. For $t=7$ the improvement over \cite{JA2026} is less than one percent.}
+\label{tab:finite}
+\end{table}
+
+\begin{theorem}\label{thm:finite}
+The bounds in the second column of Table~\ref{tab:finite} hold. More precisely, for every symmetric measurable $W\colon[0,1]^2\to[0,1]$ the sum of the homomorphism densities of $K_t$ in $W$ and in $1-W$ is at least the stated number.
+\end{theorem}
+
+The inputs are inequalities of the form $\lambda R_a+B_b\ge v$ between the densities of red $a$-cliques and blue $b$-cliques, proved by flag algebras \cite{Raz2007} on seven and eight vertices in Section~\ref{sec:flags}. For the symmetric pair $a=b=6$ we start from Pinho's certificate \cite{Pinho2026}, listed in \cite{OC89c}, and the resulting bound for $c_6$ is his. The passage from six to seven vertices in Section~\ref{sec:seven} builds on arguments of Tiruviluamala \cite{Tir2026} and Arifuddin \cite{Ari2026}. It keeps partial incidences between a clique and an additional vertex, and it reweights the mixed neighbourhood of an edge by codegrees. Sections~\ref{sec:weighted} and~\ref{sec:reversal} treat orders eight to ten.
+
+\subsection{Limits of the method}
+Section~\ref{sec:product} considers a symmetric version of the large-order argument that keeps two extension sets, one for each colour. The local step works for a convex set of costs. Section~\ref{sec:obstruction} shows, however, that a count of this kind which has to pay for every possible order of red and blue pivots, and whose density thresholds for the two colours are at most $\frac12$, satisfies
+\[
+ g(1)\ \ge\ \log\CC+U I_R+V I_B .
+\]
+Here $g$ is the cost profile of the count, which aims at the exponent $g(1)$ in place of the number $\gamma$ of Theorem~\ref{thm:asym}. The numbers $U,V$ are the powers of the sizes of the two extension sets in the score, normalized so that the size of the set of pivot candidates has power one, and $I_R,I_B$ are explicit integrals that depend on $g$. Both are nonnegative if $g(x)\ge g(1)x$ on $[0,1]$ and $g(1)\le\log2$. They are also positive for the profile of this paper. The number $\log\CC$ is the exact value of the entropy problem that remains when the two extension sets are ignored. This is a statement about a method of proof. It gives no upper bound for the number of cliques in any colouring.
+
+Appendix~\ref{sec:sphere} concerns the opposite question, namely whether colourings of a certain type have few monochromatic cliques. Colour the pairs of random points on the unit sphere of $\R^{d}$, where $d=d(t)$ may depend on $t$, according to whether the absolute value of their inner product is below a threshold. We show that the expected proportion of monochromatic $t$-sets is at least $(1-o(1))2^{1-\binom t2}$ for every choice of dimensions and thresholds. The result is not used elsewhere.
+
+\subsection{Verification and use of AI tools}
+Every computational statement used in a proof is checked with integers or rational numbers by at least two programs that share the input data and the mathematical statement but no code. Section~\ref{sec:repro} lists them.
+The constructions, proofs, programs and text were developed with substantial help from AI systems. Section~\ref{sec:ai} gives the details. The paper has not been peer reviewed.
+
+\input{sections/induction}
+\input{sections/score}
+\input{sections/tradeoff}
+\input{sections/tree}
+\input{sections/certificate}
+\input{sections/conlon}
+\input{sections/flags}
+\input{sections/seven}
+\input{sections/weighted}
+\input{sections/reversal}
+\input{sections/product}
+\input{sections/obstruction}
+\input{sections/repro}
+
+\appendix
+\input{sections/sphere}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

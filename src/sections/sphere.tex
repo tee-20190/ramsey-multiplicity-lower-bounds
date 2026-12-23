@@ -1,0 +1,474 @@
+\section{Threshold colourings of points on a sphere}\label{sec:sphere}
+
+This appendix concerns one family of colourings. It shows that these colourings do not have asymptotically fewer monochromatic cliques than a random colouring. It is not used in the rest of the paper.
+
+\subsection{Statement}
+
+Let $t\ge2$ be the order of the clique, put $M=\binom t2$, and let $U_1,\dots,U_t$ be independent uniform points of the unit sphere $S^{d-1}\subset\R^d$. For measurable $f\colon\R\to[0,1]$ put
+\[
+ P(f)=\E\prod_{1\le i<j\le t}f\bigl(\sqrt d\,\langle U_i,U_j\rangle\bigr),\qquad
+ \rho(f)=2^{M-1}\bigl(P(f)+P(1-f)\bigr).
+\]
+If a pair is coloured red with probability $f(\sqrt d\,\langle U_i,U_j\rangle)$, independently for different pairs once the points are given, then $P(f)+P(1-f)$ is the expected proportion of monochromatic $t$-sets among independent uniform points. The number $\rho(f)$ is the ratio of this proportion to the value $2^{1-M}$ of the random colouring. For a real number $b$ let $f_b(x)=\1_{\{\abs x\le b\}}$. This is the colouring in which a pair is red if the absolute value of $\sqrt d$ times the inner product is at most $b$. We call it a band.
+
+Let $Z$ be a standard normal variable, let $b_*=0.67448\ldots$ be defined by $\PP(\abs Z\le b_*)=\frac12$, and put
+\[
+ a_*=\E\bigl[Z^2-1\bigm|\abs Z\le b_*\bigr]=-0.8573\ldots,\qquad
+ \kappa_*=a_*^4\Bigl(\frac1{16}+\frac{a_*^2}{72}\Bigr),\quad 0.0392840<\kappa_*<0.0392842 .
+\]
+
+\begin{theorem}\label{thm:sphere}
+Let $d=d(t)\ge1$ be integers.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every choice of $d(t)$ and of real numbers $b(t)$ we have $\liminf_{t\to\infty}\rho(f_{b})\ge1$. In other words, the expected proportion of monochromatic $t$-sets is at least $(1-o(1))2^{1-\binom t2}$.
+\item If $d=o(t^2)$, then $\log\rho(f_b)=(\log2+o(1))\binom t2$ uniformly in $b\in\R$.
+\item If $ct^2\le d\le Ct^2$ for all large $t$ with constants $0<c\le C$, then for every choice of $b(t)$
+\[
+ \liminf_{t\to\infty}\log\rho(f_b)\ \ge\ \frac{\kappa_*}{C^2}\ >\ \frac{0.039}{C^2}.
+\]
+\item Let $d\ge ct^2$ with a constant $c>0$, and let $f=f_t\colon\R\to[0,1]$ be even and measurable, where $f$ may depend on $t$. Then $\liminf_{t\to\infty}\rho(f)\ge1$. Moreover, put $p=\E f(Z)$ and, if $p>0$, $a=\E[(Z^2-1)f(Z)]/p$. Along every subsequence on which $\rho(f)$ is bounded we have $p=\frac12+O(1/t)$ and
+\[
+ \log\rho(f)\ \ge\ \Bigl(\frac{t^2}d\Bigr)^2a^4\Bigl(\frac1{16}+\frac{a^2}{72}\Bigr)+o(1),
+\]
+where the error terms depend only on $c$ and on the bound for $\rho(f)$.
+\end{enumerate}
+\end{theorem}
+
+The theorem is asymptotic. It gives no inequality for a fixed $t$, and it gives no rate. It does not treat one-sided thresholds $\1_{\{x\ge b\}}$, and for $d=o(t^2)$ it does not treat even kernels other than bands. It says nothing about general graphons, and it is not a lower bound for $c_t$.
+
+The constant $1$ in (i) and (iv) cannot be increased. For fixed $t$ and $d\to\infty$ the numbers $\sqrt d\,\langle U_i,U_j\rangle$, $i<j$, converge jointly to independent standard normal variables, by the central limit theorem applied to the inner products of independent Gaussian vectors, whose norms divided by $\sqrt d$ tend to one. The boundary of the band is a null set, so $\rho(f_{b_*})\to2^{M-1}(2^{-M}+2^{-M})=1$. Choosing $d(t)$ large enough for each $t$ gives a sequence with $\rho(f_{b_*})\to1$.
+
+\subsection{Deduction of the theorem from its parts (ii) and (iv)}
+
+Since $1-f_b$ may be exchanged with $f_b$ in $\rho$, both colours play the same role.
+
+For (iii), pass to a subsequence along which $\log\rho(f_b)$ tends to its lower limit. If this limit is infinite there is nothing to prove. Otherwise $\rho(f_b)$ is bounded, and (iv) gives $\PP(\abs Z\le b)=p\to\frac12$. Hence $b\to b_*$, and $a\to a_*$ by continuity. Since $t^2/d\ge1/C$, the inequality in (iv) gives (iii). It remains to prove the enclosure of $\kappa_*$. Integration by parts gives $a_*=-4b_*(2\pi)^{-1/2}e^{-b_*^2/2}$, so $a_*^2=\frac8\pi b_*^2e^{-b_*^2}$, and the function $b^2e^{-b^2}$ is increasing on $(0,1)$. The partial sums of the alternating series for $\int_0^be^{-u^2/2}\dd u$ and for $e^{-b^2}$, evaluated in rational arithmetic, give $0.6744895<b_*<0.674490$ and then $0.735045<a_*^2<0.7350465$. The enclosure of $\kappa_*$ follows, since $\kappa_*$ is an increasing function of $a_*^2$. A second program confirms these inequalities by quadrature; see Section~\ref{sec:repro}.
+
+For (i), every sequence of values of $t$ has a subsequence on which either $d/t^2\to0$ or $d\ge ct^2$ for some $c>0$. In the first case $\rho(f_b)\to\infty$ by (ii). In the second case we use (iv).
+
+\subsection{Low dimensions}
+
+We prove (ii). For $t\ge2$ the events that $U_1,\dots,U_t$ span a red clique and that they span a blue clique are disjoint. Hence $P(f_b)+P(1-f_b)\le1$ and $\rho(f_b)\le2^{M-1}$. It remains to prove
+\begin{equation}\label{eq:sphere:low}
+ P(f_b)+P(1-f_b)\ \ge\ e^{-o(t^2)}\qquad\text{uniformly in }b .
+\end{equation}
+If $b<0$, if $b\ge\sqrt d$ or if $d=1$, then all pairs have the same colour almost surely and the left side is $1$. So let $d\ge2$ and $0\le b<\sqrt d$. It suffices to prove \eqref{eq:sphere:low} on a subsequence of any given sequence. We may therefore assume that $d=o(t)$, or that $d\ge c_0t$ for a constant $c_0>0$ and $d=o(t^2)$. We call a pair a tail pair if $\sqrt d\,\abs{\langle U_i,U_j\rangle}>b$.
+
+\begin{proof}[Proof of \eqref{eq:sphere:low} for $d=o(t)$]
+Let $q$ be the probability that a given pair is a tail pair. If $q\le t^{-2}$, then by the union bound all pairs lie in the band with probability at least $1-M/t^2>\frac12$.
+
+Let $q>t^{-2}$ and let $r\in(0,\pi/2]$ be the angle with $\cos r=b/\sqrt d$. Let $\sigma(\varphi)=K\int_0^\varphi\sin^{d-2}u\dd u$ be the normalized measure of a cap of angular radius $\varphi$. Then $q=2\sigma(r)$. We substitute $u=w/2$ and use $\sin(w/2)\ge\frac12\sin w$ for $0\le w\le\pi/2$. This gives
+\[
+ \sigma(r/2)=\frac K2\int_0^r\sin^{d-2}(w/2)\dd w\ \ge\ 2^{-(d-1)}\sigma(r)=2^{-d}q .
+\]
+Fix a cap of angular radius $r/2$. All $t$ points lie in it with probability at least
+\[
+ (2^{-d}q)^t\ \ge\ \exp(-td\log2-2t\log t)=e^{-o(t^2)} .
+\]
+Any two points of the cap are at angle at most $r$, so their scaled inner product is at least $b$. Equality has probability zero. Hence all pairs are tail pairs almost surely on this event.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:sphere:low} for $c_0t\le d=o(t^2)$]
+Put
+\[
+ L=\min\bigl\{(t/\sqrt d)^{1/2},\,d^{1/4}\bigr\}.
+\]
+Then $L\to\infty$. Also $L\sqrt d\le t(\sqrt d/t)^{1/2}=o(t)$ and $L/\sqrt d\le d^{-1/4}\to0$.
+
+\emph{Small inner products.} Let $D\in\{d-1,d\}$ and let $W_1,\dots,W_t$ be independent uniform points of $S^{D-1}$. We claim that
+\begin{equation}\label{eq:sphere:sidak}
+ \PP\bigl(\abs{\langle W_i,W_j\rangle}\le L/\sqrt d\ \text{ for all }i<j\bigr)\ \ge\ e^{-o(t^2)} .
+\end{equation}
+Write the next point as $W=G/\norm G$ with a standard Gaussian vector $G$ in $\R^D$. The projections of $G$ on the earlier points are centred jointly Gaussian variables with variance one. By the inequality of \v Sid\'ak \cite{Sid1967} for centred Gaussian vectors and symmetric intervals, all of them have absolute value at most $L/3$ with probability at least
+\[
+ \PP(\abs Z\le L/3)^t=e^{-o(t)} .
+\]
+The covariance matrix may be singular. This case follows by adding a small independent noise and passing to the limit, because the boundaries of the intervals are null sets. By Chernoff's bound $\PP(\norm G<\sqrt d/3)\le e^{-0.6D}$ for $D\ge8$, because then $d/(9D)\le\frac18$ and $\frac12(\frac18-1+\log8)>0.6$. Since $D\ge c_0t-1$, this is exponentially small in $t$. So with probability at least $e^{-o(t)}$, uniformly in the earlier points, all projections of $G$ are at most $L/3$ in absolute value and $\norm G\ge\sqrt d/3$. On this event $\abs{\langle W,W_i\rangle}\le L/\sqrt d$ for all earlier $i$. Multiplying over the $t$ steps proves \eqref{eq:sphere:sidak}.
+
+\emph{The case $b\ge L$.} We apply \eqref{eq:sphere:sidak} with $D=d$. On this event all pairs lie in the band.
+
+\emph{The case $b<L$.} Put $s^2=3L/\sqrt d$. Then $s\to0$, and we take $t$ so large that $4s^2\le\frac12$ and $d\ge3$. The first coordinate $x$ of a uniform point of $S^{d-1}$ has density $K_d(1-x^2)^{(d-3)/2}$ on $[-1,1]$. Here $K_3=\frac12$, $K_4=\frac2\pi$ and $K_{d+2}/K_d=d/(d-1)>1$, so $K_d\ge\frac12$. Since $1-y\ge e^{-2y}$ for $0\le y\le\frac12$,
+\[
+ \PP(s\le x\le2s)\ \ge\ \frac s2(1-4s^2)^{(d-3)/2}\ \ge\ \frac s2e^{-4s^2d}=\frac s2e^{-12L\sqrt d}.
+\]
+Hence all $t$ first coordinates lie in $[s,2s]$ with probability at least $\exp\bigl(-O(t(L\sqrt d+\log d))\bigr)=e^{-o(t^2)}$. Write $U_i=(x_i,\sqrt{1-x_i^2}\,W_i)$. The $W_i$ are independent uniform points of $S^{d-2}$ and are independent of the $x_i$. So we may also require the event in \eqref{eq:sphere:sidak} with $D=d-1$, and the probability of both events is still at least $e^{-o(t^2)}$. On both events
+\[
+ \langle U_i,U_j\rangle\ \ge\ s^2-\frac L{\sqrt d}=\frac{2L}{\sqrt d},
+\]
+so the scaled inner product is at least $2L>b$, and all pairs are tail pairs.
+\end{proof}
+
+All estimates are uniform in $b$. This proves \eqref{eq:sphere:low} and part (ii).
+
+\subsection{The high-dimensional estimate and the proof of (iv)}
+
+From now on $d\ge ct^2$ with a fixed $c>0$, and $t$ is so large that $d\ge t+1$. Let $f$ be even and measurable with $0\le f\le1$, and let $p=\E f(Z)>0$. Let $v$ and $m$ be the second and fourth moments of the probability law with density $f/p$ relative to the standard normal law, and put
+\[
+ a=v-1,\qquad k=m-v^2 .
+\]
+
+\begin{proposition}\label{prop:sphere:high}
+Let $c_1>0$. Uniformly over $d\ge ct^2$ and over even measurable $f\colon\R\to[0,1]$ with $p\ge c_1$,
+\begin{equation}\label{eq:sphere:main}
+\begin{split}
+ \log\bigl(2^MP(f)\bigr)\ \ge\ {}&M\log(2p)
+ +\frac{t(t-1)}d\Bigl[\frac{3a}4-\frac{m-3}8+\frac{(t-2)a^3}{12}\Bigr]\\
+ &+\frac{t^4}{d^2}\,a^4\Bigl[\frac{k-1}{16}+\frac{a^2}{24}\Bigr]+o(1).
+\end{split}
+\end{equation}
+The $o(1)$ term depends only on $c$ and $c_1$.
+\end{proposition}
+
+We first deduce (iv). Put $\theta=t^2/d\le1/c$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sphere}\textup{(iv)} from Proposition~\ref{prop:sphere:high}]
+If $\rho(f)\to\infty$ along a subsequence, then nothing has to be proved there. So we consider a subsequence on which $\rho(f)$ is bounded. The $O$ and $o$ terms below depend only on $c$ and on this bound. Put $X=2^MP(f)$ and $X'=2^MP(1-f)$. Then $\rho(f)=(X+X')/2$ with $X,X'\ge0$, so
+\begin{equation}\label{eq:sphere:upper}
+ \log X\le\log(2\rho(f))=O(1),\qquad \log X'\le O(1).
+\end{equation}
+One of the two colours has density at least $\frac12$. By symmetry let it be $f$. In \eqref{eq:sphere:main} all terms after the first are $O(t)$, so $M\log(2p)\le O(t)$ and $p=\frac12+O(1/t)$. Hence \eqref{eq:sphere:main} applies to both colours, with $c_1=\frac14$ for large $t$. Let $a',m',k'$ belong to $1-f$. Because $\E(Z^2-1)=0$ and $\E(Z^4-3)=0$,
+\[
+ a'=-\frac{p}{1-p}\,a,\qquad m'-3=-\frac p{1-p}\,(m-3).
+\]
+Put $s=t(p-\frac12)=O(1)$. Then $p/(1-p)=1+4s/t+O(t^{-2})$ and
+\[
+ M\log(2p)=ts-s-s^2+o(1),\qquad M\log(2(1-p))=-ts+s-s^2+o(1).
+\]
+The terms of order $t$ in \eqref{eq:sphere:main} for the two colours are therefore
+\[
+ \log X\ge t\Bigl(s+\frac{\theta a^3}{12}\Bigr)+O(1),\qquad
+ \log X'\ge-t\Bigl(s+\frac{\theta a^3}{12}\Bigr)+O(1).
+\]
+By \eqref{eq:sphere:upper} both right sides are bounded above. Hence
+\begin{equation}\label{eq:sphere:s}
+ s=-\frac{\theta a^3}{12}+O(1/t).
+\end{equation}
+By the inequality of the arithmetic and geometric means, $\log\rho(f)\ge\frac12(\log X+\log X')$. We average \eqref{eq:sphere:main} over the two colours. The first terms give $-s^2+o(1)$. In the second terms the contributions of $a+a'$ and of $(m-3)+(m'-3)$ are $O(1/t)$, and
+\[
+ a^3+a'^3=-\frac{12s}t\,a^3+O(t^{-2}),
+\]
+so these terms give $-\frac12\theta sa^3+o(1)$. For the third terms, $v'=1+a'=1-a+O(1/t)$ and $m+m'=6+O(1/t)$, so
+\[
+ \frac{k+k'}2=\frac{6-(1+a)^2-(1-a)^2}2+O(1/t)=2-a^2+O(1/t),
+\]
+and these terms give $\theta^2a^4\bigl[\frac{1-a^2}{16}+\frac{a^2}{24}\bigr]+o(1)=\theta^2a^4\bigl[\frac1{16}-\frac{a^2}{48}\bigr]+o(1)$. With \eqref{eq:sphere:s} we obtain
+\[
+ \log\rho(f)\ \ge\ \theta^2\Bigl[\frac{a^4}{16}+a^6\Bigl(-\frac1{144}+\frac1{24}-\frac1{48}\Bigr)\Bigr]+o(1)
+ =\theta^2a^4\Bigl(\frac1{16}+\frac{a^2}{72}\Bigr)+o(1).
+\]
+The right side is at least $o(1)$. This proves (iv).
+\end{proof}
+
+The rest of the appendix proves Proposition~\ref{prop:sphere:high}.
+
+\subsection{The Gram integral}
+
+Write $\eps=d^{-1/2}$, so that $\eps\le c^{-1/2}/t$. Let $A$ be the symmetric $t\times t$ matrix with zero diagonal and entries $x_{ij}=\sqrt d\,\langle U_i,U_j\rangle$. We write $x_e$ for the entry at the edge $e=\{i,j\}$, and we write $S>0$ if the symmetric matrix $S$ is positive definite.
+
+\begin{lemma}\label{lem:sphere:gram}
+For $d\ge t+1$ and every measurable $f\colon\R\to[0,1]$,
+\[
+ P(f)=e^{C}\,\E\Bigl[\1_{\{I+\eps A>0\}}\,e^{F(A)}\prod_ef(x_e)\Bigr],\qquad
+ F=\frac{d-t-1}2\log\det(I+\eps A)+\frac14\operatorname{tr}A^2,
+\]
+where on the right the $x_e$ are independent standard normal variables and
+\[
+ C=\sum_{j=1}^{t-1}\Bigl[\log\Gamma\Bigl(\frac d2\Bigr)-\log\Gamma\Bigl(\frac{d-j}2\Bigr)-\frac j2\log\frac d2\Bigr]
+ =-\frac{t(t-1)(2t+5)}{24d}-\frac{t^4}{48d^2}+o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $B_j$ be the Gram matrix of $U_1,\dots,U_j$, which is almost surely positive definite. Given these points, the orthogonal projection of $U_{j+1}$ to their span has density
+\[
+ \frac{\Gamma(d/2)}{\pi^{j/2}\,\Gamma((d-j)/2)}\,(1-\norm y^2)^{(d-j-2)/2}
+\]
+on the unit ball of $\R^j$, by integration in polar coordinates. Let $z$ be the vector of the inner products of $U_{j+1}$ with $U_1,\dots,U_j$. The change of variables from $y$ to $z$ contributes the factor $(\det B_j)^{-1/2}$, and $1-\norm y^2=1-z^{\mathsf T}B_j^{-1}z=\det B_{j+1}/\det B_j$ by the Schur complement. We multiply the conditional densities for $j=1,\dots,t-1$. The exponents of $\det B_j$ for $j<t$ cancel, and the density of the off-diagonal entries of $B_t$ is
+\[
+ \prod_{j=1}^{t-1}\frac{\Gamma(d/2)}{\pi^{j/2}\,\Gamma((d-j)/2)}\ (\det B_t)^{(d-t-1)/2}
+\]
+on the set where $B_t$ is positive definite. Now we scale by $\sqrt d$ and divide by the density of $M=\sum_{j<t}j$ independent standard normal variables. Since $\sum_ex_e^2=\frac12\operatorname{tr}A^2$, this gives the first formula with the stated sum $C$. By Stirling's formula the $j$-th summand of $C$ is
+\[
+ -\frac1d\Bigl(\frac{j^2}4+\frac j2\Bigr)-\frac{j^3}{12d^2}+O\Bigl(\frac{(j+1)^2}{d^2}+\frac{(j+1)^4}{d^3}\Bigr),
+\]
+and summation over $j$ gives the second formula with an error $O(1/t)$.
+\end{proof}
+
+Put $\ell=\log t$. We restrict the integral to $\abs{x_e}\le\ell$ for all $e$. Let $\mu$ be the probability law on $[-\ell,\ell]$ whose density relative to the standard normal law is proportional to $f$, and let $p,v,m,k$ from now on belong to this truncated law. By the Gaussian tail bound they change by less than every fixed power of $1/t$, so it suffices to prove \eqref{eq:sphere:main} for the new values. All moments of $\mu$ of a fixed order are bounded in terms of $c_1$, and all odd moments vanish since $f$ is even. Let $\PP_0$ be the law under which the $x_e$ are independent with law $\mu$, and let $\E_0$ be its expectation. Then
+\begin{equation}\label{eq:sphere:restrict}
+ P(f)\ \ge\ p^M\,e^{C}\,\E_0\bigl[\1_{\{I+\eps A>0\}}e^{F}\bigr].
+\end{equation}
+
+We write $O_*(t^\beta)$ for a quantity that is at most $K(\log t)^{K}t^\beta$ with a constant $K$ that depends only on $c$ and $c_1$ and may differ at each occurrence. Put
+\[
+ T=\tfrac16\operatorname{tr}A^3=\sum_{i<j<l}x_{ij}x_{jl}x_{il}.
+\]
+Suppose that $\norm A=O_*(\sqrt t)$ in the operator norm. Then $\norm{\eps A}=O_*(t^{-1/2})$, and the Taylor expansion of the logarithm gives
+\begin{equation}\label{eq:sphere:taylor}
+ F=\eps T+\eps^2F_2+\eps^3F_3+\eps^4F_4+o(1)
+\end{equation}
+with
+\[
+ F_2=\frac{t+1}4\operatorname{tr}A^2-\frac18\operatorname{tr}A^4,\quad
+ F_3=-(t+1)T+\frac1{10}\operatorname{tr}A^5,\quad
+ F_4=\frac{t+1}8\operatorname{tr}A^4-\frac1{12}\operatorname{tr}A^6 .
+\]
+Here we used $\abs{\operatorname{tr}A^r}\le t\norm A^r$, which bounds the omitted terms by $O_*(t^{-1/2})$.
+
+\subsection{Sums over walks with order restrictions}
+
+We often have to bound sums over walks whose labels satisfy inequalities, for example $r<i<j$. The following lemma shows that such restrictions cost only logarithmic factors.
+
+\begin{lemma}\label{lem:sphere:walk}
+Let $A_1,\dots,A_r$ be $t\times t$ matrices with $r$ bounded, and let $\chi(i_0,\dots,i_r)$ be a function that depends only on the relative order, with ties, of the labels $i_0,\dots,i_r$ and of a bounded number of fixed labels. Then the matrix $N$ with entries
+\[
+ N(i_0,i_r)=\sum_{i_1,\dots,i_{r-1}}\chi(i_0,\dots,i_r)\prod_{l=1}^rA_l(i_{l-1},i_l)
+\]
+is a linear combination of products $D_0A_1D_1A_2\cdots A_rD_r$ with diagonal matrices $D_l$ of norm at most one, and the sum of the absolute values of the coefficients is $O((\log t)^{K})$ with $K$ depending only on $r$, the number of fixed labels and the bound for $\chi$. In particular $\norm N=O_*(1)\prod_l\norm{A_l}$.
+\end{lemma}
+
+\begin{proof}
+The function $\chi$ is a polynomial in the indicators of $i<j$ and $i=j$ for pairs of labels. A comparison with a fixed label is a diagonal matrix with entries $0$ and $1$. The indicator of $i<j$ is a function of $i-j$ modulo $2t+1$. Its Fourier coefficients on the cyclic group of order $2t+1$ have absolute sum $O(\log t)$, since the sum of a geometric progression over an interval is $O(1/\abs\alpha)$ at the frequency $\alpha$ modulo $1$. For the indicator of $i=j$ the absolute sum is $1$. Each term of the Fourier expansion is a product of a function of $i$ and a function of $j$, both of absolute value one. Such factors are diagonal unitary matrices inserted into the product.
+\end{proof}
+
+We use the lemma in the following ways. A closed walk sum of length $r$ in a matrix $A$, with order restrictions, is at most $O_*(t\norm A^r)$. An open walk sum of length $r$ with free end labels is a matrix of norm $O_*(\norm A^r)$. A closed walk sum with a fixed starting label is a diagonal entry of such a matrix and is $O_*(\norm A^r)$. Conditions that labels are distinct are allowed. A power of an entry is written as a repeated step along the same edge. The order of two edges in a list is a function of the relative order of their labels. A label that occurs in the order restrictions but in no matrix factor costs a factor of at most $t$. If a sum splits into two closed walks, the expansion separates the two traces.
+
+\subsection{A sequential change of law}
+
+We list the edges $\{i,j\}$, $i<j$, in the order of increasing $j$, and for equal $j$ in the order of increasing $i$. The edges with larger label $j$ form column $j$. For a polynomial $H$ in the $x_e$ let $\Delta_eH$ be the conditional expectation of $H$ given the edges up to and including $e$, minus the conditional expectation given the edges before $e$. Both are taken under $\PP_0$. Then $\sum_e\Delta_eH=H-\E_0H$.
+
+A triangle contributes to $\Delta_eT$ only if $e$ is its last edge. Hence for $e=\{i,j\}$, $i<j$,
+\[
+ \Delta_eT=x_eh_e,\qquad h_{ij}=\sum_{r<i}x_{ri}x_{rj}.
+\]
+Put
+\[
+ V=\frac v2\sum_eh_e^2,\qquad B=F_2+V .
+\]
+By counting closed walks of length four we have
+\begin{equation}\label{eq:sphere:F2}
+ F_2=\frac{t+1}2\sum_ex_e^2-\frac14\sum_ex_e^4-\frac12\sum_{\{e,e'\}\text{ adjacent}}x_e^2x_{e'}^2-\sum_{\text{4-cycles}}x_{e_1}x_{e_2}x_{e_3}x_{e_4}.
+\end{equation}
+The polynomial $V$ consists of four-cycles $r,i,s,j$ with $r,s<i<j$, and of products $x_{ri}^2x_{rj}^2$ with $r<i<j$. Therefore
+\[
+ \Delta_eB=x_eg_e+b_e(x_e^2-v)+c_e(x_e^4-m),
+\]
+where the coefficients depend only on the earlier edges and have the following form. The number $c_e$ is $-\frac14$. The number $b_e$ is a sum of a constant of size $O(t)$ and of a weighted sum of $x_{e'}^2$ over earlier edges $e'$ adjacent to $e$. The number $g_e$ is a weighted sum over paths of length three that join the ends of $e$ and use only earlier edges. All weights are bounded and depend only on the relative order of the labels. The constant part of $b_e$ is a combination of $t+1$ and of numbers of third labels in given positions relative to $i$ and $j$. It comes from squares of later edges, which are replaced by $v$.
+
+A two-edge path or a three-edge path that joins the ends of $\{i,j\}$, $i<j$, and uses only earlier edges contains exactly one edge of column $j$, namely $\{b,j\}$ with $b<i$, and its other edges lie in earlier columns. So for fixed earlier columns $h_{ij}$ and $g_{ij}$ are linear functions of the entries $x_{bj}$ with $b<i$.
+
+We define a law $Q$ on the same truncated space. Given the edges before $e$, the entry $x_e$ has under $Q$ the density
+\[
+ \exp\bigl(\eps x_eh_e+\eps^2\Delta_eB-\kappa_e\bigr)
+\]
+relative to $\mu$, where $\kappa_e$ is the logarithm of the normalizing factor and depends only on the earlier edges. All exponents are bounded by fixed powers of $\ell$, since $\abs{h_e}\le t\ell^2$ and $\Delta_eB=O_*(t^2)$ always. Hence $Q$ is well defined, and $\kappa_e=O_*(1)$ always.
+
+We say that an event is \emph{negligible} if its probability is smaller than every fixed power of $1/t$, uniformly in $d$ and $f$.
+
+\begin{lemma}\label{lem:sphere:good}
+Let $Y$ be the matrix $A$ under the law $Q$. Outside a negligible event,
+\begin{equation}\label{eq:sphere:good}
+ \norm Y=O_*(\sqrt t),\qquad \max_e\abs{h_e}=O_*(\sqrt t),\qquad \max_e\abs{g_e}=O_*(t).
+\end{equation}
+Moreover $Y$ can be coupled with a matrix $X$ of law $\PP_0$ such that $\E\norm{Y-X}_F=O_*(t^{3/4})$, where $\norm\cdot_F$ is the Frobenius norm, and \eqref{eq:sphere:good} also holds for $X$ outside a negligible event.
+\end{lemma}
+
+\begin{proof}
+Let $K$ be a large constant. We follow the entries in the given order up to the first violation of one of the following conditions. When column $j$ starts, the principal submatrix $Y^{(j-1)}$ on the labels below $j$ satisfies $\norm{Y^{(j-1)}}\le\sqrt t\,\ell^3$. Inside a column, $\abs{h_e}\le\sqrt t\,\ell^K$ and $\abs{g_e}\le t\,\ell^K$. We stop only the estimates and never the sampling.
+
+\emph{Inside a column.} Fix the columns before $j$ and suppose that the norm condition holds. Let $y=(Y_{ij})_{i<j}$ be the new column, and let $H_j,G_j$ be the matrices with $h_{ij}=(H_jy)_i$ and $g_{ij}=(G_jy)_i$. They are determined by the earlier columns and are strictly lower triangular. By Lemma~\ref{lem:sphere:walk}, for walks of length one and two,
+\begin{equation}\label{eq:sphere:HG}
+ \norm{H_j}=O_*(\sqrt t),\qquad\norm{G_j}=O_*(t),
+\end{equation}
+and the powers of the logarithm in these bounds do not depend on $K$. We choose $K$ larger than these powers by at least ten. Put $\Lambda_j=\eps H_j+\eps^2G_j$. Then $\norm{\Lambda_j}=O_*(t^{-1/2})$.
+
+Let $\xi_e=Y_e-\E_Q[Y_e\mid\text{earlier edges}]$. These are martingale differences with $\abs{\xi_e}\le2\ell$. Before the first violation the part of the exponent that is odd in $x_e$ is $x_e(\eps h_e+\eps^2g_e)=O_*(t^{-1/2})$, and the even part is $O_*(t^{-1})$. Since $\mu$ is symmetric, a Taylor expansion of the density gives
+\[
+ \E_Q[Y_{ij}\mid\text{earlier edges}]=v(\Lambda_jy)_i+O_*(t^{-3/2}).
+\]
+Hence on every initial segment of the column before a violation
+\begin{equation}\label{eq:sphere:solve}
+ y=(I-v\Lambda_j)^{-1}(\xi+\eta),\qquad\norm\eta_\infty=O_*(t^{-3/2}),
+\end{equation}
+where $\xi$ is the vector of the $\xi_{ij}$ and all matrices are restricted to the segment. This is possible because $\Lambda_j$ is strictly lower triangular. For large $t$ the inverse has norm at most $2$. By \eqref{eq:sphere:HG} each row of $H_j(I-v\Lambda_j)^{-1}$ has Euclidean norm $O_*(\sqrt t)$, each row of $G_j(I-v\Lambda_j)^{-1}$ has Euclidean norm $O_*(t)$, and the $i$-th row involves only entries $\xi_{bj}$ with $b<i$. These rows are known before the column starts. By the inequality of Azuma and Hoeffding, a row with Euclidean norm $w$ applied to $\xi$ is at most $w\ell^3$ in absolute value outside an event of probability $2e^{-\ell^4/8}$. The contribution of $\eta$ is $O_*(t^{-1/2})$ to $h$ and $O_*(1)$ to $g$. The powers of the logarithm in these two bounds may depend on $K$, but both bounds are smaller than the permitted sizes $\sqrt t\,\ell^K$ and $t\,\ell^K$ by a power of $t$. By the choice of $K$ no violation inside the column occurs, outside a negligible event. There are fewer than $t^2$ entries, so the union of these events is negligible.
+
+\emph{Completed columns.} Let $\Xi$ be the symmetric matrix with entries $\xi_e$ and zero diagonal. For a unit vector $u$ we have $u^{\mathsf T}\Xi u=\sum_{i<j}2u_iu_j\xi_{ij}$ and $\sum_{i<j}(2u_iu_j)^2\le2$. We apply the inequality of Azuma and Hoeffding for each $u$ in a $\frac14$-net of the unit sphere with at most $9^t$ points. This gives $\norm\Xi=O(\sqrt t\,\ell)$ outside an event of probability $e^{-t}$. The same bound holds for all principal submatrices. Next let $E$ be the symmetric matrix whose columns above the diagonal are $\Psi_j\xi$ with $\Psi_j=(I-v\Lambda_j)^{-1}-I$, where $\Psi_j$ is replaced by zero if the norm condition fails at the start of column $j$. Then $\norm{\Psi_j}=O_*(t^{-1/2})$ always, and $\Psi_j$ is known before column $j$ starts. The coefficients of the $\xi_e$ in $u^{\mathsf T}Eu$ have square sum at most $\sum_j4u_j^2\norm{\Psi_j}^2=O_*(t^{-1})$. The same net argument gives $\norm E=O_*(1)$ outside a negligible event, also for all principal submatrices. Finally, the terms $(I-v\Lambda_j)^{-1}\eta$ have total Frobenius norm $O_*(t^{-1/2})$. By \eqref{eq:sphere:solve} a principal submatrix of $Y$ whose columns contain no violation has norm $O(\sqrt t\,\ell)+O_*(1)<\sqrt t\,\ell^3$ for large $t$. So the norm condition is not violated for the first time at the next column either, outside a negligible event. This proves \eqref{eq:sphere:good} for $Y$. The same argument with zero exponents proves it for a matrix with law $\PP_0$.
+
+\emph{Coupling.} We construct $Y$ and $X$ edge by edge. Given both histories we couple the conditional law of $Y_e$ with a new variable $X_e$ of law $\mu$ so that $Y_e=X_e$ with the largest possible probability. The entries of $X$ are then independent with law $\mu$. As long as no violation has occurred, the logarithm of the density is $O_*(t^{-1/2})$, so $Y_e\ne X_e$ with conditional probability $O_*(t^{-1/2})$. Since the entries are at most $\ell$ in absolute value,
+\[
+ \E\norm{Y-X}_F^2\le2M\cdot4\ell^2\cdot O_*(t^{-1/2})+o(1)=O_*(t^{3/2}).
+\]
+The last claim follows by the Cauchy--Schwarz inequality.
+\end{proof}
+
+Let $\mathcal G$ be the event \eqref{eq:sphere:good}, with suitable fixed constants in $O_*$. All polynomials that occur below are bounded by fixed powers of $t$ on the whole truncated space. So negligible events change their expectations by $o(1)$, and we discard such events without further mention.
+
+\subsection{The lower estimate}
+
+Let $\E_e$ denote the expectation over $x_e$ with law $\mu$ when the earlier edges are fixed. We expand $\kappa_e$ in cumulants of $\eps x_eh_e+\eps^2\Delta_eB$. By symmetry of $\mu$,
+\[
+ \kappa_e=\eps^2\frac v2h_e^2+\eps^3v\,h_eg_e+\eps^4J_e+O_*(t^{-5/2})\quad\text{on }\mathcal G,
+\]
+\[
+ J_e=\tfrac12\E_e\bigl[(\Delta_eB)^2\bigr]+\tfrac12h_e^2\,\E_e\bigl[x_e^2\,\Delta_eB\bigr]+\tfrac1{24}(m-3v^2)h_e^4 .
+\]
+The error term is correct because on $\mathcal G$ the two parts $\eps x_eh_e$ and $\eps^2\Delta_eB$ of the exponent are $O_*(t^{-1/2})$ and $O_*(t^{-1})$. The sum of the errors over all edges is $o(1)$. Since
+\[
+ \log\frac{\mathrm dQ}{\mathrm d\PP_0}=\eps T+\eps^2(B-\E_0B)-\sum_e\kappa_e,
+\]
+the expansion \eqref{eq:sphere:taylor} and $B=F_2+V$ give, on $\mathcal G$,
+\begin{equation}\label{eq:sphere:tilt}
+ F-\log\frac{\mathrm dQ}{\mathrm d\PP_0}=\eps^2\E_0B+\eps^3D_3+\eps^4D_4+o(1),
+\end{equation}
+\[
+ D_3=F_3+v\sum_eh_eg_e,\qquad D_4=F_4+\sum_eJ_e .
+\]
+For large $t$ we have $I+\eps A>0$ on $\mathcal G$. We restrict the integral to $\mathcal G$, change the law, and apply Jensen's inequality to the conditional law $Q(\,\cdot\mid\mathcal G)$. This gives
+\[
+ \log\E_0\bigl[\1_{\{I+\eps A>0\}}e^F\bigr]\ \ge\ \log Q(\mathcal G)+\E_Q\Bigl[F-\log\frac{\mathrm dQ}{\mathrm d\PP_0}\Bigm|\mathcal G\Bigr].
+\]
+Here $\log Q(\mathcal G)=o(1)$. By \eqref{eq:sphere:tilt} and since the polynomials are polynomially bounded,
+\begin{equation}\label{eq:sphere:jensen}
+ \log\E_0\bigl[\1_{\{I+\eps A>0\}}e^F\bigr]\ \ge\ \eps^2\E_0B+\eps^3\E_QD_3+\eps^4\E_QD_4+o(1).
+\end{equation}
+We do not claim that the Taylor expansion is valid on the whole domain where $I+\eps A>0$.
+
+\begin{lemma}\label{lem:sphere:replace}
+We have
+\[
+ \E_QD_4=\E_0D_4+o(t^4),\qquad \E_QD_3=\eps\,\E_0[D_3T]+o(t^3).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{A general bound.} Let $S(A)$ be a closed walk sum of bounded length $r\ge2$ with order restrictions. We replace $Y$ by $X$ in one factor at a time. By Lemma~\ref{lem:sphere:walk} and the Cauchy--Schwarz inequality each replacement changes the sum by at most $O_*(1)\norm{Y-X}_F$ times the Frobenius norm of a product of $r-1$ factors with norm $O_*(\sqrt t)$. This Frobenius norm is at most $\sqrt t$ times the operator norm. Hence, on the event that $\mathcal G$ holds for both matrices,
+\begin{equation}\label{eq:sphere:swap}
+ \abs{S(Y)-S(X)}=O_*(t^{r/2})\norm{Y-X}_F,\qquad\text{and so}\qquad \E_QS-\E_0S=O_*(t^{r/2+3/4}).
+\end{equation}
+
+\emph{The polynomial $D_4$.} The two terms of $F_4$ are $t+1$ times a sum of length four, and a sum of length six. By \eqref{eq:sphere:swap} their expectations change by $O_*(t^{15/4})$. In $\sum_eJ_e$ all terms that contain $c_e$ are $O_*(t^3)$ in total on $\mathcal G$, because $c_e$ is bounded, $b_e=O_*(t)$ and $h_e^2=O_*(t)$. Since odd moments vanish, the remaining terms are fixed multiples of
+\[
+ \sum_eg_e^2,\qquad\sum_eb_e^2,\qquad\sum_eh_e^2b_e,\qquad\sum_eh_e^4 .
+\]
+Two paths of length three with the same ends form a closed walk of length six, so $\sum g_e^2$ changes by $O_*(t^{15/4})$. In $\sum b_e^2$ there are four kinds of terms. Two squares that share a label form a closed walk of length four, with at most one additional free label. Two disjoint squares give a product of two closed walk sums of length two, possibly with order restrictions that link them. After the Fourier expansion we change one of the two traces at a time. The other one is $O_*(t^2)$, and the change is $O_*(t^{7/4})$. A square times the constant part of $b_e$ is a closed walk of length two with at most two additional factors $t$. The product of two constants does not change. All these changes are $O_*(t^{15/4})$. In $\sum h_e^2b_e$ the factor $h_e^2$ gives a closed walk of length four. The factor $b_e$ adds either a step to a neighbour and back at one end of $e$, which gives length six, or a factor $t$. The change is again $O_*(t^{15/4})$. For the last sum, on $\mathcal G$ the matrix $(h_e)$ has Frobenius norm $O_*(t^{3/2})$ and entries $O_*(\sqrt t)$, so the matrix of the numbers $\abs{h_e}^3$ has Frobenius norm $O_*(t^{5/2})$. As $(h_e)$ is a walk sum of length two, its expected change in the Frobenius norm is $O_*(\sqrt t)\cdot O_*(t^{3/4})=O_*(t^{5/4})$. We factor the difference of the fourth powers and use the Cauchy--Schwarz inequality. The change is $O_*(t^{15/4})$. This proves the first claim.
+
+\emph{The shape of $\Delta_eD_3$.} The polynomial $D_3$ has only monomials of odd degree, so $\E_0D_3=0$. A closed walk of length five without loops traverses a five-cycle, or a triangle and one further step back and forth along an edge that meets the triangle or belongs to it. The union of a path of length two and a path of length three with the same ends is of the same kind. Hence the monomials of $D_3$ are five-cycles, triangles times the square of an edge with exactly one end in the triangle, triangles with one edge cubed, and, from $-(t+1)T$, triangles multiplied by $t+1$. A later edge contributes to a conditional expectation under $\PP_0$ only through an even power. We conclude that
+\[
+ \Delta_eD_3=x_eL_e+(x_e^2-v)N_e+x_e^3S_e,
+\]
+where the coefficients depend on the earlier edges only. The number $L_e$ is a sum over walks of length four between the ends of $e$, where labels may be repeated, plus a sum over paths of length two with a factor $O(t)$. This factor is $t+1$ or a number of labels in a given position. The number $N_e$ is a sum over triangles that contain a given end of $e$, and $S_e$ is a sum over paths of length two. All sums have only order restrictions. By Lemma~\ref{lem:sphere:walk}, on $\mathcal G$,
+\begin{equation}\label{eq:sphere:LNS}
+ \norm L_F=O_*(t^{5/2}),\qquad\max_e\abs{N_e}=O_*(t^{3/2}),\qquad\max_e\abs{S_e}=O_*(t).
+\end{equation}
+
+\emph{The expectation of $D_3$.} Before the first violation, a Taylor expansion of the density shows that the conditional expectations under $Q$ of $x_e$, $x_e^2-v$ and $x_e^3$ are
+\[
+ \eps vh_e+O_*(t^{-1}),\qquad O_*(t^{-1}),\qquad O_*(t^{-1/2}).
+\]
+We take the expectation of $D_3=\sum_e\Delta_eD_3$ under $Q$, condition on the earlier edges in each term, and then use \eqref{eq:sphere:LNS} for the sampled matrix. By the Cauchy--Schwarz inequality $\sum_e\abs{L_e}\le t\norm L_F$. Each of the three error sums is therefore $O_*(t^{5/2})$, and
+\[
+ \E_QD_3=\eps v\,\E_Q\sum_eL_eh_e+O_*(t^{5/2}).
+\]
+The sum $\sum_eL_eh_e$ consists of closed walks of length six, and of closed walks of length four with a factor $O(t)$. By \eqref{eq:sphere:swap} its expectation changes by $O_*(t^{15/4})$ if $Q$ is replaced by $\PP_0$. After multiplication by $\eps$ this is $o(t^3)$. Finally, martingale differences for different edges are orthogonal under $\PP_0$, so
+\[
+ \E_0[D_3T]=\sum_e\E_0[\Delta_eD_3\,\Delta_eT]=\sum_e\E_0\bigl[(vL_e+mS_e)h_e\bigr].
+\]
+The sum $\sum_eS_eh_e$ is a closed walk sum of length four and is $O_*(t^3)$ on $\mathcal G$. Multiplied by $\eps$ it is $o(t^3)$. This proves the second claim.
+\end{proof}
+
+By \eqref{eq:sphere:jensen} and Lemma~\ref{lem:sphere:replace},
+\begin{equation}\label{eq:sphere:poly}
+ \log\E_0\bigl[\1_{\{I+\eps A>0\}}e^F\bigr]\ \ge\ \eps^2\,\E_0B+\eps^4\bigl(\E_0D_4+\E_0[D_3T]\bigr)+o(1).
+\end{equation}
+
+\subsection{The coefficients}
+
+Put
+\begin{align*}
+ A_2&=\E_0F_2+\tfrac12\E_0T^2,\\
+ A_4&=\E_0F_4+\E_0[TF_3]+\tfrac12\operatorname{Var}_0(F_2)+\tfrac12\operatorname{Cov}_0(T^2,F_2)+\tfrac1{24}\bigl(\E_0T^4-3(\E_0T^2)^2\bigr).
+\end{align*}
+
+\begin{lemma}\label{lem:sphere:coeff}
+We have $\E_0B=A_2$ and $\E_0D_4+\E_0[D_3T]=A_4$.
+\end{lemma}
+
+\begin{proof}
+By orthogonality $\E_0T^2=\sum_e\E_0(x_eh_e)^2=v\sum_e\E_0h_e^2=2\E_0V$. This is the first claim. For the second claim fix $t$ and the law $\mu$, and regard $\eps$ as a free small parameter in the definition of $Q$. All entries are bounded. The function
+\[
+ \Phi(\eps)=\log\E_0\exp(\eps T+\eps^2F_2+\eps^3F_3+\eps^4F_4)
+\]
+is analytic near $0$. Since $\E_0T=0$, its coefficient at $\eps^4$ is $A_4$ by the formula for cumulants. On the other hand, the cumulant expansion of $\kappa_e$ holds with an error $O(\eps^5)$ for fixed $t$. The change of law therefore gives
+\[
+ \Phi(\eps)=\eps^2\E_0B+\log\E_Q\exp\bigl(\eps^3D_3+\eps^4D_4+O(\eps^5)\bigr)=\eps^2\E_0B+\eps^3\E_QD_3+\eps^4\E_QD_4+O(\eps^5).
+\]
+The density of $Q$ relative to $\PP_0$ is $1+\eps T+O(\eps^2)$ and $\E_0D_3=0$, so $\E_QD_3=\eps\E_0[D_3T]+O(\eps^2)$. The coefficient of $\Phi$ at $\eps^4$ is thus $\E_0D_4+\E_0[D_3T]$. This comparison only identifies the coefficients. The uniform estimate is \eqref{eq:sphere:poly}.
+\end{proof}
+
+\begin{lemma}\label{lem:sphere:count}
+We have
+\[
+ A_2=t(t-1)\Bigl[\frac{3v}4-\frac m8+(t-2)\Bigl(\frac v4-\frac{v^2}4+\frac{v^3}{12}\Bigr)\Bigr],
+\]
+\[
+ A_4=t^4\Bigl[\frac1{48}+a^4\Bigl(\frac{k-1}{16}+\frac{a^2}{24}\Bigr)\Bigr]+O(t^3),
+\]
+where the constant in $O(t^3)$ depends only on $c_1$.
+\end{lemma}
+
+\begin{proof}
+We have $\E_0\operatorname{tr}A^2=t(t-1)v$, $\E_0\operatorname{tr}A^4=t(t-1)m+2t(t-1)(t-2)v^2$ and $\E_0T^2=\binom t3v^3$. This gives $A_2$.
+
+For $A_4$ only monomials in which every edge has even total multiplicity contribute. Factors without a common edge are independent and cancel in the covariances and in the fourth cumulant. Every remaining configuration has at most four labels, if each factor $t+1$ is counted as one label. We check this for the five terms.
+
+For $F_4$ it holds because a closed walk of length $2r$ that uses every edge an even number of times visits at most $r+1$ labels. In $\E_0[TF_3]$ the term with $(t+1)T$ has three labels and one factor $t+1$. In the other term the triangle and the closed walk of length five use at most four different edges. These form a connected graph that contains a triangle, so it has at most four vertices. In $\operatorname{Var}_0(F_2)$ two factors $\operatorname{tr}A^2$ with a common edge have two labels and two factors $t+1$, and $\operatorname{tr}A^2$ and $\operatorname{tr}A^4$ have at most three labels and one factor $t+1$. Two closed walks of length four with a common edge use at most four different edges. If they had five labels, these edges would form a tree and each would be used exactly twice in total. But a closed walk uses every edge of a tree an even number of times, so the common edge would be used at least four times. In $\operatorname{Cov}_0(T^2,F_2)$ suppose first that the two triangles of $T^2$ are equal. Then $\operatorname{tr}A^2$ adds one factor $t+1$ and no label, and a closed walk of length four that shares an edge with the triangle and uses every edge an even number of times adds at most one label. If the two triangles are different, they must have a common edge and the closed walk must be the four-cycle formed by their other edges, which gives four labels. The fourth cumulant is treated with the fifth row below.
+
+So each of the five terms of $A_4$ is a polynomial in $t$ of degree at most four, with coefficients that are polynomials in the moments of $\mu$. It suffices to find the coefficients of $t^4$. They are as follows.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+term & coefficient of $t^4$\\
+\midrule
+$\E_0F_4$ & $\frac{v^2}4-\frac{5v^3}{12}$\\[3pt]
+$\E_0[TF_3]$ & $-\frac{v^3}6+\frac{v^4}2$\\[3pt]
+$\frac12\operatorname{Var}_0(F_2)$ & $\frac k4\bigl(\frac12-v\bigr)^2+\frac{v^4}{16}$\\[3pt]
+$\frac12\operatorname{Cov}_0(T^2,F_2)$ & $\frac{kv^2}4\bigl(\frac12-v\bigr)-\frac{v^5}4$\\[3pt]
+$\frac1{24}\bigl(\E_0T^4-3(\E_0T^2)^2\bigr)$ & $\frac{kv^4}{16}+\frac{v^6}{24}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{First row.} The closed walks of length four and six that visit the largest number of labels run around a tree and use each edge twice. There are $2$ and $5$ shapes, so $\E_0\operatorname{tr}A^4=2t^3v^2+O(t^2)$ and $\E_0\operatorname{tr}A^6=5t^4v^3+O(t^3)$.
+
+\emph{Second row.} The first term is $-(t+1)\E_0T^2$. For the second term a closed walk of length five has to traverse a given triangle once and make a step to a fourth label and back at one of its three corners. There are ten choices of starting point and direction. This gives $\frac1{10}\binom t3\cdot3(t-3)\cdot10\,v^4$.
+
+\emph{Third row.} We use \eqref{eq:sphere:F2}. The $3\binom t4$ four-cycles have coefficient $-1$ and contribute $\frac12\cdot\frac{t^4}8v^4$ to leading order. The coefficient of $x_e^2-v$ in the orthogonal expansion of $F_2$ is $\frac{t+1}2-(t-2)v$, up to the bounded contribution of $x_e^4$. This gives $\frac12\cdot\frac{t^2}2\cdot t^2(\frac12-v)^2k$ to leading order. The components with two different edges have total variance $O(t^3)$.
+
+\emph{Fourth row.} The coefficient of $x_e^2-v$ in the orthogonal expansion of $T^2$ is $(t-2)v^2$, and with the third row this gives $\frac12\cdot\frac{t^2}2\cdot tv^2\cdot t(\frac12-v)k$. Two different triangles contribute together with a four-cycle only if they share an edge and the four-cycle is their symmetric difference. Each four-cycle has two diagonals, and the triangles can be ordered in two ways. This gives $-\frac12\cdot3\binom t4\cdot4v^5$. The components with two different edges and the terms $x_e^4$ contribute $O(t^3)$.
+
+\emph{Fifth row.} First let two different triangles occur twice each. If they have no common edge, the contribution cancels. There are $\binom t2\binom{t-2}2$ unordered pairs of triangles with a common edge and six orderings, and each contributes $v^4(m-v^2)=kv^4$. Next let the four triangles be different. The three edges of one triangle must each occur in another triangle, and these three triangles are different. By parity their edges to the additional labels must be paired, so the three additional labels coincide. The four triangles are the faces of a tetrahedron. This gives $24\binom t4v^6$. If one triangle occurs exactly twice and the other two are different, or if one triangle occurs exactly three times, then some edge has odd multiplicity. A single triangle taken four times contributes $O(t^3)$.
+
+It remains to add the coefficients. The terms with $k$ add up to
+\[
+ \frac k{16}\bigl[(1-2v)^2+2v^2(1-2v)+v^4\bigr]=\frac k{16}(1-v)^4=\frac{ka^4}{16}.
+\]
+The other terms add up to
+\[
+ \frac{v^2}4-\frac{7v^3}{12}+\frac{9v^4}{16}-\frac{v^5}4+\frac{v^6}{24}=\frac1{48}-\frac{(v-1)^4}{16}+\frac{(v-1)^6}{24},
+\]
+as one sees by expanding the right side.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sphere:high}]
+By \eqref{eq:sphere:restrict}, \eqref{eq:sphere:poly} and Lemma~\ref{lem:sphere:coeff},
+\[
+ \log\bigl(2^MP(f)\bigr)\ \ge\ M\log(2p)+C+\frac{A_2}d+\frac{A_4}{d^2}+o(1).
+\]
+We insert $C$ from Lemma~\ref{lem:sphere:gram} and use
+\[
+ \frac{2t+5}{24}=\frac{t-2}{12}+\frac38,\qquad
+ \frac v4-\frac{v^2}4+\frac{v^3}{12}-\frac1{12}=\frac{a^3}{12},\qquad
+ \frac{3v}4-\frac m8-\frac38=\frac{3a}4-\frac{m-3}8 .
+\]
+The terms of order $1/d$ then give the second term of \eqref{eq:sphere:main}. The term $\frac{t^4}{48d^2}$ of $A_4/d^2$ cancels with the last term of $C$, and the rest gives the third term of \eqref{eq:sphere:main}. The error $O(t^3)/d^2$ is $O(1/t)$. All errors were bounded by means of $\eps\le c^{-1/2}/t$ only, so they are uniform in $d\ge ct^2$ and in $f$ with $p\ge c_1$.
+\end{proof}

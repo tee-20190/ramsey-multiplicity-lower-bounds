@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: >-
+  If you use this work, please cite it as below.
+title: "Lower bounds for the Ramsey multiplicity of complete graphs"
+type: software
+version: 1.0.0
+authors:
+  - family-names: Shanahan
+    given-names: Thomas
+    affiliation: Independent
+    orcid: "https://orcid.org/0009-0002-8914-5603"
+abstract: >-
+  We prove that the Ramsey multiplicity constants satisfy c_t >= 2.146355^(-t^2) for all sufficiently large t,
+  where Conlon's theorem of 2012 has a constant between 2.18058 and 2.18059, and that c_7 >= 2.25e-8, c_8 >=
+  3.04e-12, c_9 >= 7.75e-17 and c_10 >= 3.83e-22. The repository contains the paper, the certificates, and
+  programs that check all finite computations in exact integer or rational arithmetic. The paper has not been
+  peer reviewed. Program code: MIT License. Certificates, data and documentation: CC BY 4.0. Manuscript (LaTeX,
+  PDF and Markdown copy): Copyright (c) 2026 Thomas Shanahan. All rights reserved. See LICENSE, LICENSE-DATA and
+  LICENSE-MANUSCRIPT.
+# The field below covers the program code only. The certificates, the data and the
+# documentation are under CC BY 4.0 (LICENSE-DATA). For the manuscript: Copyright (c)
+# 2026 Thomas Shanahan. All rights reserved (LICENSE-MANUSCRIPT).
+license: MIT
+keywords:
+  - Ramsey multiplicity
+  - monochromatic cliques
+  - flag algebras
+  - exact certificates
+  - extremal combinatorics

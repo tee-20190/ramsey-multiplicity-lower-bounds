@@ -1,0 +1,363 @@
+\section{Weighted inequalities for larger cliques}\label{sec:weighted}
+
+We now derive inequalities for the orders eight, nine and ten from those for smaller cliques. All inequalities have the form
+\begin{equation}\label{eq:weighted:form}
+ R_p+gB_q\ \ge\ T ,\qquad g,T>0,
+\end{equation}
+and they are proved for every finite weighted model in the sense of Section~\ref{sec:flags}. The two orders $p,q$ and the weight $g$ vary from row to row. A recurrence of this kind over weighted neighbourhoods, without the incidence corrections used below, appears in a working paper of Eriksson \cite{Eri2026}. We combine it with counts of the edges between a clique and one additional vertex, as in Section~\ref{sec:seven}. Here the two clique orders may be different, and the share of the count that is set aside depends on the degree of one endpoint of an edge.
+
+\subsection{Notation}\label{sec:weighted:notation}
+Fix a finite weighted model with vertex set $X$, weights $\mu$ and red probabilities $W$. For $a,b\in X$ we write $W_{ab}=W(a,b)$. The red degree of a label $a$ is $x_a=\sum_v\mu(v)W_{av}$, and its blue degree is $y_a=1-x_a$. Expectations are over independent labels with law $\mu$. In the expectation of an expression in $x$ and $y$ these are the degrees of one random label.
+
+For a label $a$ with $x_a>0$ let $N_R(a)$ be the model with the same function $W$ and with weights $\mu(v)W_{av}/x_a$. For $y_a>0$ let $N_B(a)$ be the model with weights $\mu(v)(1-W_{av})/y_a$. We write $R_i(N)$ and $B_i(N)$ for the clique probabilities in a model $N$. A product of a power of a degree and a clique probability in the corresponding neighbourhood is read as $0$ when the degree is $0$. For fixed $p,q$ we put
+\[
+ H_R(a)=x_a^{p-1}R_{p-1}(N_R(a)),\qquad H_B(a)=y_a^{q-1}B_{q-1}(N_B(a)).
+\]
+These are the probabilities that $a$ and $p-1$ (respectively $q-1$) independent samples span a red (blue) clique. In particular $\E H_R=R_p$ and $\E H_B=B_q$.
+
+A \emph{valid inequality} is a quadruple $(i,j,w,v)$ with $i,j\ge2$ and $w,v>0$ such that $R_i+wB_j\ge v$ in every finite weighted model. Exchanging the colours shows that $(j,i,1/w,v/w)$ is then valid as well. Let $\mathcal L$ be a finite list of valid inequalities that is closed under this exchange. For $a,b\ge2$ we consider the region
+\[
+ \{(r,s):\ r,s\ge0,\ r+ws\ge v\ \text{ for all }(i,j,w,v)\in\mathcal L\text{ with }i\ge a,\ j\ge b\},
+\]
+and we let $V_{a,b}=V_{a,b}(\mathcal L)$ be the set of its vertices. We only use pairs $(a,b)$ for which at least one inequality of $\mathcal L$ with $i\ge a$ and $j\ge b$ exists. Since $R_i\le R_a$ and $B_j\le B_b$ for $i\ge a$ and $j\ge b$, the point $(R_a,B_b)$ of every finite weighted model lies in the region. The region is a closed convex polyhedron contained in the quadrant $r,s\ge0$. A linear form with nonnegative coefficients is bounded below on it and hence attains its minimum at a vertex. This gives the rule that we use repeatedly: for $\rho,\sigma\ge0$,
+\begin{equation}\label{eq:weighted:vertex}
+ \rho R_a+\sigma B_b\ \ge\ \min_{(r,s)\in V_{a,b}}(\rho r+\sigma s)\qquad\text{in every finite weighted model.}
+\end{equation}
+
+\subsection{The two kinds of rows}\label{sec:weighted:rows}
+Let $3\le p\le q$ and $g,T>0$, and put $u=p/q\le1$. Let $h,k\ge1$ be integers with
+\begin{equation}\label{eq:weighted:hk}
+ T\,h^{p-1}\le u,\qquad T\,k^{q-1}\le g .
+\end{equation}
+
+\emph{Ordinary rows.} Put $(\alpha,\beta)=(1,1)$ if $h=1$ and
+\[
+ (\alpha,\beta)=\frac{(p,\,p-1)}{p-1+1/h}\qquad\text{if }h\ge2 .
+\]
+Define $(\alpha',\beta')$ in the same way with $(q,k)$ in place of $(p,h)$. The condition for an ordinary row is that
+\begin{equation}\label{eq:weighted:ordinary}
+ \alpha r x^p+g\beta' s x^q+\beta r'(1-x)^p+g\alpha' s'(1-x)^q\ \ge\ T
+\end{equation}
+for all $x\in[0,1]$, all $(r,s)\in V_{p-1,q}$ and all $(r',s')\in V_{p,q-1}$.
+
+\emph{Mixed rows.} Here $h=k\ge2$. Let $K>0$ and $L\ge0$, and define
+\begin{gather*}
+ d=\frac{1-1/h}p,\qquad e=\frac{1-1/h}q,\qquad m=\frac{K(1-d-e)}{1+K},\\
+ d'=d+(1-u)m,\qquad z=e+\frac mK .
+\end{gather*}
+Since $p,q\ge3$ we have $d+e<2/3$, so $m>0$ and $z>e$. A short calculation gives
+\begin{equation}\label{eq:weighted:z}
+ z=\frac{1-d'+uKe}{1+uK},\qquad 1-d'-z=um>0 .
+\end{equation}
+Indeed, $K(1-d-e)=(1+K)m$ gives $1-d-e=m/K+m$, and therefore $1-d'-z=1-d-(1-u)m-e-m/K=um$. The first identity in \eqref{eq:weighted:z} follows from this and $z-e=m/K$. Hence $e<z<1-d'<1$. Put
+\[
+ c=1-\frac1p,\qquad f=1-\frac1q .
+\]
+Let $A,B,I_0,I_1$ be real functions on $[0,1]$ with $0\le A\le c$ and $0\le B\le f$, and put
+\[
+ D(x)=Lx(1-x)+xI_1(x)+(1-x)I_0(x).
+\]
+The conditions for a mixed row are the following. For all $x,t\in[0,1]$ and all $(r,s)\in V_{p-1,q-1}$,
+\begin{align}
+ (p-2)\,r\,t^{p-1}+gK\bigl(f-B(x)\bigr)s\,t^{q-1}&\ \ge\ Lt+I_1(x), \label{eq:weighted:mixa}\\
+ \bigl(c-A(x)\bigr)r\,t^{p-1}+gK(q-2)\,s\,t^{q-1}&\ \ge\ Lt+I_0(x). \label{eq:weighted:mixb}
+\end{align}
+For all $x\in[z,1]$ and all $(r,s)\in V_{p-1,q}$,
+\begin{equation}\label{eq:weighted:right}
+ D(x)+(1+uK)(x-z)x^{p-1}r+gK\,B(x)\,x^qs\ \ge\ TK(x-e).
+\end{equation}
+For all $x\in[0,z)$, with $y=1-x$, and all $(r,s)\in V_{p,q-1}$,
+\begin{equation}\label{eq:weighted:left}
+ D(x)+A(x)\,y^pr+g\Bigl(\frac1u+K\Bigr)(z-x)y^{q-1}s\ \ge\ \frac{T(y-d')}u .
+\end{equation}
+
+\begin{proposition}\label{prop:weighted}
+Let $\mathcal L$ be a finite list of valid inequalities that is closed under exchange of the colours, let $3\le p\le q$ and $g,T>0$, and assume \eqref{eq:weighted:hk}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If the condition \eqref{eq:weighted:ordinary} for an ordinary row holds, then $R_p+gB_q\ge T$ in every finite weighted model.
+\item If $h=k\ge2$ and the conditions \eqref{eq:weighted:mixa}--\eqref{eq:weighted:left} for a mixed row hold, then $R_p+gB_q\ge T$ in every finite weighted model.
+\item The inequality $R_p+gB_q\ge T$ holds in every finite weighted model for each of the $124$ rows $(p,q,g,T)$ described in Section~\ref{sec:weighted:induction}, and in particular for each row of Table~\ref{tab:weighted}. The same is true for $R_q+g^{-1}B_p\ge T/g$.
+\end{enumerate}
+\end{proposition}
+
+Parts (i) and (ii) are proved in Sections~\ref{sec:weighted:min} to~\ref{sec:weighted:mixedproof}. Part (iii) follows by induction over the rows. The starting inequalities and the order of the rows are given in Section~\ref{sec:weighted:induction}, and the verification of the conditions in Section~\ref{sec:weighted:verify}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$g$ & $(7,8)$ & $(8,9)$ & $(9,10)$\\
+ & $10^{11}\,T$ & $10^{15}\,T$ & $10^{20}\,T$\\
+\midrule
+$1$ & 7.6173 & 2.4092 & 1.5056\\
+$5/4$ & 9.5041 & 3.0109 & 1.8820\\
+$3/2$ & 11.384 & 3.6122 & 2.2583\\
+$2$ & 15.119 & 4.8139 & 3.0105\\
+$3$ & 21.857 & 7.1872 & 4.5123\\
+$5$ & 33.172 & 11.830 & 7.5050\\
+$10$ & 51.864 & 22.788 & 14.920\\
+$32$ & 86.944 & 64.211 & 46.580\\
+$128$ & 103.90 & 128.39 & 161.75\\
+\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$(p,q)$ & $g$ & $T$\\
+\midrule
+$(7,7)$ & $3$ & $2.3770\cdot10^{-8}$\\
+$(8,8)$ & $1$ & $2.5740\cdot10^{-12}$\\
+$(8,8)$ & $2$ & $3.0993\cdot10^{-12}$\\
+$(9,9)$ & $1$ & $6.6483\cdot10^{-17}$\\
+$(9,9)$ & $2$ & $7.9740\cdot10^{-17}$\\
+$(10,10)$ & $1$ & $3.2223\cdot10^{-22}$\\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{Rows $R_p+gB_q\ge T$ of Proposition~\ref{prop:weighted}. On the left the pair $(p,q)$ is given at the head of the column. The printed values of $T$ are rounded down. The exact values are integer multiples of $10^{-45}$ and are contained in the supplementary data file, together with the other rows. Section~\ref{sec:reversal} uses the rows on the left and those with $p=q$ and $g\ge2$.}
+\label{tab:weighted}
+\end{table}
+
+\begin{corollary}\label{cor:weighted:diagonal}
+We have $c_8\ge257/10^{14}$, $c_9\ge664/10^{19}$ and $c_{10}\ge322/10^{24}$.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:flags:transfer} to the rows $(8,8)$, $(9,9)$ and $(10,10)$ of Table~\ref{tab:weighted} with $g=1$.
+\end{proof}
+
+Section~\ref{sec:reversal} improves all three bounds. The next lemma passes from finite models to measurable functions, as required for Theorem~\ref{thm:finite}.
+
+\begin{lemma}\label{lem:weighted:limit}
+Let $t\ge2$ and suppose that $R_t+B_t\ge v$ in every finite weighted model. Then for every symmetric measurable $W\colon[0,1]^2\to[0,1]$ the sum of the homomorphism densities of $K_t$ in $W$ and in $1-W$ is at least $v$.
+\end{lemma}
+
+\begin{proof}
+Let $n\ge t$. Choose $n$ independent uniform points $\xi_1,\dots,\xi_n$ of $[0,1]$ and colour the pair $ij$ red with probability $W(\xi_i,\xi_j)$ and blue otherwise, independently over the pairs given the points. In this random colouring of $K_n$ a fixed $t$-set spans a monochromatic clique with probability equal to the sum $S$ of the two homomorphism densities. The expected proportion of monochromatic $t$-sets is therefore $S$. By Lemma~\ref{lem:flags:transfer} this proportion is always at least $v-\binom t2/n$. Let $n\to\infty$.
+\end{proof}
+
+\subsection{A minimizing weight}\label{sec:weighted:min}
+
+\begin{lemma}\label{lem:weighted:holder}
+In every finite weighted model $R_{j+1}\le R_j^{1+1/j}$ and $B_{j+1}\le B_j^{1+1/j}$ for all $j\ge2$.
+\end{lemma}
+
+\begin{proof}
+We first prove a general inequality. Let $F_1,\dots,F_n\ge0$ be bounded functions of finitely many independent random variables such that every variable occurs in at most $j$ of the functions. Then
+\begin{equation}\label{eq:weighted:holder}
+ \E\prod_{i=1}^nF_i\ \le\ \prod_{i=1}^n\bigl(\E F_i^{\,j}\bigr)^{1/j}.
+\end{equation}
+We use induction on the number of variables. Take the expectation over one variable $\omega$ first, with the others fixed. H\"older's inequality with exponent $j$, applied to the at most $j$ functions that depend on $\omega$ and padded with the constant function $1$, bounds the partial expectation of their product by the product of the numbers $(\E_\omega F_i^{\,j})^{1/j}$. We replace each of these $F_i$ by $(\E_\omega F_i^{\,j})^{1/j}$. The new functions do not depend on $\omega$, no other variable occurs in more functions than before, and the numbers $\E F_i^{\,j}$ have not changed. This proves \eqref{eq:weighted:holder}.
+
+Consider $j+1$ positions. As independent variables we take the $j+1$ labels and one uniform variable on $[0,1]$ for each pair of positions. The pair is red when this variable is below $W$ at the two labels. For each $j$-subset of the positions let $F_i$ be the indicator that it spans a red clique. A label occurs in $j$ of these $j+1$ functions and a pair variable in $j-1$ of them. The product of the $F_i$ is the indicator of a red $(j+1)$-clique, because every pair lies in some $j$-subset. By \eqref{eq:weighted:holder} we get $R_{j+1}\le(R_j^{1/j})^{j+1}$. The blue case is the same.
+\end{proof}
+
+\begin{lemma}\label{lem:weighted:stationary}
+Let $3\le p\le q$, $u=p/q$ and $g,T>0$, and assume \eqref{eq:weighted:hk}. Suppose that $R_p+gB_q<T$ in some finite weighted model. Then there is a finite weighted model in which all weights are positive, $M:=R_p+gB_q<T$, and
+\begin{equation}\label{eq:weighted:stationary}
+ uH_R(a)+gH_B(a)=M-(1-u)R_p\qquad\text{for every label }a .
+\end{equation}
+In this model
+\begin{equation}\label{eq:weighted:next}
+ R_{p+1}\le \frac{R_p}h,\qquad B_{q+1}\le\frac{B_q}k .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Keep $X$ and $W$ from the given model and regard $R_p+gB_q$ as a function of the weights. It is a polynomial, so it attains its minimum $M<T$ on the compact simplex of probability weights. We take a minimizing weight and delete the points of weight zero. This does not change $R_p$ and $B_q$, and the remaining weights still minimize on the smaller simplex.
+
+The partial derivative of $R_p+gB_q$ with respect to the weight of $a$ is $pH_R(a)+qgH_B(a)$. This holds because all $p$ (respectively $q$) positions play the same role, also when labels are repeated. Since all weights are positive, moving a small mass between two labels in either direction is allowed, so these derivatives are equal for all $a$. If there is only one label there is nothing to prove. Dividing by $q$, we see that $uH_R(a)+gH_B(a)$ does not depend on $a$. Its mean is $uR_p+gB_q=M-(1-u)R_p$.
+
+All terms are nonnegative and $u\le1$, so \eqref{eq:weighted:stationary} gives $uH_R(a)\le M<T$ and $gH_B(a)\le M<T$. With \eqref{eq:weighted:hk} we obtain $H_R(a)\le T/u\le h^{1-p}$ and $H_B(a)\le T/g\le k^{1-q}$. We condition on the label of one position of a red $(p+1)$-clique and apply Lemma~\ref{lem:weighted:holder} with $j=p-1$ in the red neighbourhood. This gives
+\[
+ R_{p+1}=\E\bigl[x^pR_p(N_R)\bigr]\le\E\bigl[x^pR_{p-1}(N_R)^{p/(p-1)}\bigr]=\E\bigl[H_R^{\,p/(p-1)}\bigr]\le\frac1h\,\E H_R=\frac{R_p}h .
+\]
+The blue inequality follows in the same way with $j=q-1$.
+\end{proof}
+
+\subsection{Proof for ordinary rows}\label{sec:weighted:ordinaryproof}
+Suppose that Proposition~\ref{prop:weighted}(i) fails for some model. We take the model of Lemma~\ref{lem:weighted:stationary}. Sample $p$ positions and one extra position. Let $\mathcal C$ be the event that the $p$ positions span a red clique, and let $J$ be the number of red pairs between the extra position and these $p$ positions. Conditioning on the label of the first position we get
+\[
+ \E[J\1_{\mathcal C}]=p\,\PP(\mathcal C,\ \text{the extra position is joined in red to the first})=p\,\E[xH_R],
+\]
+because the extra position is independent of the rest given that label. Conditioning on the label of the extra position we get $\PP(\mathcal C,J=0)=\E[y^pR_p(N_B)]$.
+
+If $J<p$, then $J/(p-1)+\1_{\{J=0\}}\le1$. If $J=p$, the left-hand side is $1+1/(p-1)$. The event $\mathcal C\cap\{J=p\}$ is a red $(p+1)$-clique. Together with \eqref{eq:weighted:next} this gives
+\[
+ \frac p{p-1}\E[xH_R]+\E[y^pR_p(N_B)]\ \le\ R_p+\frac{R_{p+1}}{p-1}\ \le\ \frac{p-1+1/h}{p-1}\,R_p .
+\]
+For $h=1$ we use $J/p+\1_{\{J=0\}}\le1$ instead. In both cases
+\[
+ R_p\ \ge\ \E\bigl[\alpha xH_R+\beta y^pR_p(N_B)\bigr],\qquad
+ B_q\ \ge\ \E\bigl[\alpha' yH_B+\beta' x^qB_q(N_R)\bigr],
+\]
+where the second inequality is the same statement for blue cliques. Since $xH_R=x^pR_{p-1}(N_R)$ and $yH_B=y^qB_{q-1}(N_B)$, we conclude
+\[
+ M\ \ge\ \E\bigl[\alpha x^pR_{p-1}(N_R)+g\beta'x^qB_q(N_R)\bigr]+\E\bigl[\beta y^pR_p(N_B)+g\alpha'y^qB_{q-1}(N_B)\bigr].
+\]
+For each label we apply \eqref{eq:weighted:vertex} to the model $N_R$ with $(a,b)=(p-1,q)$ and to the model $N_B$ with $(a,b)=(p,q-1)$. If one of the degrees is zero, the corresponding terms vanish and any vertex may be used. By \eqref{eq:weighted:ordinary} the sum of the two integrands is at least $T$ for every label. Hence $M\ge T$, a contradiction. This proves Proposition~\ref{prop:weighted}(i).
+
+\subsection{Proof for mixed rows}\label{sec:weighted:mixedproof}
+Suppose that Proposition~\ref{prop:weighted}(ii) fails for some model, and take the model of Lemma~\ref{lem:weighted:stationary} with $h=k\ge2$.
+
+\emph{A multiplier at the root.} For a label with red degree $x$ and $y=1-x$ put
+\[
+ H=\max\Bigl\{\frac{y-d'}u,\ K(x-e)\Bigr\},\qquad Q_R=uH-(y-d'),\qquad Q_B=H-K(x-e).
+\]
+Then $Q_R,Q_B\ge0$. The first function in the maximum decreases in $x$ and the second increases. By \eqref{eq:weighted:z} both are equal to $m$ at $x=z$. Hence $H\ge m>0$ everywhere, and
+\begin{equation}\label{eq:weighted:Q}
+\begin{aligned}
+ x\ge z:&\quad H=K(x-e),& Q_B&=0,& Q_R&=(1+uK)(x-z);\\
+ x\le z:&\quad H=(y-d')/u,& Q_R&=0,& Q_B&=(1/u+K)(z-x).
+\end{aligned}
+\end{equation}
+We multiply \eqref{eq:weighted:stationary} by $H$ and take expectations. This gives
+\[
+ M\,\E H=\E\bigl[uH\,H_R+gH\,H_B\bigr]+(1-u)R_p\,\E H .
+\]
+Here $uH=y-d'+Q_R$ and $H=K(x-e)+Q_B$. Moreover $(1-u)R_p\,\E H\ge(1-u)mR_p=\E[(1-u)m\,H_R]$, and $d'-(1-u)m=d$. Therefore
+\begin{equation}\label{eq:weighted:MH}
+ M\,\E H\ \ge\ \E\bigl[(y-d)H_R+gK(x-e)H_B+Q_RH_R+gQ_BH_B\bigr].
+\end{equation}
+
+\emph{Incidence counts.} Let $\mathcal C$ and $J$ be as in Section~\ref{sec:weighted:ordinaryproof}. Then $\E[yH_R]$ is the probability that $\mathcal C$ holds and the extra position is joined in blue to the first position, so $\E[yH_R]=\E[\1_{\mathcal C}(p-J)/p]$. For $J<p$ we split the weight as $(p-J)/p=1/p+(p-1-J)/p$. The parts $1/p$ add up to $(R_p-R_{p+1})/p\ge dR_p=\E[dH_R]$ by \eqref{eq:weighted:next}. From the remaining nonnegative parts we keep only those with $J=0$ and $J=1$. This gives
+\[
+ \E[(y-d)H_R]\ \ge\ c\,\PP(\mathcal C,J=0)+\frac{p-2}p\,\PP(\mathcal C,J=1).
+\]
+Let $\mathcal C'$ be the event that $q$ positions span a blue clique, and let $J'$ be the number of blue pairs between them and an extra position. In the same way, using $k=h$,
+\[
+ \E[(x-e)H_B]\ \ge\ f\,\PP(\mathcal C',J'=0)+\frac{q-2}q\,\PP(\mathcal C',J'=1).
+\]
+
+We write these probabilities as expectations over two independent labels $a,b$. Let
+\[
+ t=t_{ab}=\sum_v\mu(v)W_{av}(1-W_{bv}).
+\]
+If $t>0$, let $U=U_{ab}$ be the model with weights $\mu(v)W_{av}(1-W_{bv})/t$ and put
+\[
+ P=t^{p-1}R_{p-1}(U),\qquad S=t^{q-1}B_{q-1}(U).
+\]
+If $t=0$, put $P=S=0$. For the red clique we let $a$ be the label of one of its positions and $b$ the label of the extra position. The other $p-1$ positions must be joined to $a$ in red. In the event $J=0$ all pairs at the extra position are blue. In the event $J=1$ the unique red neighbour of the extra position is one of $p$ positions with equal probability, and we let $a$ be its label. For the blue clique we let $b$ be the label of one of its positions and $a$ the label of the extra position. This gives
+\begin{align*}
+ \PP(\mathcal C,J=0)&=\E[(1-W_{ab})P],&\PP(\mathcal C,J=1)&=p\,\E[W_{ab}P],\\
+ \PP(\mathcal C',J'=0)&=\E[W_{ab}S],&\PP(\mathcal C',J'=1)&=q\,\E[(1-W_{ab})S].
+\end{align*}
+The factors $p$ and $q$ cancel the denominators in the two bounds above. Hence
+\begin{multline}\label{eq:weighted:residual}
+ \E\bigl[(y-d)H_R+gK(x-e)H_B\bigr]\\
+ \ge\ \E\Bigl[W_{ab}\bigl((p-2)P+gKf\,S\bigr)+(1-W_{ab})\bigl(c\,P+gK(q-2)S\bigr)\Bigr].
+\end{multline}
+
+\emph{Shares that depend on the external endpoint.} In \eqref{eq:weighted:residual} we set aside the part $A(x_b)$ of the coefficient $c$ and the part $B(x_a)$ of the coefficient $f$. In both cases the argument is the degree of the extra position, which does not belong to the clique. We can therefore sum over the label in the clique with the extra position fixed. This gives the identity
+\[
+ \E\bigl[(1-W_{ab})A(x_b)P+gK\,W_{ab}B(x_a)S\bigr]
+ =\E\bigl[A(x)\,y^pR_p(N_B)+gK\,B(x)\,x^qB_q(N_R)\bigr].
+\]
+No independence between the degrees $x_a$ and $x_b$ and the edge $ab$ is assumed. What remains on the right of \eqref{eq:weighted:residual} is
+\[
+ \E\Bigl[W_{ab}\bigl((p-2)P+gK(f-B(x_a))S\bigr)+(1-W_{ab})\bigl((c-A(x_b))P+gK(q-2)S\bigr)\Bigr].
+\]
+Suppose that $t>0$. We apply \eqref{eq:weighted:vertex} to the model $U$ with the orders $(p-1,q-1)$. By \eqref{eq:weighted:mixa} at $x=x_a$ and \eqref{eq:weighted:mixb} at $x=x_b$, the first bracket is at least $Lt+I_1(x_a)$ and the second at least $Lt+I_0(x_b)$. If $t=0$ the same holds, since $p-1,q-1\ge2$ and the two conditions at $t=0$ say that $I_1\le0$ and $I_0\le0$. The slope $L$ is the same in both brackets. The expectation above is therefore at least
+\[
+ \E\bigl[Lt_{ab}+W_{ab}I_1(x_a)+(1-W_{ab})I_0(x_b)\bigr]=\E\bigl[Lxy+xI_1(x)+yI_0(x)\bigr]=\E D(x).
+\]
+Here we used $\E t_{ab}=\sum_v\mu(v)x_v(1-x_v)$, which follows by summing over $a$ and $b$ first.
+
+\emph{Conclusion.} Inserting these bounds in \eqref{eq:weighted:MH} we obtain
+\begin{equation}\label{eq:weighted:final}
+ M\,\E H\ \ge\ \E\bigl[D(x)+A(x)y^pR_p(N_B)+gK\,B(x)x^qB_q(N_R)+Q_RH_R+gQ_BH_B\bigr].
+\end{equation}
+We bound the integrand from below for each label. Let $x\ge z$. We drop the nonnegative term with $R_p(N_B)$. By \eqref{eq:weighted:Q} the rest is
+\[
+ D(x)+(1+uK)(x-z)x^{p-1}R_{p-1}(N_R)+gK\,B(x)x^qB_q(N_R),
+\]
+and \eqref{eq:weighted:vertex} for $N_R$ with the orders $(p-1,q)$ together with \eqref{eq:weighted:right} shows that it is at least $TK(x-e)=TH$. Let $x<z$. We drop the term with $B_q(N_R)$. The rest is
+\[
+ D(x)+A(x)y^pR_p(N_B)+g(1/u+K)(z-x)y^{q-1}B_{q-1}(N_B),
+\]
+and \eqref{eq:weighted:vertex} for $N_B$ with the orders $(p,q-1)$ together with \eqref{eq:weighted:left} shows that it is at least $T(y-d')/u=TH$. Hence $M\,\E H\ge T\,\E H$. Since $\E H\ge m>0$ we may divide, and $M\ge T$. This contradicts $M<T$ and proves Proposition~\ref{prop:weighted}(ii). \qed
+
+\subsection{Starting inequalities and order of the rows}\label{sec:weighted:induction}
+The induction starts with the list $\mathcal L_0$ that contains the following inequalities and the ones obtained by exchanging the colours. From Theorem~\ref{thm:flags} we take
+\begin{equation}\label{eq:weighted:seeds}
+\begin{gathered}
+ R_3+B_7\ge\frac{5868}{10^6},\qquad R_4+B_7\ge\frac{224}{10^6},\qquad R_5+B_7\ge\frac{1604}{10^8},\qquad R_5+2B_7\ge\frac{2620}{10^8},\\
+ R_6+B_6\ge\frac{331239}{10^{10}},\qquad R_6+\frac j2B_6\ge\frac{v_j}{10^7}\quad(3\le j\le8),\\
+ (v_3,\dots,v_8)=(349,361,371,379,386,389).
+\end{gathered}
+\end{equation}
+The bound for $R_5+2B_7$ is twice the row for $\lambda R_5+B_7$ with $\lambda=\frac12$. The bound for $R_5+B_7$ is weaker than the value $16235/10^9$ obtained on eight vertices, from which it follows. Table~\ref{tab:flags} also contains a smaller value obtained on seven vertices, which is not the one used here. The bounds for $R_6+\frac j2B_6$ follow from the rows for $\lambda R_6+B_6$ with $\lambda=j/2$ by exchanging the colours. The constants are rounded down for $3\le j\le7$, and for $j=8$ we use $389$ in place of $392$. The bound for $R_6+B_6$ is also rounded down. From Theorem~\ref{thm:seven}, which holds in every finite weighted model, we take
+\begin{equation}\label{eq:weighted:seven}
+ R_7+B_7\ge\frac{2150}{10^{11}} .
+\end{equation}
+This is less than what is proved there, but it is enough for the rows of this section. Finally we use the elementary inequalities
+\begin{equation}\label{eq:weighted:elementary}
+ \binom j2R_2+B_j\ge1\quad(3\le j\le10),\qquad R_3+B_3\ge\frac14 .
+\end{equation}
+The first is the union bound, since $j$ positions that do not span a blue clique contain a red pair. For the second, a triangle that is not monochromatic has exactly two positions at which the two colours are different. The expected number of such positions is $3\,\E[2x(1-x)]\le3/2$, so a triangle is not monochromatic with probability at most $3/4$. This last inequality is included in the programs, but the rows can be proved without it.
+
+The $124$ rows are ordered by $q$, then by $p$, and then by $g$. Table~\ref{tab:weighted:order} lists them. Let $\mathcal L_n$ be the list obtained from $\mathcal L_0$ by adding the first $n$ rows and the inequalities obtained from them by exchanging the colours, which are the quadruples $(q,p,1/g,T/g)$. The conditions for row $n$ are checked with the sets $V_{a,b}(\mathcal L_{n-1})$. By Proposition~\ref{prop:weighted}(i) or (ii), row $n$ is then valid if all inequalities in $\mathcal L_{n-1}$ are valid. The list $\mathcal L_0$ is valid by the results quoted above, whose proofs do not use this section. Induction on $n$ shows that all rows are valid. No row uses itself or a later row. The argument for a row applies the inequalities in $\mathcal L_{n-1}$ to reweighted models. This is legitimate because they have already been proved for every finite weighted model, and it is the reason why we always prove them in this generality.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lllr@{}}
+\toprule
+$(p,q)$, in this order & kind & values of $g$, in this order & rows\\
+\midrule
+$(6,7)$ & ordinary & $\frac14,\frac12,1,\frac32,\frac95,2,\frac52,3,4,6$ & 10\\
+$(7,7)$ & mixed & $2,3,4,6,10$ & 5\\
+\midrule
+$(3,8)$ & ordinary & $1,2,8$ & 3\\
+$(4,8),(5,8)$ & ordinary & $1,2,8,32,128$ & 10\\
+$(6,8)$ & mixed & $1,3,8,32,128$ & 5\\
+$(7,8)$ & mixed & $1,\frac54,\frac32,2,3,5,10,32,128$ & 9\\
+$(8,8)$ & mixed & $1,2,3,5,10,24$ & 6\\
+\midrule
+$(3,9)$ & ordinary & $1,2,8$ & 3\\
+$(4,9),(5,9)$ & ordinary & $1,2,8,32,128$ & 10\\
+$(6,9),(7,9)$ & mixed & $1,3,8,32,128$ & 10\\
+$(8,9)$ & mixed & $1,\frac54,\frac32,2,3,5,10,32,128$ & 9\\
+$(9,9)$ & mixed & $1,2,3,5,10,24$ & 6\\
+\midrule
+$(3,10)$ & ordinary & $1,2,8$ & 3\\
+$(4,10),(5,10)$ & ordinary & $1,2,8,32,128$ & 10\\
+$(6,10),(7,10),(8,10)$ & mixed & $1,3,8,32,128$ & 15\\
+$(9,10)$ & mixed & $1,\frac54,\frac32,2,3,5,10,32,128$ & 9\\
+$(10,10)$ & mixed & $1$ & 1\\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{The order of the $124$ rows. There are $49$ ordinary and $75$ mixed rows. If a line contains several pairs $(p,q)$, all values of $g$ are treated for the first pair, then for the second, and so on.}
+\label{tab:weighted:order}
+\end{table}
+
+\emph{Data.} The supplementary data file contains one list of integers for each row, in the order of Table~\ref{tab:weighted:order}. An ordinary row is the list $[p,q,100g,10^{45}T,h,k]$. A mixed row is the list
+\[
+ [p,q,100g,10^{45}T,h,10^{12}K,10^{45}L,\text{left table},\text{right table}].
+\]
+The left table refers to the variable $y$ on $[1-z,1]$ and has entries $[n,10^{12}A,10^{45}I_0]$. The right table refers to the variable $x$ on $[z,1]$ and has entries $[n,10^{12}B,10^{45}I_1]$. The integers $n$ in each table satisfy $0\le n_1\le n_2\le\cdots$ and the last one is $5000$. An entry describes the closed interval from the end of the preceding interval, or from the left end of the range for the first entry, to the point that divides the range in the ratio $n:(5000-n)$. The two tables thus cover $[1-z,1]$ and $[z,1]$.
+
+These tables define the functions in the conditions for a mixed row. For $x\ge z$ the pair $(B(x),I_1(x))$ is taken from an entry of the right table whose interval contains $x$, and $(A(x),I_0(x))$ is the first entry of the left table. For $x<z$ the pair $(A(x),I_0(x))$ is taken from an entry of the left table whose interval contains $y=1-x$, and $(B(x),I_1(x))$ is the first entry of the right table. A first entry with $n=0$ describes an interval of length zero and only supplies these constant values. Each label thus has one pair of each kind. Conditions \eqref{eq:weighted:mixa} and \eqref{eq:weighted:mixb} are checked for every entry of the tables, and so they hold for all labels $a$ and $b$, whatever their degrees are.
+
+\subsection{Polynomial inequalities on intervals}\label{sec:weighted:verify}
+For each row we have to check the following finite list of conditions.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The numerical conditions $3\le p\le q\le10$, $g,T>0$, the inequalities \eqref{eq:weighted:hk} with $h,k\ge1$, and for mixed rows $h=k\ge2$, $K>0$, $L\ge0$, together with $0\le A\le1-1/p$, $0\le B\le1-1/q$ and the order of the integers $n$ in every table.
+\item The sets $V_{a,b}$, which are computed exactly from the inequalities in $\mathcal L_{n-1}$ as intersections of lines in the plane.
+\item For an ordinary row, the polynomial inequality \eqref{eq:weighted:ordinary} in $x$ on $[0,1]$ for every pair of vertices. For a mixed row, the inequalities \eqref{eq:weighted:mixa} and \eqref{eq:weighted:mixb} in $t$ on $[0,1]$ for every entry and every vertex, and the inequalities \eqref{eq:weighted:right} and \eqref{eq:weighted:left} on the interval of each entry of positive length, for every vertex.
+\end{enumerate}
+In (3) all functions $A,B,I_0,I_1$ are constant on the interval considered. Each condition says that a polynomial in one variable with rational coefficients, of degree at most $10$, is nonnegative on an interval with rational endpoints. We use three ways to prove such a statement. All of them are carried out with integers or rational numbers.
+
+\emph{Bernstein form.} An affine substitution transforms the interval to $[0,1]$. A polynomial $Q(v)=\sum_{i=0}^nq_iv^i$ can be written as
+\[
+ Q(v)=\sum_{i=0}^nb_i\binom niv^i(1-v)^{n-i},\qquad b_i=\sum_{l=0}^i\frac{\binom il}{\binom nl}\,q_l .
+\]
+If all $b_i$ are nonnegative, then $Q\ge0$ on $[0,1]$. If some $b_i$ is negative, we divide the interval into two halves. The coefficients for the halves are obtained by repeated averaging. Put $b_i^{(0)}=b_i$ and $b_i^{(l+1)}=(b_i^{(l)}+b_{i+1}^{(l)})/2$ for $0\le i<n-l$. Then the polynomials $Q(v/2)$ and $Q((1+v)/2)$ have the Bernstein coefficients
+\[
+ b_0^{(0)},b_0^{(1)},\dots,b_0^{(n)}\qquad\text{and}\qquad b_0^{(n)},b_1^{(n-1)},\dots,b_n^{(0)} .
+\]
+The test is applied to both halves again, up to a fixed depth. If this depth is exceeded, the row is rejected. Acceptance is a proof, since each accepted interval has nonnegative coefficients and the accepted intervals cover $[0,1]$. After multiplication by a common denominator and by powers of two, only integers occur.
+
+\emph{Tangents and chords.} Every polynomial in (3) is the sum of a function that is convex on the interval considered and a concave term $L\,\theta(1-\theta)$, where $\theta$ is the variable. The concave term is present only in \eqref{eq:weighted:right} and \eqref{eq:weighted:left}. In \eqref{eq:weighted:ordinary}, \eqref{eq:weighted:mixa} and \eqref{eq:weighted:mixb} the convexity is clear, since we have sums of powers of $x$, $1-x$ or $t$ with nonnegative coefficients and an affine function. In \eqref{eq:weighted:right} and \eqref{eq:weighted:left} there is in addition a nonnegative multiple of $(\theta-\theta_0)\theta^l$ on a part of the range $\theta\ge\theta_0\ge0$. The expansion of this function in powers of $\theta-\theta_0$ has nonnegative coefficients, so it is convex there. The convex part lies above its tangent at the midpoint of the interval, and the concave part lies above its chord. The sum of the tangent and the chord is affine. If it is nonnegative at both endpoints, the inequality holds on the interval. Otherwise the interval is bisected.
+
+One program for this section computes the sets $V_{a,b}$ by testing all intersections of pairs of lines and uses the Bernstein form. The second program constructs the lower boundary of each region, the graph of a maximum of affine functions, by adding the lines in the order of their slopes, and uses tangents and chords. Both programs accept all $124$ rows in the order of Table~\ref{tab:weighted:order} and add each row to the list only after it has been accepted. This completes the proof of Proposition~\ref{prop:weighted}(iii).

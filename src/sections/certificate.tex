@@ -1,0 +1,234 @@
+\section{Exact verification of the profile}\label{sec:certificate}
+
+This section describes the functions $g,r$ and the menus used in the proof of Theorem~\ref{thm:asym}. It then reduces the conditions on them, which are inequalities on real intervals, to finitely many inequalities between rational numbers. The tables were found by numerical search. The search plays no role in the proof, because the inequalities below are checked for the tables as they stand.
+
+\subsection{The data and the statement}\label{sec:cert:data}
+
+The data are a list of integers, distributed with the paper (Section~\ref{sec:repro}). After division by $10^{12}$ they give
+\begin{itemize}
+\item $1{,}267$ knots $(X_i,H_i)$, $0\le i\le1266$, with $0=X_0<X_1<\dots<X_{1266}=1$,
+\item the number $g(0)>0$, and
+\item $1{,}266$ numbers $q_i\ge0$, $0\le i\le1265$, one for each interval between adjacent knots.
+\end{itemize}
+Let $h$ be the continuous function on $[0,1]$ that is linear on each $[X_i,X_{i+1}]$ and has $h(X_i)=H_i$. Let $q$ be equal to $q_i$ on $(X_i,X_{i+1})$. The functions $g$ and $r$ are defined by
+\begin{equation}\label{eq:cert:profile}
+ g'=h,\qquad r'(x)=xh(x)+q(x)\ \text{ off the knots},\qquad r(1)=g(1),
+\end{equation}
+with the given value $g(0)$, and with $r$ continuous. We put $a=2g-xh$. Thus $g$ is continuously differentiable and piecewise quadratic, and $r$ is piecewise cubic. At an interior knot $r'$ and $q$ have two one-sided values.
+
+The knots $X_{550}=\frac3{10}$ and $X_{1025}=\frac{169}{200}$ bound the range in which the counting argument of Section~\ref{sec:tree} is used. This range is divided into the $475$ cells $[X_i,X_{i+1}]$ with $550\le i\le1024$. The data for cell $i$, in units of $10^{-10}$ except for the indices, are
+\begin{itemize}
+\item two numbers $P$ and $w$,
+\item a blue menu of $61$ rows $(b,L,v,U)$,
+\item a red menu of $80$ rows $(b,L,v,U)$, and
+\item a list of indices $\alpha_0,\dots,\alpha_i$ of rows of the red menu.
+\end{itemize}
+The two menus of a cell use the same $P$ and $w$. The entries $L$ of each blue menu are nondecreasing. The entries $b$ of each red menu are strictly increasing. These two facts are used below and are part of the check. In the notation of Section~\ref{sec:tree} the menu of the cell is the union of the blue and the red menu. By the convex hull of a cell we mean the convex hull of the pairs $(b,L)$ from the rows of both menus.
+
+\begin{proposition}\label{prop:certificate}
+The functions $g,h,r,a$ and the menus just described have the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The numbers $g(1)$ and $r(1)$ are equal to $\gamma=763770671970521854168069/10^{24}$, and $\gamma<\log2.146355$. Moreover $h(1)>\log2$, and $g,h,r,a$ are positive on $[0,1]$.
+\item On $[0,1]$ we have $r'(x)\ge xh(x)$ and $2r(x)-xr'(x)\ge xa(x)$, for both one-sided derivatives at the knots.
+\item For $x\in[0,\frac3{10}]\cup[\frac{169}{200},1]$ we have $e^{-a(x)}+e^{-h(x)}\le1$.
+\item In every cell $w>0$, and $0<P\le1-e^{-a(x)}$ for all $x$ in the cell. Every row of the two menus satisfies $b,L>0$, $0<v,U<1$ and the strict inequalities \eqref{eq:A}.
+\item For every $x$ in a cell there is a continuous piecewise linear blue schedule on $[0,x]$, with values in the convex hull of the cell, that satisfies \eqref{eq:B}.
+\item For every $x$ in a cell and every $T\in(0,x]$ there is a continuous red schedule on $[0,T]$, with values in the convex hull of the cell, that satisfies \eqref{eq:tree:CK} and \eqref{eq:R} with some constants $C_T,K_T>0$.
+\item The total variation of both coordinates of all these schedules, and the constants $C_T,K_T$, are bounded by one number that does not depend on the cell, on $x$ or on $T$.
+\end{enumerate}
+\end{proposition}
+
+At a common endpoint of two cells, or of a cell and one of the outer ranges, either rule may be used. The rest of the section proves the proposition. Statements that a particular finite list of rational inequalities holds are the computational part of the proof.
+
+\subsection{Conditions on the profile}\label{sec:cert:scalar}
+
+The values $g(X_i)$ are rational and follow from the trapezoidal rule, which is exact for a piecewise linear $h$. Likewise
+\[
+ \int_{X_i}^{X_{i+1}}xh(x)\dd x=\frac{X_{i+1}-X_i}6\bigl((2X_i+X_{i+1})H_i+(X_i+2X_{i+1})H_{i+1}\bigr),
+\]
+so the values $r(X_i)$ are rational. Exact summation gives $g(1)=\gamma$, and $r(1)=g(1)$ by definition. The inequalities $\gamma<\log2.146355$ and $e^{-h(1)}<\frac12$ are checked with the enclosures of Section~\ref{sec:cert:enclosures}.
+
+The function $h$ is positive because all $H_i$ are positive. Hence $g$ is increasing, and it is positive because $g(0)>0$. Exact summation also gives $r(0)>0$. Since $r'=xh+q\ge0$ off the knots, the function $r$ is positive and nondecreasing. On an interval between adjacent knots we have
+\[
+ a'=2h-h-xh'=h-xh',
+\]
+and this is constant because $h$ is linear there. So $a$ is affine on each such interval, and its positivity follows from its positivity at the knots. This proves (i).
+
+The first inequality of (ii) is $q\ge0$. For the second we insert \eqref{eq:cert:profile} and $a=2g-xh$ and obtain
+\begin{equation}\label{eq:cert:second}
+ 2r-xr'-xa=2r-2xg-xq .
+\end{equation}
+On an open interval between adjacent knots the derivative of the right side is $2(xh+q)-2g-2xh-q=q-2g$. It is decreasing because $h>0$. Hence the right side of \eqref{eq:cert:second} is concave on the interval, and it is nonnegative there as soon as its limits at the two ends are nonnegative. At each interior knot this gives two tests, one with each adjacent value of $q$. At $x=1$ the expression is $0$, because $r(1)=g(1)$ and the last $q_i$ is $0$. This proves (ii).
+
+Since $a$ and $h$ are affine on each interval between adjacent knots, the function $e^{-a}+e^{-h}$ is convex there. So (iii) follows from the inequality at the knots in $[0,\frac3{10}]$ and in $[\frac{169}{200},1]$, including the ends of both ranges. In the same way $P\le1-e^{-a(x)}$ holds in a cell if it holds at the end where $a$ is smaller.
+
+The two inequalities \eqref{eq:A} for a row involve only the numbers $P,w,b,L,v,U$ and logarithms of positive rational numbers. There are $475\cdot(61+80)=66{,}975$ rows, and each row is checked directly with the enclosures of Section~\ref{sec:cert:enclosures}. This proves (iv). By Lemma~\ref{lem:tradeoff} every point of the convex hull of a cell is then an admissible pair of costs for the fixed numbers $P,w$ of the cell.
+
+\subsection{Two quadratic bounds}
+
+The remaining conditions contain $g$ at varying points. The next lemma replaces $g$ by simpler functions. It uses that $h$ has slope at most $1$ on each interval between adjacent knots in $[0,\frac{169}{200}]$, that is $H_{i+1}-H_i\le X_{i+1}-X_i$ for $0\le i\le1024$. This is again a finite check.
+
+\begin{lemma}\label{lem:cert:quad}
+Let $0\le l<\rho\le\frac{169}{200}$, and let $c$ be the affine function with $c(l)=g(l)$ and $c(\rho)=g(\rho)$. Then
+\begin{equation}\label{eq:cert:chord}
+ g(x)\ge c(x)-\frac{(\rho-l)^2}8\qquad(l\le x\le\rho).
+\end{equation}
+For all $y,z\in[0,\frac{169}{200}]$ we have
+\begin{equation}\label{eq:cert:tangent}
+ g(y)\le g(z)+h(z)(y-z)+\frac{(y-z)^2}2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function $h$ is continuous and has slope at most $1$ on every piece, so $h(y)-y$ is nonincreasing on $[0,\frac{169}{200}]$. It is the derivative of $G(y)=g(y)-y^2/2$. Therefore $G$ is concave on this interval, also across knots. A concave function lies above its chord. The chord of $y^2/2$ on $[l,\rho]$ exceeds $x^2/2$ at $x$ by $(x-l)(\rho-x)/2\le(\rho-l)^2/8$. This gives \eqref{eq:cert:chord}. A concave function lies below its tangent, so $G(y)\le G(z)+(h(z)-z)(y-z)$. Adding $y^2/2=z^2/2+z(y-z)+(y-z)^2/2$ gives \eqref{eq:cert:tangent}.
+\end{proof}
+
+For cell $i$ we write $d=X_{i+1}-X_i$, and
+\begin{equation}\label{eq:cert:lower}
+ \underline g(x)=c(x)-\frac{d^2}8,
+\end{equation}
+where $c$ is the affine function that agrees with $g$ at $X_i$ and $X_{i+1}$. By \eqref{eq:cert:chord} we have $\underline g\le g$ on the cell.
+
+\subsection{The blue schedule}
+
+Fix a cell $[X_i,X_{i+1}]$. Let $(b_j,L_j)$, $0\le j\le60$, be the first two entries of the rows of its blue menu. Let $b(u),L(u)$, $0\le u\le1$, be the continuous functions that take the values $b_j,L_j$ at $u=j/60$ and are linear in between. For $x$ in the cell the blue schedule is
+\[
+ b_B(t)=b(t/x),\qquad L_B(t)=L(t/x)\qquad(0\le t\le x).
+\]
+Its values lie in the convex hull of the cell. Its total variation is that of $(b(u),L(u))$ and does not depend on $x$. Put $\Lambda(u)=\int_0^uL(s)\dd s$. The substitution $v=xs$ gives $\int_0^tL_B(v)\dd v=x\Lambda(t/x)$. With $t=xu$ the expression under the maximum in \eqref{eq:B} is therefore
+\begin{equation}\label{eq:cert:blue}
+ \psi_s(x,u)=\frac{x\Lambda(u)-g(x)+g(x(1-u))}w+s\,b(u),
+\end{equation}
+and \eqref{eq:B} says that $\int_0^1\max_{0\le u\le1}\psi_s(x,u)\dd s\le g(x)$.
+
+Consider one panel, that is a rectangle $[X_i,X_{i+1}]\times[\frac j{60},\frac{j+1}{60}]$ with $0\le j\le59$. Let $z$ be the product of the midpoint of the cell and $1-\frac{2j+1}{120}$. In \eqref{eq:cert:blue} we replace $g(x)$ by $\underline g(x)$, and we replace $g(y)$ at $y=x(1-u)$ by the right side of \eqref{eq:cert:tangent}. All points $y,z$ which occur lie in $[0,\frac{169}{200}]$, so Lemma~\ref{lem:cert:quad} applies. The result is a function $\overline\psi_s\ge\psi_s$ on the panel.
+
+For fixed $u$ the function $\overline\psi_s$ is convex in $x$: the term $(y-z)^2/2$ is convex, and all other terms are affine. For fixed $x$ it is convex in $u$. Here $\Lambda$ is convex because the $L_j$ are nondecreasing, $(y-z)^2/2$ is convex, and the other terms are affine on the panel. A function that is convex in each variable separately is bounded on a rectangle by the bilinear interpolation of its four corner values. To see this, interpolate first in $u$ and then in $x$. For $e\in\{X_i,X_{i+1}\}$ let $M_e(s)$ be the maximum of $\overline\psi_s$ over all corners with $x=e$ of all $60$ panels. These are $120$ corners, since an interior value $u=j/60$ belongs to two panels with different $z$. If $x=(1-\theta)X_i+\theta X_{i+1}$ with $0\le\theta\le1$, then
+\[
+ \max_{0\le u\le1}\psi_s(x,u)\le(1-\theta)M_{X_i}(s)+\theta M_{X_{i+1}}(s).
+\]
+We integrate over $s$. The computation shows that
+\begin{equation}\label{eq:cert:blueend}
+ \int_0^1M_e(s)\dd s\le\underline g(e)\qquad\text{for }e=X_i\text{ and }e=X_{i+1}.
+\end{equation}
+Since $\underline g$ is affine, the integral of the maximum is at most $(1-\theta)\underline g(X_i)+\theta\underline g(X_{i+1})=\underline g(x)\le g(x)$. This proves (v).
+
+The function $M_e$ is a maximum of $120$ affine functions of $s$ with rational coefficients. One program rounds the constant terms up to multiples of $10^{-10}$ and applies the trapezoidal rule with $80$ equal steps. This gives an upper bound for the integral, because $M_e$ is convex. The other program finds the pieces of $M_e$ exactly and integrates them exactly. In both cases \eqref{eq:cert:blueend} becomes $2\cdot475$ inequalities between rational numbers.
+
+\subsection{Red schedules indexed by the final time}
+
+Fix a cell again. Let $(b_j,L_j)$, $0\le j\le n=79$, now be the first two entries of the rows of its red menu, with $0<b_0<\dots<b_n$. Let $L_*$ be the function on $[b_0,\infty)$ that takes the value $L_j$ at $b_j$, is linear between adjacent $b_j$, and equals $L_n$ on $[b_n,\infty)$. For an index $\alpha$ and a final time $T>0$ the red schedule is
+\begin{equation}\label{eq:cert:redsched}
+ b_T(t)=\min\Bigl\{b_n,\frac{b_\alpha}{1-t/T}\Bigr\},\qquad L_T(t)=L_*(b_T(t))\qquad(0\le t<T),
+\end{equation}
+continued to $t=T$ by $b_T(T)=b_n$ and $L_T(T)=L_n$. It is continuous. It runs once, in order, through a part of the polygonal path with vertices $(b_j,L_j)$. So its values lie in the convex hull of the cell, and its total variation is at most that of the whole path, for every $T$.
+
+We verify \eqref{eq:tree:CK} and \eqref{eq:R} with $C_T=b_\alpha$ and $K_T=K_\alpha$, where
+\begin{equation}\label{eq:cert:K}
+ K_\alpha=\int_0^1uL_*(b_\alpha/u)\dd u .
+\end{equation}
+Both are positive, because all entries $b_j$ and $L_j$ are positive. By \eqref{eq:cert:redsched} we have $(T-t)b_T(t)\le Tb_\alpha$. Since $L_*$ is constant on $[b_n,\infty)$ we have $L_T(t)=L_*(b_\alpha/(1-t/T))$, and the substitution $u=1-t/T$ gives
+\[
+ \int_0^T(T-t)L_T(t)\dd t=T^2K_\alpha .
+\]
+This proves \eqref{eq:tree:CK}. There are finitely many cells, and each has finitely many numbers $b_\alpha,K_\alpha$. Together with the bounds for the variation of the blue and the red schedules this proves (vii). Since each cell has a fixed $w>0$, the variation of $L/w$, which is used in Section~\ref{sec:tree}, is bounded uniformly as well.
+
+The numbers $K_\alpha$ are rational. Clearly $K_n=L_n/2$. For $\alpha<n$ put $\zeta=b_\alpha/b_{\alpha+1}$. For $\zeta\le u\le1$ the number $b_\alpha/u$ lies in $[b_\alpha,b_{\alpha+1}]$, where $L_*$ is affine. Hence $uL_*(b_\alpha/u)$ is an affine function of $u$ on $[\zeta,1]$, with end values $\zeta L_{\alpha+1}$ and $L_\alpha$. On $[0,\zeta]$ we substitute $u=\zeta u'$. This gives
+\begin{equation}\label{eq:cert:Krec}
+ K_\alpha=\frac{(1-\zeta)(L_\alpha+\zeta L_{\alpha+1})}2+\zeta^2K_{\alpha+1}.
+\end{equation}
+In the programs $K_\alpha$ is replaced by an upper bound, which only strengthens the inequality to be tested. One program uses \eqref{eq:cert:Krec} and rounds each result up to a multiple of $10^{-10}$. This is safe because the right side increases with $K_{\alpha+1}$. The other program computes $K_\alpha=b_\alpha^2\int_0^{1/b_\alpha}\sigma L_*(1/\sigma)\dd\sigma$, whose integrand is piecewise affine, and rounds up to a multiple of $10^{-16}$.
+
+\subsection{All final times}
+
+Let $x$ be in cell $i$, let $0<T\le x$ and put $y=x-T$. Then $0\le y<x$. With these constants \eqref{eq:R} becomes
+\begin{equation}\label{eq:cert:red}
+ \int_y^x\Bigl\{q(v)+\Bigl(1+\frac1w\Bigr)(g(x)-g(v))\Bigr\}\dd v\ \ge\ b_\alpha(x-y)+\frac{K_\alpha(x-y)^2}w .
+\end{equation}
+The index $\alpha$ may depend on $y$. For $X_j\le y\le X_{j+1}$, $0\le j\le i$, we use $\alpha=\alpha_j$. At a common endpoint both choices are tested, so either may be used.
+
+We bound the left side of \eqref{eq:cert:red} from below. The integral of $q$ is kept exactly. For $v\in[X_f,X_{f+1}]$ with $f<i$ we use
+\begin{equation}\label{eq:cert:oldstrip}
+ g(x)-g(v)\ge\underline g(x)-g(X_{f+1}),
+\end{equation}
+which holds because $\underline g\le g$ on the cell and $g$ is increasing. The right side may be negative, and the inequality is still valid. For $v\in[X_i,x]$ we use $g(x)-g(v)\ge0$.
+
+\emph{The case $j<i$.} The lower bound for the left side of \eqref{eq:cert:red} is
+\[
+ \int_y^xq(v)\dd v+\Bigl(1+\frac1w\Bigr)\Bigl\{(X_{j+1}-y)\bigl(\underline g(x)-g(X_{j+1})\bigr)+\sum_{f=j+1}^{i-1}(X_{f+1}-X_f)\bigl(\underline g(x)-g(X_{f+1})\bigr)\Bigr\}.
+\]
+Since $q$ is constant on $(X_j,X_{j+1})$ and on $(X_i,X_{i+1})$, and $\underline g$ is affine, this expression is affine in $x$ for fixed $y$, and affine in $y$ for fixed $x$, on the rectangle $[X_i,X_{i+1}]\times[X_j,X_{j+1}]$. We subtract the right side of \eqref{eq:cert:red}. Since $K_{\alpha_j}/w>0$, the difference is concave in each variable separately. Such a function is bounded below on a rectangle by the bilinear interpolation of its corner values. So it is nonnegative if it is nonnegative at the four corners.
+
+\emph{The case $j=i$.} Now $0<T\le x-X_i\le d$. The difference is at least
+\[
+ (q_i-b_{\alpha_i})T-\frac{K_{\alpha_i}T^2}w .
+\]
+This is concave in $T$ and vanishes at $T=0$. If it is nonnegative at $T=d$, then it is nonnegative for all $T\in[0,d]$. In this way one test covers all final times with $x-T\ge X_i$, however short.
+
+Cell $i$ therefore needs $4i+1$ inequalities between rational numbers. Their total number is
+\[
+ \sum_{i=550}^{1024}(4i+1)=1{,}495{,}775 .
+\]
+In $475$ of them $x=y=X_i$, and both sides are $0$. The computation shows that all of them hold. This proves (vi).
+
+\subsection{Enclosures of exponentials and logarithms}\label{sec:cert:enclosures}
+
+Exponentials occur only in the form of an upper bound for $e^{-z}$ with a rational $z>0$. The reciprocal of a partial sum of the Taylor series of $e^z$ is such a bound. One program uses the partial sum of degree $48$. The other uses the reciprocal of the fourth power of the partial sum of degree $23$ of $e^{z/4}$. It tests the bound $P\le1-e^{-a}$ in the equivalent form $\log\frac1{1-P}\le a$, with an upper bound for the logarithm.
+
+For logarithms both programs use the series
+\begin{equation}\label{eq:cert:atanh}
+ \log p=2\sum_{j\ge0}\frac{v^{2j+1}}{2j+1},\qquad v=\frac{p-1}{p+1},\qquad p\ge1,
+\end{equation}
+whose terms are nonnegative. A partial sum is a lower bound for $\log p$. The first program applies this to $p=2.146355$ with $15$ terms and exact rational arithmetic, and compares the result with $\gamma$.
+
+In \eqref{eq:A} the logarithms are arranged so that each has a nonnegative coefficient on the side that has to be bounded above. So upper bounds for logarithms suffice. They are computed with integers as follows.
+
+\emph{First program.} Put $M=10^{20}$ and write the argument as $2^np$ with an integer $n$ and $1\le p<2$. The series \eqref{eq:cert:atanh} is evaluated for $p$ and for $2$, so that $0\le v\le\frac13$. The number $v$, each odd power $v^{2j+1}$ and each quotient by $2j+1$ are stored as integer multiples of $1/M$, rounded down. The error of $v$ is below $1/M$. If a stored power is too small by $\epsilon/M$, then the next one is too small by at most $(\epsilon/9+\frac23+1)/M$, where $\frac23$ bounds the effect of the error of $v$ and $1$ that of rounding. The error of the first power is below $1/M$, so all of them are at most $2/M$. Together with the rounding of the quotient, and with the factor $2$, each term loses at most $6/M$. The first $19$ terms lose at most $114/M$. The omitted tail is at most
+\[
+ \frac{2\cdot3^{-39}}{39(1-\frac19)}<\frac{200}M .
+\]
+So the stored value of each of the two series is below the true value by at most $314/M$. Adding $1000(1+\abs n)/M$ to the computed value of $\log p+n\log2$ gives an upper bound for either sign of $n$.
+
+\emph{Second program.} Put $M'=2^{82}$. An argument below $1$ is first replaced by its reciprocal. The argument $u\ge1$ is rounded down to a multiple of $1/M'$, and then four successive square roots are taken, each rounded down to a multiple of $1/M'$. The first rounding makes an error below $1/M'$, and the square root has derivative at most $\frac12$ on $[1,\infty)$. So the error after each step is at most half of the previous error plus $1/M'$, and hence at most $2/M'$. The result $p$ approximates $u^{1/16}$. The map $p\mapsto(p-1)/(p+1)$ has derivative at most $\frac12$ for $p\ge1$, so after rounding down the error of $v$ is at most $2/M'$. The program checks that the stored $v$ is at most $\frac14$. By \eqref{eq:cert:atanh},
+\[
+ \log u=32\sum_{j\ge0}\frac{v^{2j+1}}{2j+1}
+\]
+for the exact $v$. The right side has derivative $32/(1-v^2)<40$ in $v$ on the relevant range, so the error of $v$ costs at most $80/M'$. Rounding in the first $15$ terms costs at most $32\cdot15\cdot3/M'$, by the argument used for the first program. The omitted tail is at most
+\[
+ \frac{32\cdot4^{-31}}{31(1-\frac1{16})}<3\cdot10^{-19}.
+\]
+The total error is less than $10^{-14}$. The computed sum is a lower bound for $\log u$, and the sum plus $10^{-14}$ is an upper bound. If the argument was replaced by its reciprocal, then the negative of the lower bound is an upper bound for its logarithm. For the final comparison this program bounds $\log(1/2.146355)$ from above.
+
+All other operations are exact operations with integers and rational numbers. With the finite lists of inequalities named above this completes the proof of Proposition~\ref{prop:certificate}. \qed
+
+\subsection{Size of the margins}
+
+Each of the two programs checks all inequalities listed above. They share the data but no code. The proof does not use the size of the margins. Table~\ref{tab:cert} records them for the main tests, because some are small. It omits the conditions on signs, domains and order that can be read off from the data. The values were computed by a third implementation, also in exact arithmetic with outward rounding of exponentials and logarithms, and they are rounded down.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrl@{}}
+\toprule
+inequality & number of tests & least margin\\
+\midrule
+$\gamma<\log2.146355$ & $1$ & $3.82\cdot10^{-7}$\\
+$h(1)>\log2$ & $1$ & $6.68\cdot10^{-2}$\\
+$h>0$ at the knots & $1{,}267$ & $3.83\cdot10^{-1}$\\
+$a>0$ at the knots & $1{,}267$ & $1.83\cdot10^{-6}$, at $x=0$\\
+$r(0)>0$ & $1$ & $4.44\cdot10^{-2}$\\
+$2r-2xg-xq\ge0$, one-sided at the knots & $2{,}532$ & $0$, at $x=1$\\
+slope of $h$ at most $1$ on $[0,\frac{169}{200}]$ & $1{,}025$ & $1.00\cdot10^{-1}$\\
+$e^{-a}+e^{-h}\le1$ at the outer knots & $793$ & $3.18\cdot10^{-7}$\\
+$P\le1-e^{-a}$ at both ends of each cell & $950$ & $1.00\cdot10^{-9}$\\
+first inequality in \eqref{eq:A} & $66{,}975$ & $3.55\cdot10^{-8}$\\
+second inequality in \eqref{eq:A} & $66{,}975$ & $5.93\cdot10^{-8}$\\
+blue condition \eqref{eq:cert:blueend} & $950$ & $9.67\cdot10^{-6}$\\
+red condition \eqref{eq:cert:red} at the corners & $1{,}495{,}775$ & $1.49\cdot10^{-4}\,T$\\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{The main finite tests and lower bounds for their least margins, that is for the least value of the larger side minus the smaller side. The margins in \eqref{eq:A} are those of the inequalities solved for $b$ and for $L$. The margin in the red condition is at least the stated multiple of the final time $T$, and it is $0$ in the $475$ trivial tests with $T=0$.}
+\label{tab:cert}
+\end{table}
+
+The lower bound $1.49\cdot10^{-4}\,T$ in the last line holds for all $x$ in the cells and all $T\in(0,x]$, not only at the corners. Indeed, subtracting a constant multiple of $T=x-y$ from the differences considered above keeps them concave in each variable, so the same argument applies.
